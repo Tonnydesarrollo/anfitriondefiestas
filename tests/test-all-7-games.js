@@ -32,11 +32,12 @@ async function createRoomWithPlayers(gameId, rounds = 2, audience = 'amigos', pl
   const avatars = [
     { emoji: '🦊', color: '#ff6b4a', name: 'Zorro Astuto' },
     { emoji: '🐙', color: '#ec4899', name: 'Pulpo Fiestero' },
-    { emoji: '🦙', color: '#8b5cf6', name: 'Llama Loca' }
+    { emoji: '🦙', color: '#8b5cf6', name: 'Llama Loca' },
+    { emoji: '🦖', color: '#06d6a0', name: 'Dino Menta' }
   ];
 
   const players = [];
-  const playerNames = ['FedeZorro', 'PulpoFiestero', 'LlamaLoca'];
+  const playerNames = ['FedeZorro', 'PulpoFiestero', 'LlamaLoca', 'DinoMenta'];
   for (let i = 0; i < playerCount; i++) {
     const name = playerNames[i];
     const p = ioClient(SERVER_URL, { reconnection: false });
@@ -354,11 +355,11 @@ async function testAll7Games() {
   }
 
   // ==========================================
-  // 9. PACTO Y TRAICIÓN (1v1 y TEAMS)
+  // 9. PACTO Y TRAICIÓN (4 JUGADORES EN EQUIPOS ROJO VS AZUL)
   // ==========================================
-  console.log('\n--- 9. Probando PACTO Y TRAICIÓN (1v1 / Cooperar vs Traicionar) ---');
+  console.log('\n--- 9. Probando PACTO Y TRAICIÓN (Equipos 4 Jugadores / Cooperar vs Traicionar) ---');
   {
-    const { host, players, getHostState } = await createRoomWithPlayers('pacto-traicion', 2, 'amigos', 2);
+    const { host, players, getHostState } = await createRoomWithPlayers('pacto-traicion', 2, 'amigos', 4);
     await new Promise((res) => host.emit('host:set_play_mode', { playMode: 'TEAMS' }, res));
     await new Promise((res) => host.emit('host:start_game', {}, res));
     await sleep(250);
@@ -370,15 +371,18 @@ async function testAll7Games() {
     host.emit('host:skip_timer'); // NEGOTIATION -> DECISION
     await sleep(250);
 
+    // Players 0 & 2 cooperate; Players 1 & 3 betray (all pairs finish cleanly!)
     players[0].socket.emit('player:submit_pacto_choice', { choice: 'COOPERAR' });
     players[1].socket.emit('player:submit_pacto_choice', { choice: 'TRAICIONAR' });
+    players[2].socket.emit('player:submit_pacto_choice', { choice: 'COOPERAR' });
+    players[3].socket.emit('player:submit_pacto_choice', { choice: 'TRAICIONAR' });
     await sleep(650);
 
     const hsRev = getHostState();
     if (hsRev?.game?.phase !== 'REVEAL') throw new Error(`FAIL: Pacto debió pasar a REVEAL, llegó ${hsRev?.game?.phase}`);
-    const betrayer = hsRev?.game?.leaderboard?.find(x => x.name === players[1].name);
-    const cooperator = hsRev?.game?.leaderboard?.find(x => x.name === players[0].name);
-    if ((betrayer?.score || 0) <= (cooperator?.score || 0)) throw new Error('FAIL: Traicionar a quien coopera debió robar todo el botín');
+    const totalBetrayersScore = (hsRev?.game?.leaderboard || []).filter(x => x.name === players[1].name || x.name === players[3].name).reduce((s, x) => s + x.score, 0);
+    const totalCoopScore = (hsRev?.game?.leaderboard || []).filter(x => x.name === players[0].name || x.name === players[2].name).reduce((s, x) => s + x.score, 0);
+    if (totalBetrayersScore <= totalCoopScore) throw new Error('FAIL: Traicionar a quien coopera debió robar todo el botín');
     if (!hsRev?.game?.teamStandings || hsRev.game.teamStandings.length !== 2) throw new Error('FAIL: Pacto TEAMS debe emitir teamStandings');
 
     console.log('✅ Pacto y Traición (Equipos & Teoría de Juegos) verificado al 100%.');

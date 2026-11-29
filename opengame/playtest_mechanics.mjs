@@ -39,33 +39,46 @@ async function setupRoom(gameId, names) {
 async function runPlaytest() {
   const findings = [];
 
-  // TEST 1: Honest minPlayers & 1V1 / TEAMS mode rules (don't force 1v1 on 3+ games!)
+  // TEST 1: Auto-adaptation by exact player count (2P=1V1 auto, 3P=FFA auto rejecting 1V1 & TEAMS, 4P=FFA+TEAMS rejecting 1V1)
   {
-    const simDuelo = await setupRoom('duelo-ocurrencias', ['Ana', 'Beto']);
-    const dueloMin = simDuelo.getHost()?.minPlayers;
-    const dueloRejects1v1 = await new Promise(r => simDuelo.host.emit('host:set_play_mode', { playMode: '1V1' }, r));
-    await new Promise(r => simDuelo.host.emit('host:set_game', { gameId: 'dilemas-extremos' }, r));
-    await sleep(100);
-    const dilemasMin = simDuelo.getHost()?.minPlayers;
-    await new Promise(r => simDuelo.host.emit('host:set_game', { gameId: 'falso-sabio' }, r));
-    await sleep(100);
-    const falsoMin = simDuelo.getHost()?.minPlayers;
-    await new Promise(r => simDuelo.host.emit('host:set_game', { gameId: 'pacto-traicion' }, r));
-    await sleep(100);
-    const pactoMin = simDuelo.getHost()?.minPlayers;
-    const pactoAccepts1v1 = await new Promise(r => simDuelo.host.emit('host:set_play_mode', { playMode: '1V1' }, r));
-    const pactoAcceptsTeams = await new Promise(r => simDuelo.host.emit('host:set_play_mode', { playMode: 'TEAMS' }, r));
-    simDuelo.close();
+    const sim2 = await setupRoom('pacto-traicion', ['Ana', 'Beto']);
+    const modeAt2P = sim2.getHost()?.playMode;
+    const rejectTeamsAt2P = await new Promise(r => sim2.host.emit('host:set_play_mode', { playMode: 'TEAMS' }, r));
+    sim2.close();
+
+    const sim3 = await setupRoom('pacto-traicion', ['Ana', 'Beto', 'Carlos']);
+    const modeAt3P = sim3.getHost()?.playMode;
+    const reject1v1At3P = await new Promise(r => sim3.host.emit('host:set_play_mode', { playMode: '1V1' }, r));
+    const rejectTeamsAt3P = await new Promise(r => sim3.host.emit('host:set_play_mode', { playMode: 'TEAMS' }, r));
+    sim3.close();
+
+    const sim4 = await setupRoom('pacto-traicion', ['Ana', 'Beto', 'Carlos', 'Diana']);
+    const reject1v1At4P = await new Promise(r => sim4.host.emit('host:set_play_mode', { playMode: '1V1' }, r));
+    const acceptTeamsAt4P = await new Promise(r => sim4.host.emit('host:set_play_mode', { playMode: 'TEAMS' }, r));
+    sim4.close();
+
+    const sim3PlusGame = await setupRoom('duelo-ocurrencias', ['Ana', 'Beto']);
+    const dueloMin = sim3PlusGame.getHost()?.minPlayers;
+    const dueloReject1v1 = await new Promise(r => sim3PlusGame.host.emit('host:set_play_mode', { playMode: '1V1' }, r));
+    sim3PlusGame.close();
 
     findings.push({
-      game: 'honest-1v1-and-teams-rules',
-      passed: dueloMin === 3 && dilemasMin === 3 && falsoMin === 3 && pactoMin === 2 && dueloRejects1v1?.success === false && pactoAccepts1v1?.success === true && pactoAcceptsTeams?.success === true,
-      dueloMin,
-      dilemasMin,
-      falsoMin,
-      pactoMin,
-      dueloRejected1v1: dueloRejects1v1?.success === false,
-      pactoAccepted1v1AndTeams: pactoAccepts1v1?.success === true && pactoAcceptsTeams?.success === true
+      game: 'auto-adapt-mode-by-player-count',
+      passed: modeAt2P === '1V1' &&
+        rejectTeamsAt2P?.success === false &&
+        modeAt3P === 'FFA' &&
+        reject1v1At3P?.success === false &&
+        rejectTeamsAt3P?.success === false &&
+        reject1v1At4P?.success === false &&
+        acceptTeamsAt4P?.success === true &&
+        dueloMin === 3 &&
+        dueloReject1v1?.success === false,
+      modeAt2P,
+      modeAt3P,
+      reject1v1At3P: reject1v1At3P?.success === false,
+      rejectTeamsAt3P: rejectTeamsAt3P?.success === false,
+      acceptTeamsAt4P: acceptTeamsAt4P?.success === true,
+      dueloMin
     });
   }
 

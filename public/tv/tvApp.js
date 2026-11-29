@@ -162,16 +162,27 @@ function renderModePills(room) {
   if (!els.modePills) return;
   const activeMode = room.playMode || 'FFA';
   const allowed = room.allowedModes || ['FFA'];
-  els.modePills.innerHTML = PLAY_MODES.map(m => {
-    const isAllowed = allowed.includes(m.id);
-    return `
-      <button type="button" class="mode-btn ${m.id === activeMode ? 'active' : ''}" data-mode="${m.id}" ${isAllowed ? '' : 'disabled title="Este juego no soporta este modo"'}>
-        ${m.icon} ${escapeHtml(m.short)}
-      </button>
-    `;
-  }).join('');
+  const n = (room.players || []).filter(p => p.connected !== false).length;
 
-  els.modePills.querySelectorAll('.mode-btn:not(:disabled)').forEach(btn => {
+  // When only 1 mode makes sense for current player count/game, show automatic indicator (no pointless buttons!)
+  if (allowed.length <= 1) {
+    const modeObj = PLAY_MODES.find(m => m.id === activeMode) || PLAY_MODES[0];
+    els.modePills.innerHTML = `
+      <span class="jb-pill" style="background:#12101d;color:var(--jb-gold);font-size:0.74rem;">
+        ${modeObj.icon} AUTOMÁTICO (${n} jug.): ${escapeHtml(modeObj.label)}
+      </span>
+    `;
+    return;
+  }
+
+  // At 4+ players on multi-mode games, only show the actually applicable modes (e.g. FFA & EQUIPOS, never 1v1)
+  els.modePills.innerHTML = PLAY_MODES.filter(m => allowed.includes(m.id)).map(m => `
+    <button type="button" class="mode-btn ${m.id === activeMode ? 'active' : ''}" data-mode="${m.id}">
+      ${m.icon} ${escapeHtml(m.short)}
+    </button>
+  `).join('');
+
+  els.modePills.querySelectorAll('.mode-btn').forEach(btn => {
     btn.addEventListener('click', () => {
       partyAudio.unlock();
       partyAudio.playSfx('pop');
@@ -406,9 +417,18 @@ function renderRoom(room) {
     els.featuredGameDesc.textContent = meta.tagline;
     els.lobbyRoomCode.textContent = room.roomCode;
     if (els.lobbyMinPlayersHint) {
-      els.lobbyMinPlayersHint.textContent = meta.minPlayers >= 3
-        ? `Juego grupal (${meta.minPlayers}+ jugadores). Modos: ${(meta.modes || []).join(' / ')}`
-        : `Compatible con 1 vs 1, Equipos o Todos vs Todos (${meta.minPlayers}+ jugadores).`;
+      const n = (room.players || []).length;
+      if (n > 0 && n < meta.minPlayers) {
+        els.lobbyMinPlayersHint.textContent = `⚠️ Faltan jugadores: mínimo ${meta.minPlayers} (actual: ${n}).`;
+      } else if (n <= 2 && meta.modes.includes('1V1')) {
+        els.lobbyMinPlayersHint.textContent = 'Modo automático 1 vs 1 activo (si entra alguien más cambia solo a Todos vs Todos).';
+      } else if (n === 3) {
+        els.lobbyMinPlayersHint.textContent = 'Modo automático Todos contra Todos para 3 jugadores (a partir de 4 se desbloquean Equipos).';
+      } else {
+        els.lobbyMinPlayersHint.textContent = meta.minPlayers >= 3
+          ? `Juego grupal (${meta.minPlayers}+ jugadores).`
+          : `Adapta 1v1 (2 jug.), FFA (3+ jug.) o Equipos (4+ jug.) automáticamente.`;
+      }
     }
     renderAudiencePills(room.audience || 'familia');
     renderModePills(room);

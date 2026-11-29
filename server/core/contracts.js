@@ -33,6 +33,30 @@ export function getGameRuleMeta(gameId) {
   return GAME_MODE_RULES[gameId] || { minPlayers: 2, maxPlayers: 10, modes: ['FFA'] };
 }
 
+/**
+ * Automatically adapts allowed and active play modes to the live player count.
+ * - <= 2 players: strictly '1V1' on 1v1-capable games (no Teams/FFA toggle needed).
+ * - === 3 players: strictly 'FFA' (never 1v1, never uneven 2v1 Teams).
+ * - >= 4 players: 'FFA' and 'TEAMS' (when supported by game), never 1v1.
+ */
+export function resolveRoomPlayMode(gameId, playerCount, currentMode = 'FFA') {
+  const meta = getGameRuleMeta(gameId);
+  const n = Math.max(0, Number(playerCount) || 0);
+  let allowed = [];
+
+  if (n <= 2) {
+    allowed = meta.modes.includes('1V1') ? ['1V1'] : ['FFA'];
+  } else if (n === 3) {
+    allowed = ['FFA'];
+  } else {
+    allowed = meta.modes.filter(m => m === 'FFA' || m === 'TEAMS');
+    if (allowed.length === 0) allowed = ['FFA'];
+  }
+
+  const playMode = allowed.includes(currentMode) ? currentMode : allowed[0];
+  return { playMode, allowedModes: allowed };
+}
+
 export const CANONICAL_PHASES = Object.freeze({
   HOW_TO_PLAY: 'HOW_TO_PLAY',
   RESULTS: 'RESULTS',

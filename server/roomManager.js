@@ -5,7 +5,7 @@
  */
 
 import { calculateDynamicRounds } from './rules/gameRulesConfig.js';
-import { getGameRuleMeta } from './core/contracts.js';
+import { getGameRuleMeta, resolveRoomPlayMode } from './core/contracts.js';
 
 // Readable characters omitting ambiguous symbols (no '0', 'O', '1', 'I')
 const CODE_CHARSET = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
@@ -112,6 +112,22 @@ export class RoomManager {
   }
 
   /**
+   * Keeps room.playMode and room.allowedModes synced automatically to game + connected player count.
+   */
+  syncAutoPlayMode(room) {
+    if (!room) return;
+    const gameId = room.selectedGameId || 'duelo-ocurrencias';
+    const meta = getGameRuleMeta(gameId);
+    const activeCount = Array.from(room.players.values()).filter(p => p.connected).length;
+    const resolved = resolveRoomPlayMode(gameId, activeCount, room.playMode);
+    room.minPlayers = meta.minPlayers;
+    room.maxPlayers = meta.maxPlayers;
+    room.allowedModes = resolved.allowedModes;
+    room.playMode = resolved.playMode;
+    this.rebalanceTeamsIfNeeded(room);
+  }
+
+  /**
    * Updates selected party game and enforces its honest minPlayers & allowed playModes.
    * @param {string} code 
    * @param {string} gameId 
@@ -120,14 +136,8 @@ export class RoomManager {
   setSelectedGame(code, gameId) {
     const room = this.getRoom(code);
     if (!room) return false;
-    const meta = getGameRuleMeta(gameId);
     room.selectedGameId = gameId;
-    room.minPlayers = meta.minPlayers;
-    room.maxPlayers = meta.maxPlayers;
-    room.allowedModes = meta.modes;
-    if (!meta.modes.includes(room.playMode)) {
-      room.playMode = meta.modes[0] || 'FFA';
-    }
+    this.syncAutoPlayMode(room);
     const activeCount = Array.from(room.players.values()).filter(p => p.connected).length || 3;
     const pacing = calculateDynamicRounds(gameId, activeCount);
     room.totalRounds = pacing.rounds;
@@ -137,9 +147,9 @@ export class RoomManager {
   setPlayMode(code, mode) {
     const room = this.getRoom(code);
     if (!room) return false;
-    const meta = getGameRuleMeta(room.selectedGameId || 'duelo-ocurrencias');
+    this.syncAutoPlayMode(room);
     const clean = String(mode || '').toUpperCase();
-    if (!meta.modes.includes(clean)) return false;
+    if (!room.allowedModes.includes(clean)) return false;
     room.playMode = clean;
     this.rebalanceTeamsIfNeeded(room);
     return true;
@@ -343,6 +353,9 @@ export class RoomManager {
 
     room.players.set(socketId, player);
     this.socketMap.set(socketId, { roomCode: room.code, isHost: false });
+    if (room.status === 'LOBBY') {
+      this.syncAutoPlayMode(room);
+    }
 
     console.log(`[RoomManager] Player '${cleanName}' joined room ${room.code} (${player.avatar?.emoji || '👤'}) [IP: ${clientIp || 'local'}]`);
     return { success: true, room, player, reconnected: false };
@@ -384,6 +397,7 @@ export class RoomManager {
         if (room.status === 'LOBBY') {
           room.players.delete(socketId);
           this.socketMap.delete(socketId);
+          this.syncAutoPlayMode(room);
         }
 
         if (room.currentGame && typeof room.currentGame.handlePlayerDisconnect === 'function') {
@@ -410,6 +424,9 @@ export class RoomManager {
     if (room) {
       room.players.delete(socketId);
       this.socketMap.delete(socketId);
+      if (room.status === 'LOBBY') {
+        this.syncAutoPlayMode(room);
+      }
       if (room.currentGame && typeof room.currentGame.handlePlayerDisconnect === 'function') {
         room.currentGame.handlePlayerDisconnect(socketId);
       }
@@ -465,11 +482,15 @@ export class RoomManager {
       gameState = room.currentGame.getPublicState();
     }
 
+    if (room.status === 'LOBBY') {
+      this.syncAutoPlayMode(room);
+      const activeForPacing = playersList.filter(p => p.connected).length || 3;
+      const dynamicPacingReset = calculateDynamicRounds(room.selectedGameId || 'duelo-ocurrencias', activeForPacing);
+      room.totalRounds = dynamicPacingReset.rounds;
+    }
+
     const activeCount = playersList.filter(p => p.connected).length || 3;
     const dynamicPacing = calculateDynamicRounds(room.selectedGameId || 'duelo-ocurrencias', activeCount);
-    if (room.status === 'LOBBY') {
-      room.totalRounds = dynamicPacing.rounds;
-    }
 
     const meta = getGameRuleMeta(room.selectedGameId || 'duelo-ocurrencias');
 

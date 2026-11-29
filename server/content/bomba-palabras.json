@@ -1,0 +1,106 @@
+{
+  "prompts": [
+    {
+      "id": "car",
+      "prompt": "Palabras que contengan la sílaba: CAR",
+      "filter": "CAR",
+      "type": "syllable"
+    },
+    {
+      "id": "mente",
+      "prompt": "Palabras que terminen en: -MENTE",
+      "filter": "MENTE",
+      "type": "syllable"
+    },
+    {
+      "id": "tro",
+      "prompt": "Palabras que contengan: TRO",
+      "filter": "TRO",
+      "type": "syllable"
+    },
+    {
+      "id": "pre",
+      "prompt": "Palabras que empiecen o contengan: PRE",
+      "filter": "PRE",
+      "type": "syllable"
+    },
+    {
+      "id": "ble",
+      "prompt": "Palabras que contengan: BLE",
+      "filter": "BLE",
+      "type": "syllable"
+    },
+    {
+      "id": "des",
+      "prompt": "Palabras que contengan: DES",
+      "filter": "DES",
+      "type": "syllable"
+    },
+    {
+      "id": "azo",
+      "prompt": "Palabras que contengan: AZO",
+      "filter": "AZO",
+      "type": "syllable"
+    },
+    {
+      "id": "qui",
+      "prompt": "Palabras que contengan: QUI",
+      "filter": "QUI",
+      "type": "syllable"
+    },
+    {
+      "id": "con",
+      "prompt": "Palabras que contengan: CON",
+      "filter": "CON",
+      "type": "syllable"
+    },
+    {
+      "id": "par",
+      "prompt": "Palabras que contengan: PAR",
+      "filter": "PAR",
+      "type": "syllable"
+    },
+    {
+      "id": "bano",
+      "prompt": "Cosas que encuentras en el baño",
+      "category": "baño",
+      "type": "open"
+    },
+    {
+      "id": "excusas",
+      "prompt": "Excusas para no ir a trabajar o estudiar",
+      "category": "excusas",
+      "type": "open"
+    },
+    {
+      "id": "comida",
+      "prompt": "Comidas o bebidas que huelen muy fuerte",
+      "category": "comida",
+      "type": "open"
+    },
+    {
+      "id": "auto",
+      "prompt": "Cosas que guardas en el coche",
+      "category": "auto",
+      "type": "open"
+    },
+    {
+      "id": "cringe",
+      "prompt": "Cosas que dan mucha vergüenza ajena",
+      "category": "cringe",
+      "type": "open"
+    },
+    {
+      "id": "animales",
+      "prompt": "Animales que jamás tendrías de mascota",
+      "category": "animales",
+      "type": "open"
+    },
+    {
+      "id": "fiesta",
+      "prompt": "Objetos indispensables en una fiesta épica",
+      "category": "fiesta",
+      "type": "open"
+    }
+  ]
+}

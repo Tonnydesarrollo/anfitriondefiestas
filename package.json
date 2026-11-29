@@ -7,7 +7,10 @@
   "scripts": {
     "start": "node server/index.js",
     "dev": "node --watch server/index.js",
-    "test:sim": "node tests/simulate-game.js"
+    "test": "node tests/test-all-7-games.js",
+    "opengame:validate": "node opengame/validator.mjs",
+    "opengame:bench": "python opengame/bench.py",
+    "opengame:playtest": "node opengame/playtest_mechanics.mjs"
   },
   "dependencies": {
     "cors": "^2.8.5",

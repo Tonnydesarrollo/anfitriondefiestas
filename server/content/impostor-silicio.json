@@ -1,0 +1,472 @@
+{
+  "familia": [
+    {
+      "category": "Mascotas y Animales",
+      "word": "Delfín",
+      "hint": "Animal marino muy inteligente",
+      "decoys": [
+        "Tiburón",
+        "Ballena",
+        "Foca",
+        "Pulpo"
+      ]
+    },
+    {
+      "category": "Lugares de Vacaciones",
+      "word": "Playa",
+      "hint": "Destino con sol y agua",
+      "decoys": [
+        "Montaña",
+        "Piscina",
+        "Bosque",
+        "Campamento"
+      ]
+    },
+    {
+      "category": "Comida Deliciosa",
+      "word": "Pizza",
+      "hint": "Comida rápida que se comparte en rebanadas",
+      "decoys": [
+        "Hamburguesa",
+        "Tacos",
+        "Sushi",
+        "Lasaña"
+      ]
+    },
+    {
+      "category": "Superpoderes",
+      "word": "Invisibilidad",
+      "hint": "Poder para no ser visto",
+      "decoys": [
+        "Volar",
+        "Telepatía",
+        "Superfuerza",
+        "Teletransportación"
+      ]
+    },
+    {
+      "category": "Objetos de la Escuela",
+      "word": "Mochila",
+      "hint": "Accesorio para cargar útiles",
+      "decoys": [
+        "Cuaderno",
+        "Cartuchera",
+        "Regla",
+        "Lonchera"
+      ]
+    },
+    {
+      "category": "Películas y Cuentos",
+      "word": "Dinosaurio",
+      "hint": "Criatura prehistórica gigante",
+      "decoys": [
+        "Dragón",
+        "Monstruo",
+        "Alien",
+        "Mamut"
+      ]
+    },
+    {
+      "category": "Deportes Populares",
+      "word": "Fútbol",
+      "hint": "Juego con balón y porterías",
+      "decoys": [
+        "Básquetbol",
+        "Tenis",
+        "Voleibol",
+        "Béisbol"
+      ]
+    },
+    {
+      "category": "Postres Clásicos",
+      "word": "Helado",
+      "hint": "Dulce frío de varios sabores",
+      "decoys": [
+        "Pastel",
+        "Gelatina",
+        "Flan",
+        "Donas"
+      ]
+    },
+    {
+      "category": "Medios de Transporte",
+      "word": "Avión",
+      "hint": "Transporte aéreo de pasajeros",
+      "decoys": [
+        "Tren",
+        "Barco",
+        "Helicóptero",
+        "Submarino"
+      ]
+    },
+    {
+      "category": "Profesiones de Respeto",
+      "word": "Bombero",
+      "hint": "Profesión de rescate y emergencia",
+      "decoys": [
+        "Policía",
+        "Médico",
+        "Piloto",
+        "Veterinario"
+      ]
+    },
+    {
+      "category": "Instrumentos Musicales",
+      "word": "Guitarra",
+      "hint": "Instrumento de cuerdas muy común",
+      "decoys": [
+        "Piano",
+        "Batería",
+        "Violín",
+        "Trompeta"
+      ]
+    },
+    {
+      "category": "Ropa y Accesorios",
+      "word": "Pijama",
+      "hint": "Prenda cómoda para descansar",
+      "decoys": [
+        "Suéter",
+        "Bufanda",
+        "Pantalón",
+        "Sombrero"
+      ]
+    }
+  ],
+  "amigos": [
+    {
+      "category": "Noche de Fiesta",
+      "word": "Tequila",
+      "hint": "Bebida alcohólica mexicana fuerte",
+      "decoys": [
+        "Cerveza",
+        "Vodka",
+        "Whisky",
+        "Ron"
+      ]
+    },
+    {
+      "category": "Lugares Prohibidos",
+      "word": "Motel",
+      "hint": "Lugar de hospedaje discreto por horas",
+      "decoys": [
+        "Discoteca",
+        "Bañera",
+        "Elevador",
+        "Estacionamiento"
+      ]
+    },
+    {
+      "category": "Pecados de Resaca",
+      "word": "Comida Chatarra",
+      "hint": "Alimento calórico para calmar la culpa",
+      "decoys": [
+        "Dormir 14 horas",
+        "Llamar al ex",
+        "Pedir disculpas",
+        "Tomar caldo"
+      ]
+    },
+    {
+      "category": "Citas Desastrosas",
+      "word": "Huida por el baño",
+      "hint": "Técnica de escape ante una cita terrible",
+      "decoys": [
+        "Olvidar la billetera",
+        "Hablar de la mamá",
+        "Eructar en la mesa",
+        "Quedarse dormido"
+      ]
+    },
+    {
+      "category": "Cosas que escondes en tu cuarto",
+      "word": "Historial Secreto",
+      "hint": "Registro digital que nadie debe ver",
+      "decoys": [
+        "Dinero debajo del colchón",
+        "Juguete sospechoso",
+        "Ropa sucia",
+        "Diario íntimo"
+      ]
+    },
+    {
+      "category": "Excusas para no salir",
+      "word": "Me siento enfermo",
+      "hint": "Pretexto clásico para quedarse en cama",
+      "decoys": [
+        "Tengo mucho trabajo",
+        "Cena familiar",
+        "No tengo dinero",
+        "Se me pinchó la llanta"
+      ]
+    },
+    {
+      "category": "Momentos Bochornosos",
+      "word": "Tirarse un gas",
+      "hint": "Accidente corporal en el peor momento",
+      "decoys": [
+        "Romper el pantalón",
+        "Caerse en público",
+        "Saludar a un desconocido",
+        "Tener comida en los dientes"
+      ]
+    },
+    {
+      "category": "Redes Sociales Tóxicas",
+      "word": "Stalkear al ex",
+      "hint": "Actividad nocturna de espionaje digital",
+      "decoys": [
+        "Subir indirectas",
+        "Borrar fotos viejas",
+        "Dejar en visto",
+        "Mandar capturas equivocadas"
+      ]
+    },
+    {
+      "category": "Peleas de Cantina",
+      "word": "Romper una botella",
+      "hint": "Acción típica de película de pelea",
+      "decoys": [
+        "Tirar la mesa",
+        "Llamar a seguridad",
+        "Insultar al árbitro",
+        "Huir corriendo"
+      ]
+    },
+    {
+      "category": "Gastos Absurdos",
+      "word": "Compras ebrio en Amazon",
+      "hint": "Gasto impulsivo en la madrugada",
+      "decoys": [
+        "Pagar la ronda entera",
+        "Apostar en el casino",
+        "Comprar criptomonedas",
+        "Pedir 5 hamburguesas"
+      ]
+    },
+    {
+      "category": "Placeres Culposos",
+      "word": "Canciones de reggaetón viejo",
+      "hint": "Música bailable que no admites en público",
+      "decoys": [
+        "Telenovelas viejas",
+        "Comer nutella a cucharadas",
+        "Ver realities trash",
+        "Bailar solo frente al espejo"
+      ]
+    },
+    {
+      "category": "Cosas de Adulto Independiente",
+      "word": "Pagar impuestos",
+      "hint": "Obligación dolorosa que nadie te enseñó",
+      "decoys": [
+        "Limpiar el baño",
+        "Hacer despensa",
+        "Comprar sartenes caros",
+        "Elegir lavadora"
+      ]
+    }
+  ],
+  "parejas": [
+    {
+      "category": "Planes Románticos",
+      "word": "Cena a la luz de las velas",
+      "hint": "Cita clásica elegante y formal",
+      "decoys": [
+        "Película y cobija",
+        "Viaje a la playa",
+        "Picnic en el parque",
+        "Caminar bajo la lluvia"
+      ]
+    },
+    {
+      "category": "Peleas de Convivencia",
+      "word": "La tapa del baño",
+      "hint": "Detalle doméstico que desata guerras",
+      "decoys": [
+        "Lavar los platos",
+        "Robar la cobija",
+        "Llegar tarde",
+        "Dejar la ropa tirada"
+      ]
+    },
+    {
+      "category": "Secretos de Pareja",
+      "word": "Revisar el celular",
+      "hint": "Invasión secreta de privacidad digital",
+      "decoys": [
+        "Comerse el último postre",
+        "Comprar cosas a escondidas",
+        "Mentir sobre el precio",
+        "Fingir que te gusta su amigo"
+      ]
+    },
+    {
+      "category": "Regalos Clásicos",
+      "word": "Flores y Chocolates",
+      "hint": "Detalle romántico tradicional para disculparse",
+      "decoys": [
+        "Perfume",
+        "Carta de amor",
+        "Peluches gigantes",
+        "Joyería fina"
+      ]
+    },
+    {
+      "category": "Preguntas Trampa",
+      "word": "¿Me veo gordo/a?",
+      "hint": "Pregunta donde cualquier respuesta es peligro mortal",
+      "decoys": [
+        "¿En qué estás pensando?",
+        "¿Quién era esa del mensaje?",
+        "¿Te acuerdas qué día es hoy?",
+        "¿Prefieres a tu mamá o a mí?"
+      ]
+    },
+    {
+      "category": "Citas de Aniversario",
+      "word": "Hotel de lujo",
+      "hint": "Escapada romántica para celebrar",
+      "decoys": [
+        "Cena en restaurante caro",
+        "Sesión de spa",
+        "Concierto inolvidable",
+        "Paseo en globo aerostático"
+      ]
+    },
+    {
+      "category": "Mentiras Piadosas",
+      "word": "Ya casi estoy listo",
+      "hint": "Frase que en realidad significa 40 minutos más",
+      "decoys": [
+        "Me encanta tu comida",
+        "No me enojé",
+        "Solo miraba el reloj",
+        "Estaba pensando en ti"
+      ]
+    },
+    {
+      "category": "Manías del Otro",
+      "word": "Roncar como motosierra",
+      "hint": "Ruido nocturno que no deja dormir",
+      "decoys": [
+        "Morderse las uñas",
+        "Robarse las papas fritas",
+        "Tardar 2 horas arreglándose",
+        "Hablar durante la película"
+      ]
+    },
+    {
+      "category": "Momentos Incómodos",
+      "word": "Encontrarse al ex en la calle",
+      "hint": "Situación tensa que congela el aire",
+      "decoys": [
+        "Cena con los suegros",
+        "Olvidar el cumpleaños",
+        "Decir el nombre equivocado",
+        "Quedarse sin tema de conversación"
+      ]
+    },
+    {
+      "category": "Planes a Futuro",
+      "word": "Adoptar un perro juntos",
+      "hint": "Paso previo antes de tener hijos o casarse",
+      "decoys": [
+        "Comprar una casa",
+        "Mudarse juntos",
+        "Viajar a Europa",
+        "Abrir un negocio"
+      ]
+    }
+  ],
+  "cerebritos": [
+    {
+      "category": "Ciencia Ficción",
+      "word": "Viaje en el Tiempo",
+      "hint": "Concepto de saltar en la línea temporal",
+      "decoys": [
+        "Teletransportación",
+        "Agujero Negro",
+        "Cyborg",
+        "Multiverso"
+      ]
+    },
+    {
+      "category": "Inteligencia Artificial",
+      "word": "Red Neuronal",
+      "hint": "Estructura computacional inspirada en el cerebro",
+      "decoys": [
+        "Algoritmo Cuántico",
+        "Singularidad",
+        "Robot Humanoide",
+        "Modelo de Lenguaje"
+      ]
+    },
+    {
+      "category": "Misterios del Universo",
+      "word": "Materia Oscura",
+      "hint": "Masa invisible que compone la mayor parte del cosmos",
+      "decoys": [
+        "Antimateria",
+        "Multiverso",
+        "Supernova",
+        "Energía del Vacío"
+      ]
+    },
+    {
+      "category": "Inventos Revolucionarios",
+      "word": "Internet",
+      "hint": "Red global de comunicación descentralizada",
+      "decoys": [
+        "La Rueda",
+        "La Imprenta",
+        "La Electricidad",
+        "El Transistor"
+      ]
+    },
+    {
+      "category": "Paradojas Filosóficas",
+      "word": "El gato de Schrödinger",
+      "hint": "Experimento mental donde algo está vivo y muerto a la vez",
+      "decoys": [
+        "La paradoja del abuelo",
+        "El barco de Teseo",
+        "El dilema del tranvía",
+        "La caverna de Platón"
+      ]
+    },
+    {
+      "category": "Física Teórica",
+      "word": "Teoría de Cuerdas",
+      "hint": "Modelo que postula dimensiones vibrantes diminutas",
+      "decoys": [
+        "Mecánica Cuántica",
+        "Relatividad General",
+        "Termodinámica",
+        "Entrelazamiento Cuántico"
+      ]
+    },
+    {
+      "category": "Biología y Genética",
+      "word": "Edición Genética CRISPR",
+      "hint": "Técnica moderna para cortar y modificar ADN",
+      "decoys": [
+        "Clonación",
+        "Evolución por selección natural",
+        "Células madre",
+        "Terapia génica"
+      ]
+    },
+    {
+      "category": "Exploración Espacial",
+      "word": "Colonizar Marte",
+      "hint": "Meta de convertir la humanidad en especie multiplanetaria",
+      "decoys": [
+        "Estación Espacial Internacional",
+        "Telescopio James Webb",
+        "Base Lunar",
+        "Viaje a las estrellas"
+      ]
+    }
+  ]
+}

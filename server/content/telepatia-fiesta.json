@@ -1,0 +1,150 @@
+{
+  "prompts": [
+    {
+      "topic": "¿Qué tan aceptable es comerse la última porción de pizza del refrigerador sin avisarle a nadie?",
+      "leftLabel": "Crimen Imperdonable (0%)",
+      "rightLabel": "Supervivencia Pura (100%)",
+      "audiences": [
+        "familia",
+        "amigos",
+        "cerebritos"
+      ]
+    },
+    {
+      "topic": "¿Qué tan vergonzoso es saludar efusivamente a alguien en la calle pensando que era tu amigo y era un completo extraño?",
+      "leftLabel": "Trágame Tierra (0%)",
+      "rightLabel": "Digno y Sonriente (100%)",
+      "audiences": [
+        "familia",
+        "amigos",
+        "parejas"
+      ]
+    },
+    {
+      "topic": "¿Qué tan sabrosa es la pizza con piña en la escala universal del buen gusto?",
+      "leftLabel": "Herejía Total (0%)",
+      "rightLabel": "Manjar de Dioses (100%)",
+      "audiences": [
+        "familia",
+        "cerebritos",
+        "amigos"
+      ]
+    },
+    {
+      "topic": "¿Qué tan tacaño es pedir que te hagan transferencia por 50 centavos que prestaste?",
+      "leftLabel": "Es mi dinero legal (0%)",
+      "rightLabel": "Tacañería Extrema (100%)",
+      "audiences": [
+        "familia",
+        "amigos"
+      ]
+    },
+    {
+      "topic": "¿Qué tan grave es cancelar una cita planificada solo porque \"hace mucho frío y me dio pereza salir\"?",
+      "leftLabel": "Causa de Ruptura (0%)",
+      "rightLabel": "Totalmente Válido (100%)",
+      "audiences": [
+        "parejas",
+        "amigos"
+      ]
+    },
+    {
+      "topic": "¿Qué tan importante es saber cocinar delicioso para ser la pareja perfecta?",
+      "leftLabel": "Da igual, pedimos delivery (0%)",
+      "rightLabel": "100% Indispensable (100%)",
+      "audiences": [
+        "parejas",
+        "familia"
+      ]
+    },
+    {
+      "topic": "¿Qué tan sospechoso es que tu pareja ponga el celular boca abajo en la mesa durante la cena?",
+      "leftLabel": "Cero sospecha, paz mental (0%)",
+      "rightLabel": "Alerta Roja Inmediata (100%)",
+      "audiences": [
+        "parejas",
+        "amigos"
+      ]
+    },
+    {
+      "topic": "¿Qué tan peligroso es enviar un mensaje de texto arriesgado a tu ex a las 3:00 AM un sábado?",
+      "leftLabel": "Accidente seguro (0%)",
+      "rightLabel": "El que no arriesga no gana (100%)",
+      "audiences": [
+        "amigos"
+      ]
+    },
+    {
+      "topic": "¿Qué tan aceptable es inventar una emergencia familiar falsa para escapar de una fiesta aburrida?",
+      "leftLabel": "Karma Instantáneo (0%)",
+      "rightLabel": "Jugada Maestra (100%)",
+      "audiences": [
+        "amigos",
+        "cerebritos"
+      ]
+    },
+    {
+      "topic": "¿Qué tan tóxico es stalkear a alguien desde una cuenta falsa de Instagram?",
+      "leftLabel": "Investigación del FBI necesaria (0%)",
+      "rightLabel": "Psicópata de closet (100%)",
+      "audiences": [
+        "amigos",
+        "parejas"
+      ]
+    },
+    {
+      "topic": "¿Qué tan aceptable es contestar \"igualmente\" cuando el mesero te dice \"buen provecho\"?",
+      "leftLabel": "Vergüenza mortal (0%)",
+      "rightLabel": "Totalmente normal (100%)",
+      "concept": "Comportamiento social",
+      "audiences": [
+        "familia",
+        "amigos",
+        "parejas"
+      ]
+    },
+    {
+      "topic": "Grado de picante / intensidad",
+      "leftLabel": "Agua tibia (0%)",
+      "rightLabel": "Volcán en erupción (100%)",
+      "concept": "Sensación física",
+      "audiences": [
+        "familia",
+        "amigos",
+        "parejas",
+        "cerebritos"
+      ]
+    },
+    {
+      "topic": "Nivel de peligro de esta mascota imaginaria",
+      "leftLabel": "Peluche inofensivo (0%)",
+      "rightLabel": "Jefe final apocalíptico (100%)",
+      "concept": "Fantasía y criaturas",
+      "audiences": [
+        "familia",
+        "cerebritos"
+      ]
+    },
+    {
+      "topic": "¿Qué tan buen regalo de cumpleaños sería un sartén antiadherente?",
+      "leftLabel": "Peor ofensa (0%)",
+      "rightLabel": "Adultez suprema (100%)",
+      "concept": "Vida adulta",
+      "audiences": [
+        "amigos",
+        "parejas"
+      ]
+    },
+    {
+      "topic": "Temperatura ideal para dormir a gusto",
+      "leftLabel": "Iglú ártico (0%)",
+      "rightLabel": "Sauna tropical (100%)",
+      "concept": "Hogar y hábitos",
+      "audiences": [
+        "familia",
+        "parejas",
+        "amigos"
+      ]
+    }
+  ]
+}

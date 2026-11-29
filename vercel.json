@@ -3,9 +3,11 @@
   "outputDirectory": "public",
   "cleanUrls": true,
   "rewrites": [
-    { "source": "/host", "destination": "/host.html" },
-    { "source": "/play", "destination": "/play.html" },
-    { "source": "/demo", "destination": "/demo.html" }
+    { "source": "/host", "destination": "/tv/index.html" },
+    { "source": "/play", "destination": "/controller/index.html" },
+    { "source": "/player", "destination": "/controller/index.html" },
+    { "source": "/demo", "destination": "/demo/index.html" },
+    { "source": "/demo/", "destination": "/demo/index.html" }
   ],
   "headers": [
     {

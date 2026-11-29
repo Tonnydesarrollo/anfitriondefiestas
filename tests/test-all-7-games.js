@@ -200,8 +200,9 @@ async function testAll7Games() {
     host.emit('host:skip_timer'); // HOW_TO_PLAY -> LIE_WRITING
     await sleep(400);
 
+    const sampleLies = ['Un sombrero espacial invisible', 'Tres mapaches en un abrigo', 'Ciento cuarenta limones'];
     players.forEach((p, idx) => {
-      p.socket.emit('player:submit_falso_lie', { lie: `Mentira_${idx}_muy_creible` });
+      p.socket.emit('player:submit_falso_lie', { lie: sampleLies[idx] || `Invento_${idx}_unico` });
     });
     await sleep(500);
 
@@ -269,22 +270,36 @@ async function testAll7Games() {
 
     host.emit('host:skip_timer'); // HOW_TO_PLAY -> INTRO
     await sleep(250);
-    host.emit('host:skip_timer'); // INTRO -> SPECTRUM
-    await sleep(400);
+    host.emit('host:skip_timer'); // INTRO -> CLUE_WRITING
+    await sleep(300);
+
+    const hsClue = getHostState();
+    console.log(`Telepatía Tema: "${hsClue?.game?.topic}" | Emisor: "${hsClue?.game?.senderName}"`);
+    console.log(`Izquierda: "${hsClue?.game?.leftLabel}" | Derecha: "${hsClue?.game?.rightLabel}"`);
+    console.log(`Modo Duelo Parejas / 1v1 activado: ${hsClue?.game?.isDuelMode}`);
+    if (!hsClue?.game?.isDuelMode) throw new Error('FAIL: Telepatía de Fiesta con 2 jugadores debió activar isDuelMode!');
+    if (hsClue?.game?.phase !== 'CLUE_WRITING') throw new Error(`FAIL: Se esperaba CLUE_WRITING, llegó ${hsClue?.game?.phase}`);
+
+    // Sender sees secretTarget privately and emits clue -> advances to SPECTRUM
+    const p0Priv = players[0].socket._lastState;
+    const secretTarget = p0Priv?.game?.secretTarget ?? 75;
+    if (typeof p0Priv?.game?.secretTarget !== 'number') {
+      throw new Error('FAIL: El Psíquico Emisor no recibió secretTarget en privado.');
+    }
+    players[0].socket.emit('player:submit_telepatia_clue', { clue: 'Vibra exacta' });
+    await sleep(300);
 
     const hs = getHostState();
-    console.log(`Telepatía Tema: "${hs?.game?.topic}"`);
-    console.log(`Izquierda: "${hs?.game?.leftLabel}" | Derecha: "${hs?.game?.rightLabel}"`);
-    console.log(`Modo Duelo Parejas / 1v1 activado: ${hs?.game?.isDuelMode}`);
-    if (!hs?.game?.isDuelMode) throw new Error('FAIL: Telepatía de Fiesta con 2 jugadores debió activar isDuelMode!');
+    if (hs?.game?.phase !== 'SPECTRUM') throw new Error(`FAIL: Se esperaba SPECTRUM tras pista, llegó ${hs?.game?.phase}`);
 
-    // Player 0 sends 75%, Player 1 sends 78% (Difference = 3, High Affinity!)
-    players[0].socket.emit('player:submit_telepatia_value', { value: 75 });
-    players[1].socket.emit('player:submit_telepatia_value', { value: 78 });
-    await sleep(600);
+    // Receiver (Player 1) submits secretTarget + 3 (Difference = 3, Affinity = 97%)
+    const targetPlus3 = Math.min(100, secretTarget + 3);
+    players[1].socket.emit('player:submit_telepatia_value', { value: targetPlus3 });
+    await sleep(700);
 
     const hsReveal = getHostState();
     console.log(`Telepatía Fase tras calibrar: ${hsReveal?.game?.phase}`);
+    console.log(`Objetivo secreto: ${secretTarget}% | Receptor envió: ${targetPlus3}%`);
     console.log(`Diferencia: ${hsReveal?.game?.duelResult?.diff} puntos`);
     console.log(`Afinidad calculada: ${hsReveal?.game?.duelResult?.affinityPercent}%`);
     console.log(`Puntos otorgados por conexión: +${hsReveal?.game?.duelResult?.points} PTS`);

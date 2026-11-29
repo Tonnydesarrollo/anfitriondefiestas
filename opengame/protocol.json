@@ -1,0 +1,71 @@
+{
+  "version": 1,
+  "framework": "OpenGame-Party-Protocol",
+  "sourceReference": "https://github.com/leigest519/OpenGame",
+  "entries": [
+    {
+      "id": "party-proactive-001",
+      "kind": "proactive",
+      "code": "PARTY_ASSET_KEY_CONSISTENCY",
+      "description": "Every asset path (/assets/...) referenced in cast.js, roomManager.js, HTML or JS must physically exist in public/assets/.",
+      "severity": "error"
+    },
+    {
+      "id": "party-proactive-002",
+      "kind": "proactive",
+      "code": "PARTY_SOCKET_CONTRACT_SYNC",
+      "description": "Every client socket.emit(...) event in public/ must have a matching socket.on(...) handler in server/index.js (and vice versa for active flow).",
+      "severity": "error"
+    },
+    {
+      "id": "party-proactive-003",
+      "kind": "proactive",
+      "code": "PARTY_PHASE_FSM_PARITY",
+      "description": "Every phase string emitted by server/games/*.js must be explicitly handled in public/tv/games/*.js and public/controller/games/*.js so no blank screens occur.",
+      "severity": "error"
+    },
+    {
+      "id": "party-proactive-004",
+      "kind": "proactive",
+      "code": "PARTY_TUTORIAL_CTA_PARITY",
+      "description": "Every game in GAME_CATALOG must define tutorial & mobile CTA coverage in gameRulesConfig.js and emit uniform tutorial keys.",
+      "severity": "warning"
+    },
+    {
+      "id": "party-proactive-005",
+      "kind": "proactive",
+      "code": "PARTY_ENGINE_BOILERPLATE_DRY",
+      "description": "Game engines should share a BasePartyGame FSM rather than duplicating timer/countdown/state/reconnect plumbing across 7 files.",
+      "severity": "warning"
+    },
+    {
+      "id": "party-proactive-006",
+      "kind": "proactive",
+      "code": "PARTY_TIMER_LEAK_GUARD",
+      "description": "All setTimeout/setInterval handles inside game engines must be stored and cleared inside clearCountdown()/destroy()/restartToLobby().",
+      "severity": "warning"
+    },
+    {
+      "id": "party-reactive-001",
+      "kind": "reactive",
+      "signature": {
+        "stage": "runtime",
+        "errorCode": "BlankStageRender",
+        "messagePattern": "TV gameStageSlot rendered empty string for phase"
+      },
+      "rootCause": "Backend transitioned to a phase (e.g., CLUES_REVEAL_1, ROUND_SUSPICION) not handled in public/tv/games/<game>.js.",
+      "fix": "Ensure shared phase registry or explicit handler for every backend phase in TV and controller modules."
+    },
+    {
+      "id": "party-reactive-002",
+      "kind": "reactive",
+      "signature": {
+        "stage": "runtime",
+        "errorCode": "OrphanAsyncTransition",
+        "messagePattern": "State change emitted after restartToLobby"
+      },
+      "rootCause": "Untracked setTimeout or in-flight Ollama await resolved after game was stopped or destroyed.",
+      "fix": "Track pending timeouts in BasePartyGame and guard async completions with an active match token / destroyed flag."
+    }
+  ]
+}

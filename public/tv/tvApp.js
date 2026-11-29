@@ -61,17 +61,20 @@ const state = {
   room: null,
   lastPhaseSignature: '',
   lastPlayerCount: 0,
-  lastVoiceKey: ''
+  lastVoiceKey: '',
+  lastActiveGameId: '',
+  lastInLobby: true
 };
 
 // Setup Host Puppet talking animation listener
 partyAudio.setSpeakingListener((speaking, subtitle) => {
   els.hostPuppetWrap.classList.toggle('is-talking', speaking);
   els.hostPuppetWrap.classList.toggle('is-idle', !speaking);
-  if (subtitle) {
+  if (speaking && subtitle) {
     els.hostSubtitleText.textContent = subtitle;
     els.hostBubble.classList.remove('hidden');
-  } else if (!speaking) {
+  } else {
+    els.hostSubtitleText.textContent = '';
     els.hostBubble.classList.add('hidden');
   }
 });
@@ -270,7 +273,12 @@ function speakHostLines(room) {
   } else if (g.phase === 'INTRO' && g.question) {
     partyAudio.speak(g.question, sig);
   } else if (g.phase === 'INTRO' && g.topic) {
-    partyAudio.speak(`Calibren sus antenas: ${g.topic}`, sig);
+    partyAudio.speak(`Ronda de telepatía. El psíquico es ${g.senderName || 'uno de ustedes'}.`, sig);
+  } else if (g.phase === 'SPECTRUM' && g.emitterClue) {
+    partyAudio.speak(`La señal del psíquico es: ${g.emitterClue}. ¡Calibren sus diales!`, sig);
+  } else if (g.phase === 'EXPLOSION' && g.explodedPlayerName) {
+    partyAudio.playSfx('boom');
+    partyAudio.speak(`¡Kaboom! La bomba explotó en manos de ${g.explodedPlayerName}.`, sig);
   } else if (g.phase === 'VOTING' && g.currentDuel?.promptText) {
     partyAudio.speak(g.currentDuel.promptText, sig);
   } else if (g.phase === 'AI_JUDGING' && g.currentDuel?.aiJudgement?.commentary) {
@@ -281,6 +289,11 @@ function speakHostLines(room) {
     partyAudio.playSfx('fanfare');
     const champ = (g.leaderboard || g.podium || [])[0];
     if (champ) partyAudio.speak(`¡Se cierra el telón! ¡Felicidades a ${champ.name} en la cima del podio!`, sig);
+  } else {
+    // Clear stale speech bubble from previous round/game if phase has no spoken line
+    partyAudio.stopSpeech();
+    els.hostSubtitleText.textContent = '';
+    els.hostBubble.classList.add('hidden');
   }
 }
 
@@ -291,6 +304,21 @@ function renderRoom(room) {
   applyThemeClass(activeGameId);
 
   const inLobby = room.status === 'LOBBY' || !room.game;
+
+  // Reset stale host bubble/audio when returning to Lobby or switching games
+  if ((inLobby && !state.lastInLobby) || (!inLobby && activeGameId !== state.lastActiveGameId)) {
+    state.lastVoiceKey = '';
+    partyAudio.stopSpeech();
+    els.hostSubtitleText.textContent = '';
+    els.hostBubble.classList.add('hidden');
+  }
+  state.lastInLobby = inLobby;
+  state.lastActiveGameId = activeGameId;
+
+  if (room.hostPersonality && els.personalitySelect.value !== room.hostPersonality) {
+    const exists = Array.from(els.personalitySelect.options).some(o => o.value === room.hostPersonality);
+    if (exists) els.personalitySelect.value = room.hostPersonality;
+  }
   els.lobbyView.classList.toggle('hidden', !inLobby);
   els.gameView.classList.toggle('hidden', inLobby);
   els.skipPhaseBtn.classList.toggle('hidden', inLobby);
@@ -305,7 +333,7 @@ function renderRoom(room) {
   state.lastPlayerCount = (room.players || []).length;
 
   if (inLobby) {
-    els.topbarTitle.textContent = 'ANFITRIÓN DE FIESTAS 2.0';
+    els.topbarTitle.textContent = 'ANFITRIÓN DE FIESTAS 3.0';
     els.featuredPosterImg.src = meta.poster;
     els.featuredGameTag.textContent = meta.shortTag;
     els.featuredGameTitle.textContent = meta.title;

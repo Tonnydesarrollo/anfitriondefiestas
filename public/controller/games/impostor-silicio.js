@@ -3,7 +3,7 @@ import { partyAudio } from '/shared/audio.js';
 
 export function renderImpostorController(g, { stage, socket, shouldSkipRedraw, renderWaitCard }) {
   if (g.phase === 'INTRO') {
-    const sig = `INTRO:${g.currentRound}:${g.isImpostor}`;
+    const sig = `INTRO:${g.currentRound}:${g.isImpostor}:${g.secretWord || ''}`;
     if (shouldSkipRedraw(sig)) return;
     stage.innerHTML = `
       <div class="pad-card" style="background:${g.isImpostor ? '#fee2e2' : '#dcfce7'};">
@@ -11,14 +11,22 @@ export function renderImpostorController(g, { stage, socket, shouldSkipRedraw, r
           ${g.isImpostor ? '🕵️ ROL SECRETO: IMPOSTOR' : '😇 ROL SECRETO: INOCENTE'}
         </span>
         <h2 class="pad-prompt-title">Categoría: ${escapeHtml(g.category || '')}</h2>
-        <div style="padding:14px;background:#fff;border:var(--jb-border-thin);border-radius:14px;text-align:center;">
+        <button id="peekToggleBtn" type="button" class="jb-btn jb-btn-paper" style="padding:12px;">👁️ TOCAR PARA VER / OCULTAR SECRETO</button>
+        <div id="secretBox" style="padding:14px;background:#fff;border:var(--jb-border-thin);border-radius:14px;text-align:center;">
           ${g.isImpostor
-            ? `<strong style="font-size:1.15rem;color:#c1121f;">NO SABES LA PALABRA.<br/>Finge y deduce de qué hablan.<br/>Pista sutil: ${escapeHtml(g.hint || 'Observa las pistas')}</strong>`
-            : `<span style="font-size:0.85rem;font-weight:800;color:#475569;">PALABRA SECRETA:</span><div style="font-family:var(--font-display);font-size:1.9rem;color:#065f46;">${escapeHtml(g.secretWord)}</div>`}
+            ? `<strong style="font-size:1.1rem;color:#c1121f;">NO SABES LA PALABRA.<br/>Finge saberla y deduce el tema.<br/>Pista: ${escapeHtml(g.hint || 'Observa las pistas')}</strong>`
+            : `<span style="font-size:0.82rem;font-weight:800;color:#475569;">PALABRA SECRETA:</span><div style="font-family:var(--font-display);font-size:1.85rem;color:#065f46;">${escapeHtml(g.secretWord)}</div>`}
         </div>
-        <p class="pad-subtext">¡No dejes que nadie espíe tu pantalla!</p>
+        <p class="pad-subtext">¡Oculta tu pantalla antes de mirar alrededor!</p>
       </div>
     `;
+    const btn = stage.querySelector('#peekToggleBtn');
+    const box = stage.querySelector('#secretBox');
+    let visible = true;
+    btn.addEventListener('click', () => {
+      visible = !visible;
+      box.style.filter = visible ? 'none' : 'blur(12px)';
+    });
     return;
   }
 
@@ -26,7 +34,7 @@ export function renderImpostorController(g, { stage, socket, shouldSkipRedraw, r
     const sig = `${g.phase}:${g.hasSubmittedClue}:${g.currentRound}`;
     if (shouldSkipRedraw(sig)) return;
     if (g.hasSubmittedClue) {
-      stage.innerHTML = renderWaitCard('Pista cifrada enviada', 'Espera a que todos los jugadores envíen su pista de camuflaje.');
+      stage.innerHTML = renderWaitCard('Pista cifrada enviada', 'Espera a que todos los jugadores envíen su pista.');
       return;
     }
     stage.innerHTML = `
@@ -43,6 +51,16 @@ export function renderImpostorController(g, { stage, socket, shouldSkipRedraw, r
       const val = stage.querySelector('#impClueInput').value.trim();
       if (val) socket.emit('player:submit_clue', { clue: val });
     });
+    return;
+  }
+
+  if (g.phase === 'CLUES_REVEAL_1' || g.phase === 'DEBATE') {
+    const sig = `DEB:${g.phase}:${g.currentRound}`;
+    if (shouldSkipRedraw(sig)) return;
+    const msg = g.phase === 'CLUES_REVEAL_1'
+      ? 'Primer vistazo en la TV: analiza qué pistas encajan antes de la 2ª ronda.'
+      : (g.isImpostor ? '¡Defiéndete en voz alta sin revelar que eres el Impostor!' : 'Debatan las pistas en la TV antes de acusar.');
+    stage.innerHTML = renderWaitCard('👀 Observa el tablero de pistas', msg);
     return;
   }
 
@@ -106,10 +124,14 @@ export function renderImpostorController(g, { stage, socket, shouldSkipRedraw, r
     return;
   }
 
+  if (g.phase === 'RESOLUTION' || g.phase === 'RESULTS') {
+    const sig = `RES:${g.phase}:${g.currentRound}`;
+    if (shouldSkipRedraw(sig)) return;
+    stage.innerHTML = renderWaitCard('Veredicto en la pantalla', 'Mira en la TV quién ganó la ronda y los puntos acumulados.');
+    return;
+  }
+
   const sig = `WAIT:${g.phase}:${g.currentRound}`;
   if (shouldSkipRedraw(sig)) return;
-  const msg = g.phase === 'DEBATE'
-    ? (g.isImpostor ? '¡Defiéndete en voz alta sin revelar que eres el Impostor!' : 'Debatan en voz alta las pistas en la TV antes de votar.')
-    : 'Observa el veredicto en la pantalla del salón.';
-  stage.innerHTML = renderWaitCard('Atento al salón', msg);
+  stage.innerHTML = renderWaitCard('Atento al salón', 'Observa la pantalla principal.');
 }

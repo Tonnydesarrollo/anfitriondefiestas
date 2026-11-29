@@ -5,6 +5,8 @@ export function renderTriviaTv(g, { renderSharedPodiumOrResults }) {
     return renderSharedPodiumOrResults(g);
   }
 
+  const isIntro = g.phase === 'INTRO';
+  const isQuestion = g.phase === 'QUESTION';
   const isReveal = g.phase === 'REVEAL';
   const opts = g.options || [];
   const players = g.leaderboard || [];
@@ -13,7 +15,7 @@ export function renderTriviaTv(g, { renderSharedPodiumOrResults }) {
   return `
     <div style="display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;gap:14px;">
       <div class="game-banner-pill" style="background:#9b1d20;">
-        💀 ${escapeHtml(g.category || 'CULTURA POP')}${g.isDoublePoints ? ' • ¡DOBLES X2!' : ''}
+        💀 ${escapeHtml(g.category || 'CULTURA POP')}${g.isSuddenDeath ? ' • 🔥 ¡MUERTE SÚBITA X2 (-150 SI FALLAS)!' : ''}${isIntro ? ' • PREPÁRATE' : (isQuestion ? ' • ⚡ RESPONDE YA' : '')}
       </div>
       <article class="jb-card big-prompt-card" style="background:#fffdf7;padding:20px 28px;margin-bottom:2px;">
         <h2>${escapeHtml(g.question || '')}</h2>
@@ -46,6 +48,7 @@ export function renderTriviaTv(g, { renderSharedPodiumOrResults }) {
               <div class="cast-status-chip ${p.hasAnswered ? 'done' : ''}">
                 ${renderCastImg(c)}
                 <span>${escapeHtml(p.name)}</span>
+                ${p.streak >= 2 ? `<span>🔥x${p.streak}</span>` : ''}
                 <strong>${p.hasAnswered ? '⚡' : '⏳'}</strong>
               </div>
             `;

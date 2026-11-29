@@ -1,0 +1,144 @@
+{
+  "questions": [
+    {
+      "fact": "En 1923, el jockey Frank Hayes ganó una carrera en Belmont Park a pesar de estar...",
+      "truth": "Muerto de un infarto",
+      "decoys": [
+        "Ciego de un ojo",
+        "Dormido",
+        "Descalzo",
+        "Sin silla"
+      ]
+    },
+    {
+      "fact": "En Suiza es ilegal por ley de bienestar animal tener un solo...",
+      "truth": "Conejillo de indias",
+      "decoys": [
+        "Gato persa",
+        "Canario cantor",
+        "Hámster",
+        "Pez dorado"
+      ]
+    },
+    {
+      "fact": "Durante la Segunda Guerra Mundial, la estatuilla del premio Óscar se fabricó con...",
+      "truth": "Yeso pintado",
+      "decoys": [
+        "Madera de pino",
+        "Plomo fundido",
+        "Cobre reciclado",
+        "Cartón prensado"
+      ]
+    },
+    {
+      "fact": "El creador de las papas Pringles pidió que parte de sus cenizas fueran enterradas en...",
+      "truth": "Una lata de Pringles",
+      "decoys": [
+        "Una freidora industrial",
+        "Un saco de papas",
+        "Un barril de sal",
+        "Una caja fuerte"
+      ]
+    },
+    {
+      "fact": "En la antigua Grecia, lanzar una manzana a alguien era una declaración tradicional de...",
+      "truth": "Amor y matrimonio",
+      "decoys": [
+        "Guerra a muerte",
+        "Bancarrota",
+        "Insulto familiar",
+        "Buena suerte"
+      ]
+    },
+    {
+      "fact": "Antes del papel higiénico moderno en 1857, en Estados Unidos se limpiaban comúnmente con...",
+      "truth": "Mazorcas de maíz",
+      "decoys": [
+        "Hojas de tabaco",
+        "Trapos de lana",
+        "Paja seca",
+        "Cáscaras de nuez"
+      ]
+    },
+    {
+      "fact": "El animal nacional oficial de Escocia en su escudo es el...",
+      "truth": "Unicornio",
+      "decoys": [
+        "Monstruo del Lago Ness",
+        "Ciervo rojo",
+        "Tejón montañés",
+        "Halcón dorado"
+      ]
+    },
+    {
+      "fact": "En 2012, una mujer en Suecia chocó un tren tras robarlo mientras trabajaba como...",
+      "truth": "Limpiadora",
+      "decoys": [
+        "Cocinera",
+        "Revisora de boletos",
+        "Mecánica",
+        "Guardia"
+      ]
+    },
+    {
+      "fact": "En la década de 1830, el kétchup se vendía en farmacias como medicina para...",
+      "truth": "La indigestión",
+      "decoys": [
+        "La calvicie",
+        "El dolor de muelas",
+        "La fiebre amarilla",
+        "El insomnio"
+      ]
+    },
+    {
+      "fact": "El nombre original de la universidad de Oxford nació antes que el Imperio...",
+      "truth": "Azteca",
+      "decoys": [
+        "Romano",
+        "Otomano",
+        "Inca",
+        "Chino Ming"
+      ]
+    },
+    {
+      "fact": "En Japón existe un concurso profesional donde los luchadores de sumo compiten haciendo...",
+      "truth": "Llorar a bebés",
+      "decoys": [
+        "Origami gigante",
+        "Malabares con melones",
+        "Carrera en triciclo",
+        "Poesía haiku"
+      ]
+    },
+    {
+      "fact": "La fruta que contiene naturalmente la enzima bromelina que \"te digiere\" la lengua es la...",
+      "truth": "Piña",
+      "decoys": [
+        "Papaya verde",
+        "Toronja roja",
+        "Granada",
+        "Guayaba"
+      ]
+    },
+    {
+      "fact": "El creador de la famosa consola Nintendo fundó la empresa en 1889 fabricando...",
+      "truth": "Cartas de juego",
+      "decoys": [
+        "Trompos de madera",
+        "Relojes de bolsillo",
+        "Velas aromáticas",
+        "Tinta china"
+      ]
+    },
+    {
+      "fact": "En Islandia está prohibido por ley desde hace décadas tener como mascota a una...",
+      "truth": "Serpiente",
+      "decoys": [
+        "Cabra alpina",
+        "Tortuga marina",
+        "Lechuza",
+        "Iguana verde"
+      ]
+    }
+  ]
+}

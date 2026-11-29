@@ -1,138 +1,90 @@
 /**
- * Falso Sabio (Fibbage / Academia del Farol)
- * Bluffing Trivia Jackbox-style game.
- * 
- * Rules:
- * 1. AI Host displays an unbelievable real trivia fact with a blank (____).
- * 2. LIE_WRITING: Each player writes a believable fake answer to trick others.
- * 3. TRUTH_VOTING: The real answer and all player lies are mixed randomly.
- *    Players vote on which one is the true fact!
- * 4. SCORING:
- *    - +500 PTS if you identify the real truth.
- *    - +250 PTS for every other player you tricked with your lie!
- *    - If you vote for your own lie: 0 PTS and an AI Host roast!
+ * Game Module: Falso Sabio (Anfitrión 3.0)
+ * Extends BasePartyGame, Config-First JSON facts, random non-repeating draw,
+ * anti-truth/anti-duplicate lie guard, self-vote block, humor likes, and RESULTS phase parity.
  */
 
-import { calculateDynamicRounds, getTutorial } from '../rules/gameRulesConfig.js';
+import { BasePartyGame } from '../core/BasePartyGame.js';
+import { loadContent, drawUnusedItems } from '../core/contentLoader.js';
+import { spanishSimilarity } from '../core/contracts.js';
+import { getTutorial, getMobileCTA } from '../rules/gameRulesConfig.js';
 
-const FALSO_SABIO_QUESTIONS = [
-  {
-    fact: "En 1923, el jockey Frank Hayes ganó una carrera en Belmont Park a pesar de estar...",
-    truth: "Muerto de un infarto",
-    decoys: ["Ciego de un ojo", "Borracho", "Descalzo", "Sin pantalones"]
-  },
-  {
-    fact: "En Suiza es ilegal por ley de bienestar animal tener un solo...",
-    truth: "Conejillo de indias",
-    decoys: ["Gato persa", "Canario cantor", "Hamster", "Pez dorado"]
-  },
-  {
-    fact: "Durante la Segunda Guerra Mundial, la estatuilla del premio Óscar se fabricó con...",
-    truth: "Yeso pintado",
-    decoys: ["Madera de pino", "Plomo fundido", "Cobre reciclado", "Cartón prensado"]
-  },
-  {
-    fact: "El creador de las papas Pringles fue tan devoto a su invento que sus cenizas fueron enterradas en...",
-    truth: "Una lata de Pringles",
-    decoys: ["Una freidora industrial", "Un paquete de papas", "Un barril de sal", "Un envase de plástico"]
-  },
-  {
-    fact: "En la antigua Grecia, lanzar una manzana a alguien era una declaración tradicional de...",
-    truth: "Amor y propuesta de matrimonio",
-    decoys: ["Guerra a muerte", "Bancarrota", "Insulto a sus ancestros", "Deseo de buena suerte"]
-  },
-  {
-    fact: "Antes de inventar el papel higiénico moderno en 1857, los estadounidenses solían limpiarse con...",
-    truth: "Mazorcas de maíz",
-    decoys: ["Hojas de tabaco", "Trapos viejos de lana", "Paja seca", "Cáscaras de nuez"]
-  },
-  {
-    fact: "El animal nacional oficial de Escocia es el...",
-    truth: "Unicornio",
-    decoys: ["Monstruo del Lago Ness", "Ciervo rojo", "Tejón montañés", "Halcón dorado"]
-  },
-  {
-    fact: "En 2012, una mujer en Suecia provocó un choque de trenes luego de robarlo mientras trabajaba como...",
-    truth: "Limpiadora",
-    decoys: ["Cocinera de a bordo", "Revisora de boletos", "Mecánica pasante", "Guardia de seguridad"]
-  }
-];
-
-export class FalsoSabio {
+export class FalsoSabio extends BasePartyGame {
   constructor(room, onStateChange, onTimerTick, customRounds = null) {
-    this.id = 'falso-sabio';
-    this.title = 'Falso Sabio';
-    this.room = room;
-    this.onStateChange = onStateChange;
-    this.onTimerTick = onTimerTick;
+    super('falso-sabio', 'Falso Sabio', room, onStateChange, onTimerTick, customRounds || 4);
 
-    const count = Math.max(2, room.players.size || 2);
-    const dynamicPacing = calculateDynamicRounds('falso-sabio', count);
-    this.totalRounds = customRounds || dynamicPacing.rounds;
-    this.currentRound = 1;
-    this.phase = 'HOW_TO_PLAY'; // HOW_TO_PLAY | INTRO | LIE_WRITING | TRUTH_VOTING | REVEAL | ROUND_RESULTS | PODIUM
-    this.timer = 0;
-    this.timerInterval = null;
-
+    this.usedQuestionKeys = new Set();
     this.currentQuestion = null;
-    this.playerLies = new Map(); // socketId -> string
-    this.playerVotes = new Map(); // voterSocketId -> answerText
-    this.mixedOptions = []; // Array<{ text, authorId, isTruth }>
+    this.playerLies = new Map();
+    this.playerVotes = new Map();
+    this.playerLikes = new Map(); // voterSocketId -> likedText
+    this.truthSpotters = new Set();
+    this.mixedOptions = [];
     this.playerRoundDeltas = new Map();
+    this.aiCommentary = null;
   }
 
   start() {
     this.room.status = 'IN_GAME';
     this.currentRound = 1;
-    for (const p of this.room.players.values()) {
-      p.score = 0;
-      p.lastRoundGain = 0;
-    }
-    this.startHowToPlayPhase();
-  }
-
-  startHowToPlayPhase() {
-    this.phase = 'HOW_TO_PLAY';
-    this.timer = 8;
-    this.notifyStateChange();
-    this.startCountdown(this.timer, () => {
-      this.startRound();
-    });
+    this.usedQuestionKeys.clear();
+    this.resetAllScores();
+    this.startHowToPlayPhase(() => this.startRound(), 12);
   }
 
   startRound() {
-    this.phase = 'LIE_WRITING';
     this.clearCountdown();
+    this.phase = 'LIE_WRITING';
     this.playerLies.clear();
     this.playerVotes.clear();
+    this.playerLikes.clear();
+    this.truthSpotters.clear();
     this.mixedOptions = [];
+    this.aiCommentary = null;
     this.playerRoundDeltas.clear();
+    this.resetRoundGains();
 
-    for (const p of this.room.players.values()) {
-      this.playerRoundDeltas.set(p.id, 0);
-    }
+    for (const p of this.room.players.values()) this.playerRoundDeltas.set(p.id, 0);
 
-    const qIdx = (this.currentRound - 1) % FALSO_SABIO_QUESTIONS.length;
-    this.currentQuestion = FALSO_SABIO_QUESTIONS[qIdx];
+    const content = loadContent('falso-sabio');
+    const [picked] = drawUnusedItems(content.questions || [], this.usedQuestionKeys, 1, q => q.fact);
+    this.currentQuestion = picked;
 
-    this.timer = 30; // 30s to write a believable lie
+    this.timer = 28;
     this.notifyStateChange();
-
-    this.startCountdown(this.timer, () => {
-      this.finishLieWriting();
-    });
+    this.startCountdown(this.timer, () => this.finishLieWriting());
   }
 
   submitLie(socketId, lieText) {
     if (this.phase !== 'LIE_WRITING') return { success: false, error: 'No es momento de escribir faroles.' };
-    const cleanLie = (lieText || '').trim();
-    if (!cleanLie || cleanLie.length < 2) return { success: false, error: 'Escribe una mentira creíble.' };
+    const cleanLie = String(lieText || '').trim().slice(0, 70);
+    if (cleanLie.length < 2) return { success: false, error: 'Escribe una mentira más convincente.' };
+
+    // 1. Guard against writing the actual truth!
+    if (spanishSimilarity(cleanLie, this.currentQuestion?.truth || '') >= 0.82) {
+      if (!this.truthSpotters.has(socketId)) {
+        this.truthSpotters.add(socketId);
+        const p = this.room.players.get(socketId);
+        if (p) {
+          p.score = (p.score || 0) + 100;
+          p.lastRoundGain = (p.lastRoundGain || 0) + 100;
+          this.playerRoundDeltas.set(socketId, (this.playerRoundDeltas.get(socketId) || 0) + 100);
+        }
+      }
+      return { success: false, error: '¡Demasiado cerca de la verdad! (+100 bono ojo clínico). Inventa un engaño diferente.' };
+    }
+
+    // 2. Guard against duplicating another player's lie
+    for (const [otherId, otherLie] of this.playerLies.entries()) {
+      if (otherId !== socketId && spanishSimilarity(cleanLie, otherLie) >= 0.85) {
+        return { success: false, error: 'Otro jugador ya escribió casi lo mismo. ¡Cambia tu farol!' };
+      }
+    }
 
     this.playerLies.set(socketId, cleanLie);
-    console.log(`[FalsoSabio] Player ${socketId} submitted lie: "${cleanLie}"`);
     this.notifyStateChange();
 
-    const activePlayers = Array.from(this.room.players.values()).filter(p => p.connected);
+    const activePlayers = this.getConnectedPlayers();
     if (this.playerLies.size >= activePlayers.length) {
       this.clearCountdown();
       this.finishLieWriting();
@@ -144,52 +96,36 @@ export class FalsoSabio {
     this.clearCountdown();
     this.phase = 'TRUTH_VOTING';
 
-    // Mix player lies with the real truth and random decoys if needed
-    const options = [];
-    // Add real truth
-    options.push({
-      text: this.currentQuestion.truth,
-      authorId: 'TRUTH',
-      isTruth: true
-    });
-
-    // Add player lies
+    const options = [{ text: this.currentQuestion.truth, authorId: 'TRUTH', isTruth: true }];
     for (const [pId, lie] of this.playerLies.entries()) {
-      options.push({
-        text: lie,
-        authorId: pId,
-        isTruth: false
-      });
+      options.push({ text: lie, authorId: pId, isTruth: false });
     }
 
-    // If few players, add a game decoy
-    if (options.length < 4 && this.currentQuestion.decoys) {
+    if (options.length < 4 && Array.isArray(this.currentQuestion.decoys)) {
       for (const d of this.currentQuestion.decoys) {
         if (options.length >= 4) break;
-        options.push({
-          text: d,
-          authorId: 'DECOY',
-          isTruth: false
-        });
+        if (!options.some(o => spanishSimilarity(o.text, d) >= 0.85)) {
+          options.push({ text: d, authorId: 'DECOY', isTruth: false });
+        }
       }
     }
 
-    // Shuffle options
     this.mixedOptions = options.sort(() => Math.random() - 0.5);
     this.timer = 20;
     this.notifyStateChange();
-
-    this.startCountdown(this.timer, () => {
-      this.revealResults();
-    });
+    this.startCountdown(this.timer, () => this.revealResults());
   }
 
   submitVote(voterSocketId, chosenText) {
     if (this.phase !== 'TRUTH_VOTING') return { success: false, error: 'No es la fase de votación.' };
+    const matched = this.mixedOptions.find(o => o.text === chosenText);
+    if (!matched) return { success: false, error: 'Opción no encontrada.' };
+    if (matched.authorId === voterSocketId) return { success: false, error: '¡No puedes votar por tu propia mentira!' };
+
     this.playerVotes.set(voterSocketId, chosenText);
     this.notifyStateChange();
 
-    const activePlayers = Array.from(this.room.players.values()).filter(p => p.connected);
+    const activePlayers = this.getConnectedPlayers();
     if (this.playerVotes.size >= activePlayers.length) {
       this.clearCountdown();
       this.revealResults();
@@ -197,47 +133,72 @@ export class FalsoSabio {
     return { success: true };
   }
 
+  submitLike(voterSocketId, likedText) {
+    if (this.phase !== 'TRUTH_VOTING') return { success: false };
+    const matched = this.mixedOptions.find(o => o.text === likedText);
+    if (!matched || matched.authorId === voterSocketId || matched.isTruth) return { success: false };
+    this.playerLikes.set(voterSocketId, likedText);
+    return { success: true };
+  }
+
   revealResults() {
     this.clearCountdown();
     this.phase = 'REVEAL';
 
-    // Tally points:
-    // +500 PTS for guessing Truth
-    // +250 PTS per vote tricked on your Lie
+    const mult = this.currentRound === this.totalRounds ? 2 : 1;
     const truthText = this.currentQuestion.truth;
+    let truthFinders = 0;
 
     for (const [voterId, chosen] of this.playerVotes.entries()) {
       const voter = this.room.players.get(voterId);
       if (!voter) continue;
 
       if (chosen === truthText) {
-        // Correctly guessed the truth!
-        voter.score += 500;
-        this.playerRoundDeltas.set(voterId, (this.playerRoundDeltas.get(voterId) || 0) + 500);
+        truthFinders++;
+        const pts = 500 * mult;
+        voter.score += pts;
+        voter.lastRoundGain = (voter.lastRoundGain || 0) + pts;
+        this.playerRoundDeltas.set(voterId, (this.playerRoundDeltas.get(voterId) || 0) + pts);
       } else {
-        // Find which author tricked this voter
         const trickedOption = this.mixedOptions.find(o => o.text === chosen);
         if (trickedOption && trickedOption.authorId !== 'TRUTH' && trickedOption.authorId !== 'DECOY') {
           const author = this.room.players.get(trickedOption.authorId);
           if (author && author.id !== voterId) {
-            author.score += 250;
-            this.playerRoundDeltas.set(author.id, (this.playerRoundDeltas.get(author.id) || 0) + 250);
+            const pts = 250 * mult;
+            author.score += pts;
+            author.lastRoundGain = (author.lastRoundGain || 0) + pts;
+            this.playerRoundDeltas.set(author.id, (this.playerRoundDeltas.get(author.id) || 0) + pts);
           }
         }
       }
     }
 
+    // Award humor likes (+50 per thumbs-up)
+    for (const [likerId, text] of this.playerLikes.entries()) {
+      const liked = this.mixedOptions.find(o => o.text === text);
+      if (liked && liked.authorId !== 'TRUTH' && liked.authorId !== 'DECOY' && liked.authorId !== likerId) {
+        const author = this.room.players.get(liked.authorId);
+        if (author) {
+          const bonus = 50 * mult;
+          author.score += bonus;
+          author.lastRoundGain = (author.lastRoundGain || 0) + bonus;
+          this.playerRoundDeltas.set(author.id, (this.playerRoundDeltas.get(author.id) || 0) + bonus);
+        }
+      }
+    }
+
+    this.aiCommentary = truthFinders === 0
+      ? `¡Nadie encontró la verdad! La respuesta real era "${truthText}". ¡Qué panda de engañados!`
+      : `¡${truthFinders} descubrieron "${truthText}"! Pero los faroleros también hicieron de las suyas.`;
+
     this.timer = 10;
     this.notifyStateChange();
-
-    this.startCountdown(this.timer, () => {
-      this.startRoundResults();
-    });
+    this.startCountdown(this.timer, () => this.startRoundResults());
   }
 
   startRoundResults() {
-    this.phase = 'ROUND_RESULTS';
     this.clearCountdown();
+    this.phase = 'RESULTS';
     this.timer = 7;
     this.notifyStateChange();
 
@@ -251,25 +212,13 @@ export class FalsoSabio {
     });
   }
 
-  showPodium() {
-    this.clearCountdown();
-    this.phase = 'PODIUM';
-    this.room.status = 'FINISHED';
-    this.notifyStateChange();
-  }
-
   skipTimer() {
     this.clearCountdown();
-    if (this.phase === 'HOW_TO_PLAY' || this.phase === 'INTRO') {
-      this.phase = 'LIE_WRITING';
-      this.startRound();
-    } else if (this.phase === 'LIE_WRITING') {
-      this.finishLieWriting();
-    } else if (this.phase === 'TRUTH_VOTING') {
-      this.revealResults();
-    } else if (this.phase === 'REVEAL') {
-      this.startRoundResults();
-    } else if (this.phase === 'ROUND_RESULTS') {
+    if (this.phase === 'HOW_TO_PLAY' || this.phase === 'INTRO') this.startRound();
+    else if (this.phase === 'LIE_WRITING') this.finishLieWriting();
+    else if (this.phase === 'TRUTH_VOTING') this.revealResults();
+    else if (this.phase === 'REVEAL') this.startRoundResults();
+    else if (this.phase === 'RESULTS' || this.phase === 'ROUND_RESULTS') {
       if (this.currentRound < this.totalRounds) {
         this.currentRound++;
         this.startRound();
@@ -279,68 +228,14 @@ export class FalsoSabio {
     }
   }
 
-  restartToLobby() {
-    this.clearCountdown();
-    this.room.status = 'LOBBY';
-    this.room.currentGame = null;
-    for (const p of this.room.players.values()) {
-      p.score = 0;
-      p.lastRoundGain = 0;
-    }
-    this.notifyStateChange();
-  }
-
-  startCountdown(seconds, onComplete) {
-    this.clearCountdown();
-    this.timer = seconds;
-    this.notifyTimerTick();
-
-    this.timerInterval = setInterval(() => {
-      this.timer--;
-      this.notifyTimerTick();
-
-      if (this.timer <= 0) {
-        this.clearCountdown();
-        if (typeof onComplete === 'function') onComplete();
-      }
-    }, 1000);
-  }
-
-  clearCountdown() {
-    if (this.timerInterval) {
-      clearInterval(this.timerInterval);
-      this.timerInterval = null;
-    }
-  }
-
-  notifyStateChange() {
-    if (typeof this.onStateChange === 'function') {
-      this.onStateChange(this.room.code);
-    }
-  }
-
-  notifyTimerTick() {
-    if (typeof this.onTimerTick === 'function') {
-      this.onTimerTick(this.room.code, this.timer);
-    } else {
-      this.notifyStateChange();
-    }
-  }
-
   getPublicState() {
-    const sortedPlayers = Array.from(this.room.players.values())
-      .map(p => ({
-        id: p.id,
-        name: p.name,
-        score: p.score || 0,
-        avatar: p.avatar,
-        roundDelta: this.playerRoundDeltas.get(p.id) || 0,
-        hasSubmittedLie: this.playerLies.has(p.id),
-        hasVoted: this.playerVotes.has(p.id)
-      }))
-      .sort((a, b) => b.score - a.score);
+    const isReveal = ['REVEAL', 'RESULTS', 'PODIUM'].includes(this.phase);
+    const sortedPlayers = this.buildLeaderboard(p => ({
+      roundDelta: this.playerRoundDeltas.get(p.id) || 0,
+      hasSubmittedLie: this.playerLies.has(p.id),
+      hasVoted: this.playerVotes.has(p.id)
+    }));
 
-    // Votes breakdown for reveal phase
     const optionsWithVotes = this.mixedOptions.map(opt => {
       const voters = [];
       for (const [vId, text] of this.playerVotes.entries()) {
@@ -349,89 +244,67 @@ export class FalsoSabio {
           if (vP) voters.push({ name: vP.name, avatar: vP.avatar });
         }
       }
+      let likesCount = 0;
+      for (const txt of this.playerLikes.values()) {
+        if (txt === opt.text) likesCount++;
+      }
       const author = this.room.players.get(opt.authorId);
       return {
         text: opt.text,
-        isTruth: this.phase === 'REVEAL' ? opt.isTruth : null,
-        authorName: this.phase === 'REVEAL' ? (opt.isTruth ? '¡LA VERDAD!' : (author?.name || 'Farol de la Casa')) : null,
-        voters: this.phase === 'REVEAL' ? voters : []
+        isTruth: isReveal ? opt.isTruth : null,
+        authorName: isReveal ? (opt.isTruth ? '¡LA VERDAD!' : (author?.name || 'Farol de la Casa')) : null,
+        voters: isReveal ? voters : [],
+        likesCount: isReveal ? likesCount : 0
       };
     });
 
+    const tut = getTutorial('falso-sabio');
     return {
       gameId: this.id,
       gameTitle: this.title,
       phase: this.phase,
-      howToPlay: this.phase === 'HOW_TO_PLAY' ? getTutorial('falso-sabio') : null,
+      tutorial: this.phase === 'HOW_TO_PLAY' ? tut : null,
+      howToPlay: tut,
+      cta: getMobileCTA('falso-sabio', this.phase, {}),
       currentRound: this.currentRound,
       totalRounds: this.totalRounds,
+      isDoublePoints: this.currentRound === this.totalRounds,
       timer: this.timer,
       fact: this.currentQuestion?.fact,
       question: this.currentQuestion?.fact,
-      truth: this.phase === 'REVEAL' ? this.currentQuestion?.truth : null,
-      revealedTruth: this.phase === 'REVEAL' ? this.currentQuestion?.truth : null,
+      truth: isReveal ? this.currentQuestion?.truth : null,
+      aiCommentary: this.aiCommentary,
       options: optionsWithVotes,
       choices: optionsWithVotes,
-      results: optionsWithVotes.map(o => ({
-        text: o.text,
-        isRealTruth: o.isTruth,
-        authorName: o.authorName,
-        votesCount: o.voters?.length || 0
-      })),
       leaderboard: sortedPlayers,
       podium: this.phase === 'PODIUM' ? sortedPlayers.slice(0, 3) : null
     };
   }
 
   getPrivateState(socketId) {
-    const player = this.room.players.get(socketId) || {};
-    const myLie = this.playerLies.get(socketId) || null;
+    const selectableOptions = this.mixedOptions.filter(o => o.authorId !== socketId).map(o => o.text);
     const hasSubmittedLie = this.playerLies.has(socketId);
     const hasVoted = this.playerVotes.has(socketId);
-    const myVote = this.playerVotes.get(socketId) || null;
-
-    // Filter out player's own lie during voting so they don't vote for themselves
-    const selectableOptions = this.mixedOptions
-      .filter(o => o.authorId !== socketId)
-      .map(o => o.text);
-
-    const sortedPlayers = Array.from(this.room.players.values())
-      .map(p => ({
-        id: p.id,
-        name: p.name,
-        score: p.score || 0,
-        avatar: p.avatar
-      }))
-      .sort((a, b) => b.score - a.score);
-
-    const myRank = sortedPlayers.findIndex(p => p.id === socketId) + 1;
-    const topScore = sortedPlayers[0]?.score || 0;
-    const isTieForFirst = sortedPlayers.length > 1 && sortedPlayers[0].score === sortedPlayers[1].score && topScore > 0;
-    const isCoChampion = isTieForFirst && (player.score || 0) === topScore;
 
     return {
       gameId: this.id,
       gameTitle: this.title,
       phase: this.phase,
-      howToPlay: this.phase === 'HOW_TO_PLAY' ? getTutorial('falso-sabio') : null,
       currentRound: this.currentRound,
+      totalRounds: this.totalRounds,
       timer: this.timer,
       fact: this.currentQuestion?.fact,
       question: this.currentQuestion?.fact,
-      truth: (this.phase === 'REVEAL') ? this.currentQuestion?.truth : null,
+      truth: this.phase === 'REVEAL' ? this.currentQuestion?.truth : null,
       hasSubmittedLie,
-      myLie,
+      myLie: this.playerLies.get(socketId) || null,
       selectableOptions,
       choices: selectableOptions.map(t => ({ text: t })),
-      options: selectableOptions.map(t => ({ text: t })),
       hasVoted,
-      myVote,
-      totalScore: player.score || 0,
-      roundDelta: this.playerRoundDeltas.get(socketId) || 0,
-      rank: isCoChampion ? 1 : myRank,
-      isWinner: myRank === 1 && !isTieForFirst,
-      isCoChampion,
-      isTie: isTieForFirst
+      myVote: this.playerVotes.get(socketId) || null,
+      myLike: this.playerLikes.get(socketId) || null,
+      cta: getMobileCTA('falso-sabio', this.phase, { hasSubmittedLie, hasVoted }),
+      ...this.computeRankMeta(socketId)
     };
   }
 }

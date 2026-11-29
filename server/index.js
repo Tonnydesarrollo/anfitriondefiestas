@@ -13,6 +13,7 @@ import { Server } from 'socket.io';
 import QRCode from 'qrcode';
 
 import { roomManager, AVATAR_POOL } from './roomManager.js';
+import { HOST_PERSONALITIES_LIST } from './core/contracts.js';
 import { DueloOcurrencias } from './games/dueloOcurrencias.js';
 import { ImpostorSilicio } from './games/impostorSilicio.js';
 import { DilemasExtremos } from './games/dilemasExtremos.js';
@@ -329,9 +330,13 @@ app.get('/api/room/:code/qr', async (req, res) => {
   }
 });
 
-// Sculpted character cast catalog for controller selection
+// Sculpted character cast catalog & runtime metadata
 app.get('/api/cast', (req, res) => {
   res.json({ cast: AVATAR_POOL });
+});
+
+app.get('/api/meta', (req, res) => {
+  res.json({ personalities: HOST_PERSONALITIES_LIST, cast: AVATAR_POOL });
 });
 
 // Backwards-compatible runtime backend config path
@@ -345,18 +350,17 @@ const serveController = (req, res) => {
     if (err) res.sendFile(path.join(PUBLIC_DIR, 'index.html'));
   });
 };
-app.get('/play', serveController);
-app.get('/player', serveController);
+app.get(['/play', '/play.html', '/player', '/player.html'], serveController);
 
 // Friendly route for Host TV studio stage
-app.get('/host', (req, res) => {
+app.get(['/host', '/host.html'], (req, res) => {
   res.sendFile(path.join(PUBLIC_DIR, 'tv', 'index.html'), (err) => {
     if (err) res.sendFile(path.join(PUBLIC_DIR, 'index.html'));
   });
 });
 
 // Multi-Screen Arena Live Simulator (Host TV + Virtual Player Phones)
-app.get('/demo', (req, res) => {
+app.get(['/demo', '/demo.html'], (req, res) => {
   res.sendFile(path.join(PUBLIC_DIR, 'demo', 'index.html'), (err) => {
     if (err) res.sendFile(path.join(PUBLIC_DIR, 'tv', 'index.html'));
   });
@@ -446,6 +450,11 @@ io.on('connection', (socket) => {
           roomManager.joinRoom(room.code, bot.name, botId, { customAvatar: bot.avatar });
         }
       }
+    }
+
+    // Destroy previous game instance cleanly if still attached
+    if (room.currentGame && typeof room.currentGame.destroy === 'function') {
+      room.currentGame.destroy();
     }
 
     // Initialize Selected Game Engine with configured round count
@@ -831,6 +840,42 @@ io.on('connection', (socket) => {
     if (!room || !room.currentGame || typeof room.currentGame.submitValue !== 'function') return;
 
     const result = room.currentGame.submitValue(socket.id, value);
+    if (typeof callback === 'function') callback(result);
+    syncRoomState(room.code);
+  });
+
+  socket.on('player:submit_telepatia_clue', ({ clue }, callback) => {
+    const session = roomManager.getSession(socket.id);
+    if (!session || session.isHost) return;
+
+    const room = roomManager.getRoom(session.roomCode);
+    if (!room || !room.currentGame || typeof room.currentGame.submitClue !== 'function') return;
+
+    const result = room.currentGame.submitClue(socket.id, clue);
+    if (typeof callback === 'function') callback(result);
+    syncRoomState(room.code);
+  });
+
+  socket.on('player:bomba_veto', (data = {}, callback) => {
+    const session = roomManager.getSession(socket.id);
+    if (!session || session.isHost) return;
+
+    const room = roomManager.getRoom(session.roomCode);
+    if (!room || !room.currentGame || typeof room.currentGame.submitVeto !== 'function') return;
+
+    const result = room.currentGame.submitVeto(socket.id);
+    if (typeof callback === 'function') callback(result);
+    syncRoomState(room.code);
+  });
+
+  socket.on('player:submit_falso_like', ({ choice }, callback) => {
+    const session = roomManager.getSession(socket.id);
+    if (!session || session.isHost) return;
+
+    const room = roomManager.getRoom(session.roomCode);
+    if (!room || !room.currentGame || typeof room.currentGame.submitLike !== 'function') return;
+
+    const result = room.currentGame.submitLike(socket.id, choice);
     if (typeof callback === 'function') callback(result);
     syncRoomState(room.code);
   });

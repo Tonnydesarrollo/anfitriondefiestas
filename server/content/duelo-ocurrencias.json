@@ -1,0 +1,199 @@
+{
+  "prompts": [
+    {
+      "audience": "familia",
+      "text": "¿Qué hace realmente tu mascota cuando te vas de la casa y cree que nadie la ve?"
+    },
+    {
+      "audience": "familia",
+      "text": "La peor excusa de un estudiante para justificar que no entregó la tarea."
+    },
+    {
+      "audience": "familia",
+      "text": "El superpoder más inútil del mundo que solo serviría para hacer los quehaceres de la casa."
+    },
+    {
+      "audience": "familia",
+      "text": "¿Qué piensa el refrigerador cuando lo abres por quinta vez en diez minutos sin sacar nada?"
+    },
+    {
+      "audience": "familia",
+      "text": "El peor sabor de helado que arruinaría una fiesta de cumpleaños infantil."
+    },
+    {
+      "audience": "familia",
+      "text": "Una nueva regla familiar obligatoria que mamá o papá implementarían con gusto."
+    },
+    {
+      "audience": "familia",
+      "text": "Si tu perro pudiera hablar por un solo minuto, ¿qué reclamo te haría primero?"
+    },
+    {
+      "audience": "familia",
+      "text": "El nombre de una película animada donde los villanos son las verduras."
+    },
+    {
+      "audience": "familia",
+      "text": "El peor regalo de Navidad que viene envuelto con mucho cariño pero cero utilidad."
+    },
+    {
+      "audience": "familia",
+      "text": "Un sonido vergonzoso que nunca deberías hacer en medio del silencio del salón de clases."
+    },
+    {
+      "audience": "familia",
+      "text": "¿Cuál sería el peor trabajo para un perezoso en el reino animal?"
+    },
+    {
+      "audience": "familia",
+      "text": "Una señal indiscutible de que te estás convirtiendo exactamente en tus padres."
+    },
+    {
+      "audience": "familia",
+      "text": "El invento perfecto para que los niños ordenen su cuarto en menos de 5 segundos."
+    },
+    {
+      "audience": "familia",
+      "text": "Si los juguetes cobraran vida como en Toy Story, ¿de qué se quejarían los tuyos?"
+    },
+    {
+      "audience": "amigos",
+      "text": "El peor mensaje de texto que puedes mandar a las 3:00 AM tras una noche de copas."
+    },
+    {
+      "audience": "amigos",
+      "text": "Un fetiche tan extraño que los extraterrestres decidirían cancelar la invasión."
+    },
+    {
+      "audience": "amigos",
+      "text": "La mentira más descarada que le has dicho a tu jefe un lunes por la mañana para no ir a trabajar."
+    },
+    {
+      "audience": "amigos",
+      "text": "¿Cuál sería el peor tema de conversación en la primera reunión con tus suegros?"
+    },
+    {
+      "audience": "amigos",
+      "text": "El secreto inconfesable que jamás admitirías sobrio frente a este grupo de amigos."
+    },
+    {
+      "audience": "amigos",
+      "text": "El peor lugar y momento para que te dé un ataque repentino de flatulencia."
+    },
+    {
+      "audience": "amigos",
+      "text": "¿Qué es lo más turbio que alguien podría encontrar en tu historial de navegación en modo incógnito?"
+    },
+    {
+      "audience": "amigos",
+      "text": "El peor consejo financiero que podrías darle a tu mejor amigo con resaca."
+    },
+    {
+      "audience": "amigos",
+      "text": "Una frase que arruina de inmediato la tensión romántica en la cama."
+    },
+    {
+      "audience": "amigos",
+      "text": "El castigo que debería existir para el amigo que siempre se hace el desentendido al pagar la cuenta."
+    },
+    {
+      "audience": "amigos",
+      "text": "La señal más clara de que tu cita de Tinder usó fotos de cuando aún existía Myspace."
+    },
+    {
+      "audience": "amigos",
+      "text": "¿Qué es lo primero que harías si despiertas desnudo en el techo de un Walmart?"
+    },
+    {
+      "audience": "amigos",
+      "text": "El nombre de una bebida alcohólica que te garantiza despertar con una orden de alejamiento."
+    },
+    {
+      "audience": "parejas",
+      "text": "La peor respuesta a la temida pregunta: \"¿Qué somos?\""
+    },
+    {
+      "audience": "parejas",
+      "text": "Esa pequeña manía de tu pareja que en secreto te saca de quicio todos los días."
+    },
+    {
+      "audience": "parejas",
+      "text": "El peor apodo cariñoso que tu pareja podría decirte en voz alta en una cena elegante."
+    },
+    {
+      "audience": "parejas",
+      "text": "La mentira blanca más común sobre \"¿dónde quieres ir a comer hoy?\""
+    },
+    {
+      "audience": "parejas",
+      "text": "El regalo de aniversario que casi provoca un divorcio instantáneo."
+    },
+    {
+      "audience": "parejas",
+      "text": "¿Qué significa realmente cuando tu pareja te dice: \"No me pasa nada, estoy bien\"?"
+    },
+    {
+      "audience": "parejas",
+      "text": "La excusa más floja para justificar haberte comido el último pedazo de postre en el refrigerador."
+    },
+    {
+      "audience": "parejas",
+      "text": "El crimen doméstico más grave: ¿robar la cobija o ver un capítulo de la serie sin el otro?"
+    },
+    {
+      "audience": "parejas",
+      "text": "La frase definitiva para salir victorioso de una discusión sin tener la razón."
+    },
+    {
+      "audience": "parejas",
+      "text": "¿Cómo sería el Tinder para encontrar pareja en el asilo de ancianos?"
+    },
+    {
+      "audience": "parejas",
+      "text": "El peor momento para pedirle matrimonio a alguien."
+    },
+    {
+      "audience": "cerebritos",
+      "text": "Una teoría de conspiración ridícula pero que extrañamente tiene todo el sentido del mundo."
+    },
+    {
+      "audience": "cerebritos",
+      "text": "El invento tecnológico que la humanidad necesita con urgencia aunque no lo sepa."
+    },
+    {
+      "audience": "cerebritos",
+      "text": "¿Por qué la Inteligencia Artificial realmente decidiría exterminar o ignorar a la raza humana?"
+    },
+    {
+      "audience": "cerebritos",
+      "text": "Si pudieras viajar en el tiempo 500 años al pasado, ¿qué objeto moderno causaría más caos?"
+    },
+    {
+      "audience": "cerebritos",
+      "text": "La ley de la física que debería ser abolida por molesta e innecesaria."
+    },
+    {
+      "audience": "cerebritos",
+      "text": "El peor nombre para una nave espacial intergaláctica financiada por millonarios excéntricos."
+    },
+    {
+      "audience": "cerebritos",
+      "text": "¿Qué pregunta existencial haría que ChatGPT o cualquier IA entrara en un bucle existencial infinito?"
+    },
+    {
+      "audience": "cerebritos",
+      "text": "El argumento más absurdo para convencer a los terraplanistas de que la Tierra tiene forma de rosquilla."
+    },
+    {
+      "audience": "cerebritos",
+      "text": "Un nuevo elemento de la tabla periódica y su efecto colateral más bizarro."
+    }
+  ],
+  "houseAiAnswers": [
+    "Dormir con calcetines mojados",
+    "Un mapache con licencia de abogado",
+    "Mandar un audio de 8 minutos al grupo familiar",
+    "Pagar la renta con tarjetas de Monopoly",
+    "Fingir una llamada en medio del elevador"
+  ]
+}

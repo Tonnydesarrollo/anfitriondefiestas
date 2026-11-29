@@ -14,6 +14,9 @@ class PartyAudioEngine {
     this.currentAudio = null;
     this.onSpeakCallback = null;
     this.lastSpokenKey = '';
+    this.speechToken = 0;
+    this.speechHideTimer = null;
+    this.ttsAbort = null;
   }
 
   setSpeakingListener(fn) {
@@ -54,6 +57,15 @@ class PartyAudioEngine {
   }
 
   stopSpeech() {
+    this.speechToken++;
+    if (this.speechHideTimer) {
+      clearTimeout(this.speechHideTimer);
+      this.speechHideTimer = null;
+    }
+    if (this.ttsAbort) {
+      try { this.ttsAbort.abort(); } catch (_) {}
+      this.ttsAbort = null;
+    }
     if (this.currentAudio) {
       try {
         this.currentAudio.pause();
@@ -72,42 +84,51 @@ class PartyAudioEngine {
     if (dedupeKey && dedupeKey === this.lastSpokenKey) return;
     if (dedupeKey) this.lastSpokenKey = dedupeKey;
 
+    this.stopSpeech();
+    const myToken = this.speechToken;
     this._emitSpeaking(true, text);
+
     if (!this.ttsEnabled) {
-      setTimeout(() => this._emitSpeaking(false, text), Math.min(3800, Math.max(1500, text.length * 42)));
+      this.speechHideTimer = setTimeout(() => {
+        if (myToken === this.speechToken) this._emitSpeaking(false, '');
+      }, Math.min(3800, Math.max(1500, text.length * 42)));
       return;
     }
 
-    this.stopSpeech();
-    this._emitSpeaking(true, text);
-
     // Attempt Voice Studio backend first
     try {
+      const controller = new AbortController();
+      this.ttsAbort = controller;
       const res = await fetch(`${BACKEND_URL}/api/tts`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ text, voice: this.selectedVoiceId || undefined })
+        body: JSON.stringify({ text, voice: this.selectedVoiceId || undefined }),
+        signal: controller.signal
       });
+      if (myToken !== this.speechToken) return;
       if (res.ok) {
         const blob = await res.blob();
+        if (myToken !== this.speechToken) return;
         const url = URL.createObjectURL(blob);
         const audio = new Audio(url);
         this.currentAudio = audio;
         audio.onended = () => {
           URL.revokeObjectURL(url);
           if (this.currentAudio === audio) this.currentAudio = null;
-          this._emitSpeaking(false, text);
+          if (myToken === this.speechToken) this._emitSpeaking(false, '');
         };
         audio.onerror = () => {
           URL.revokeObjectURL(url);
-          this._emitSpeaking(false, text);
+          if (myToken === this.speechToken) this._emitSpeaking(false, '');
         };
         await audio.play().catch(() => {
-          this._emitSpeaking(false, text);
+          if (myToken === this.speechToken) this._emitSpeaking(false, '');
         });
         return;
       }
-    } catch (_) {}
+    } catch (_) {
+      if (myToken !== this.speechToken) return;
+    }
 
     // Fallback cleanly to Spanish browser speech if Voice Studio offline
     if (window.speechSynthesis) {
@@ -116,14 +137,16 @@ class PartyAudioEngine {
         utter.lang = 'es-MX';
         utter.rate = 1.05;
         utter.pitch = 1.04;
-        utter.onend = () => this._emitSpeaking(false, text);
-        utter.onerror = () => this._emitSpeaking(false, text);
+        utter.onend = () => { if (myToken === this.speechToken) this._emitSpeaking(false, ''); };
+        utter.onerror = () => { if (myToken === this.speechToken) this._emitSpeaking(false, ''); };
         window.speechSynthesis.speak(utter);
         return;
       } catch (_) {}
     }
 
-    setTimeout(() => this._emitSpeaking(false, text), Math.min(3500, Math.max(1400, text.length * 40)));
+    this.speechHideTimer = setTimeout(() => {
+      if (myToken === this.speechToken) this._emitSpeaking(false, '');
+    }, Math.min(3500, Math.max(1400, text.length * 40)));
   }
 
   playSfx(type = 'pop') {

@@ -2,6 +2,16 @@ import { escapeHtml } from '/shared/cast.js';
 import { partyAudio } from '/shared/audio.js';
 
 export function renderTriviaController(g, { stage, socket, shouldSkipRedraw, renderWaitCard }) {
+  if (g.phase === 'INTRO') {
+    const sig = `INTRO:${g.currentRound}`;
+    if (shouldSkipRedraw(sig)) return;
+    stage.innerHTML = renderWaitCard(
+      g.isDoublePoints ? '💀 RONDA FINAL: ¡MUERTE SÚBITA X2!' : `Categoría: ${g.category || 'Trivia'}`,
+      'Prepara el dedo más rápido del salón.'
+    );
+    return;
+  }
+
   if (g.phase === 'QUESTION') {
     const sig = `Q:${g.currentRound}:${g.hasAnswered}`;
     if (shouldSkipRedraw(sig)) return;
@@ -16,7 +26,7 @@ export function renderTriviaController(g, { stage, socket, shouldSkipRedraw, ren
 
     stage.innerHTML = `
       <div class="pad-card">
-        <span class="pad-kicker">💀 ¡RESPONDE RÁPIDO! (${escapeHtml(g.category || 'TRIVIA')})</span>
+        <span class="pad-kicker">${g.isDoublePoints ? '💀 MUERTE SÚBITA (-150 SI FALLAS)' : `⚡ ${escapeHtml(g.category || 'TRIVIA')}`}${g.streak >= 2 ? ` • 🔥x${g.streak}` : ''}</span>
         <h2 class="pad-prompt-title">${escapeHtml(g.question || '')}</h2>
         <div class="pad-choice-stack">
           ${opts.map((opt, idx) => `
@@ -37,11 +47,11 @@ export function renderTriviaController(g, { stage, socket, shouldSkipRedraw, ren
     return;
   }
 
-  if (g.phase === 'REVEAL') {
-    const sig = `REV:${g.currentRound}:${g.isCorrect}`;
+  if (g.phase === 'REVEAL' || g.phase === 'RESULTS') {
+    const sig = `REV:${g.phase}:${g.currentRound}:${g.isCorrect}`;
     if (shouldSkipRedraw(sig)) return;
     stage.innerHTML = renderWaitCard(
-      g.isCorrect ? '🎉 ¡ACERTASTE!' : '💀 ¡FALLASTE!',
+      g.phase === 'REVEAL' ? (g.isCorrect ? '🎉 ¡ACERTASTE!' : '💀 ¡FALLASTE!') : `🏆 Puntos: ${g.totalScore || 0}`,
       g.explanation || 'Mira el marcador en la TV para ver cómo cambian los puestos.'
     );
     return;

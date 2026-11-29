@@ -109,9 +109,10 @@ export const AUDIENCE_MODES = [
 ];
 
 export const PERSONALITIES = [
-  { id: 'FIESTA_PICANTE', label: 'Showman Sarcástico' },
-  { id: 'CAOS_ABSURDO', label: 'Comediante Absurdo' },
-  { id: 'DETECTOR_MENTIRAS', label: 'Presentador Dramático' }
+  { id: 'FIESTA_PICANTE', label: 'Modo Fiesta Picante' },
+  { id: 'FAMILIAR_SARCASTICO', label: 'Modo Familiar Sarcástico' },
+  { id: 'JUEZ_TIRANO', label: 'Modo Juez Tirano' },
+  { id: 'ZEN_PASIVO_AGRESIVO', label: 'Modo Zen Pasivo-Agresivo' }
 ];
 
 export function getGameMeta(gameId) {

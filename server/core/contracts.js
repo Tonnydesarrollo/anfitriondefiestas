@@ -1,0 +1,93 @@
+/**
+ * OpenGame Config-First Contracts & Shared Utilities
+ * Single source of truth for canonical phases, personalities, normalization & Spanish validation.
+ */
+
+export const HOST_PERSONALITIES_LIST = [
+  { id: 'FIESTA_PICANTE', label: 'Fiesta Picante (Irreverente)' },
+  { id: 'FAMILIAR_SARCASTICO', label: 'Familiar Sarcástico (Ingenio)' },
+  { id: 'JUEZ_TIRANO', label: 'Juez Tirano (Teatral)' },
+  { id: 'ZEN_PASIVO_AGRESIVO', label: 'Zen Pasivo-Agresivo (Místico)' }
+];
+
+export const CANONICAL_PHASES = Object.freeze({
+  HOW_TO_PLAY: 'HOW_TO_PLAY',
+  RESULTS: 'RESULTS',
+  PODIUM: 'PODIUM'
+});
+
+/**
+ * Strips accents, punctuation and uppercases for reliable Spanish comparisons.
+ */
+export function normalizeSpanish(text = '') {
+  return String(text)
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toUpperCase()
+    .replace(/[^A-ZÑ0-9\s]/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+/**
+ * Computes simple similarity ratio (0..1) based on Dice bigrams for anti-truth / anti-duplicate bluff checks.
+ */
+export function spanishSimilarity(a, b) {
+  const s1 = normalizeSpanish(a).replace(/\s+/g, '');
+  const s2 = normalizeSpanish(b).replace(/\s+/g, '');
+  if (!s1 || !s2) return 0;
+  if (s1 === s2) return 1;
+  if (s1.includes(s2) || s2.includes(s1)) {
+    return Math.min(s1.length, s2.length) / Math.max(s1.length, s2.length);
+  }
+  if (s1.length < 2 || s2.length < 2) return 0;
+
+  const bigrams = new Map();
+  for (let i = 0; i < s1.length - 1; i++) {
+    const bg = s1.slice(i, i + 2);
+    bigrams.set(bg, (bigrams.get(bg) || 0) + 1);
+  }
+  let matches = 0;
+  for (let i = 0; i < s2.length - 1; i++) {
+    const bg = s2.slice(i, i + 2);
+    const cnt = bigrams.get(bg) || 0;
+    if (cnt > 0) {
+      bigrams.set(bg, cnt - 1);
+      matches++;
+    }
+  }
+  return (2 * matches) / ((s1.length - 1) + (s2.length - 1));
+}
+
+/**
+ * Rejects obvious keyboard-smash / gibberish in Spanish word bomb while allowing real words.
+ */
+export function isPlausibleSpanishWord(rawWord) {
+  const clean = String(rawWord || '')
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toUpperCase()
+    .replace(/[^A-ZÑ]/g, '');
+
+  if (clean.length < 3 || clean.length > 28) {
+    return { valid: false, reason: 'La palabra debe tener entre 3 y 28 letras reales.' };
+  }
+  // Reject 3+ identical consecutive letters ("AAA", "XXX", "ZZZ")
+  if (/(.)\1\1/.test(clean)) {
+    return { valid: false, reason: 'No se valen letras repetidas sin sentido.' };
+  }
+  // Must contain at least one vowel
+  const vowelCount = (clean.match(/[AEIOU]/g) || []).length;
+  if (vowelCount === 0) {
+    return { valid: false, reason: 'Debe contener vocales como una palabra real.' };
+  }
+  // Reject extreme consonant clusters (4+ consonants in a row like "XXXTR", "ASDFG", "ZXCVB")
+  if (/[BCDFGHJKLMNÑPQRSTVWXYZ]{4,}/.test(clean)) {
+    return { valid: false, reason: 'Demasiadas consonantes seguidas: escribe una palabra real.' };
+  }
+  // Reject common keyboard mashes
+  if (/(QWERT|ASDF|ZXCV|QAZW|XXXX|ZZZZ)/.test(clean)) {
+    return { valid: false, reason: '¡Eso parece teclazo al azar! Escribe una palabra de verdad.' };
+  }
+  return { valid: true, normalized: clean };
+}

@@ -1,0 +1,40 @@
+{
+  "timestamp": "2026-11-29T23:26:26.550Z",
+  "checks": [
+    {
+      "id": "PARTY_ASSET_KEY_CONSISTENCY",
+      "title": "Consistencia de claves de assets (código vs public/assets/)",
+      "status": "PASS",
+      "details": "Todos los assets referenciados existen en disco."
+    },
+    {
+      "id": "PARTY_SOCKET_CONTRACT_SYNC",
+      "title": "Sincronización bidireccional de eventos Socket.IO",
+      "status": "PASS",
+      "details": "Todos los eventos emitidos/escuchados coinciden exactamente."
+    },
+    {
+      "id": "PARTY_PHASE_FSM_PARITY",
+      "title": "Paridad de máquina de estados (fases backend vs vistas TV y Móvil)",
+      "status": "PASS",
+      "details": "Todas las fases backend están manejadas."
+    },
+    {
+      "id": "PARTY_ENGINE_BOILERPLATE_DRY",
+      "title": "Arquitectura OpenGame: BasePartyGame, lifecycle sin fugas y contrato único",
+      "status": "PASS",
+      "details": "Los 7 motores extienden BasePartyGame sin timers huérfanos y emiten tutorial uniforme."
+    },
+    {
+      "id": "PARTY_TUTORIAL_CTA_PARITY",
+      "title": "Integridad de package.json y cobertura de MOBILE_CTAS por juego",
+      "status": "PASS",
+      "details": "Configuración consistente."
+    }
+  ],
+  "summary": {
+    "pass": 5,
+    "warn": 0,
+    "fail": 0
+  }
+}

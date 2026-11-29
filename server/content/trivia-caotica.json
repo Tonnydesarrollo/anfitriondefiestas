@@ -1,0 +1,219 @@
+{
+  "questions": [
+    {
+      "category": "Naturaleza Extraña",
+      "question": "¿Cuál de estos animales es conocido científicamente por defecar en forma de cubos geométricos casi perfectos?",
+      "options": [
+        "El Wombat australiano",
+        "El Ornitorrinco",
+        "La Hiena manchada",
+        "El Perezoso de tres dedos"
+      ],
+      "correctIndex": 0,
+      "explanation": "El wombat tiene intestinos elásticos en los bordes que moldean sus heces en cubos para que no rueden de las rocas.",
+      "audiences": [
+        "familia",
+        "cerebritos",
+        "amigos"
+      ]
+    },
+    {
+      "category": "Historia Curiosa",
+      "question": "¿Qué alimento fue utilizado originalmente como medicina contra la diarrea y la indigestión en el siglo XIX?",
+      "options": [
+        "La Salsa Kétchup",
+        "El Chocolate con leche",
+        "Las Papas fritas",
+        "La Mayonesa casera"
+      ],
+      "correctIndex": 0,
+      "explanation": "En 1834, el Dr. John Cook Bennett vendía kétchup en píldoras como cura estomacal milagrosa.",
+      "audiences": [
+        "familia",
+        "cerebritos",
+        "amigos"
+      ]
+    },
+    {
+      "category": "Inventos Ridículos",
+      "question": "¿Por qué inventó Nintendo las tarjetas de juego de Switch con un sabor extremadamente amargo?",
+      "options": [
+        "Para evitar que los niños (o adultos curiosos) se las traguen",
+        "Porque el químico preserva los circuitos",
+        "Fue un error de fábrica en Kioto",
+        "Para evitar que las mascotas las muerdan"
+      ],
+      "correctIndex": 0,
+      "explanation": "Están recubiertas de benzoato de denatonio, la sustancia más amarga conocida por el ser humano.",
+      "audiences": [
+        "familia",
+        "cerebritos",
+        "amigos"
+      ]
+    },
+    {
+      "category": "Récords Mundiales",
+      "question": "¿Cuánto duró la guerra más corta de toda la historia de la humanidad?",
+      "options": [
+        "Entre 38 y 45 minutos (Reino Unido vs Zanzíbar)",
+        "3 horas exactas",
+        "1 día y medio",
+        "12 minutos"
+      ],
+      "correctIndex": 0,
+      "explanation": "Ocurrió el 27 de agosto de 1896. El sultán huyó tras 38 minutos de bombardeo naval.",
+      "audiences": [
+        "familia",
+        "cerebritos",
+        "amigos"
+      ]
+    },
+    {
+      "category": "Ciencia Asombrosa",
+      "question": "Si pudieras doblar una hoja de papel estándar de 0.1 mm exactamente 42 veces por la mitad, ¿hasta dónde llegaría?",
+      "options": [
+        "Hasta la Luna",
+        "Hasta la cima del Monte Everest",
+        "Cruzaría el Océano Atlántico",
+        "Apenas mediría 2 metros"
+      ],
+      "correctIndex": 0,
+      "explanation": "Por crecimiento exponencial (2^42), el grosor resultante sería de aproximadamente 439,804 kilómetros, superando la distancia a la Luna.",
+      "audiences": [
+        "cerebritos"
+      ]
+    },
+    {
+      "category": "Tecnología Vintage",
+      "question": "¿Cuál fue el primer nombre que los creadores consideraron para el buscador Google antes de registrarlo?",
+      "options": [
+        "BackRub",
+        "PageSearch",
+        "WebIndex",
+        "GoogolPlex"
+      ],
+      "correctIndex": 0,
+      "explanation": "Larry Page y Sergey Brin lo llamaron BackRub en 1996 porque analizaba los enlaces entrantes (backlinks).",
+      "audiences": [
+        "cerebritos",
+        "amigos"
+      ]
+    },
+    {
+      "category": "Psicología y Citas",
+      "question": "Según estudios de psicología social, ¿cuánto tiempo tarda en promedio una persona en decidir si le atrae alguien en una cita?",
+      "options": [
+        "Menos de 30 segundos",
+        "Aproximadamente 15 minutos",
+        "Al terminar la primera bebida",
+        "Exactamente 1 hora"
+      ],
+      "correctIndex": 0,
+      "explanation": "Las señales no verbales y feromonas definen la química inicial en los primeros 30 segundos de interacción.",
+      "audiences": [
+        "parejas",
+        "amigos"
+      ]
+    },
+    {
+      "category": "Romance y Tradición",
+      "question": "¿En qué país es tradición popular de San Valentín comer pollo frito de KFC en pareja?",
+      "options": [
+        "Japón",
+        "Corea del Sur",
+        "Australia",
+        "Francia"
+      ],
+      "correctIndex": 0,
+      "explanation": "Gracias a una campaña masiva de marketing en 1974, KFC es el banquete romántico nacional japonés en Navidad y San Valentín.",
+      "audiences": [
+        "parejas",
+        "familia",
+        "amigos"
+      ]
+    },
+    {
+      "category": "Fiesta y Tragos",
+      "question": "¿Por qué los antiguos piratas realmente usaban un parche en un solo ojo?",
+      "options": [
+        "Para tener un ojo adaptado a la oscuridad al bajar a la bodega",
+        "Porque la mayoría perdía un ojo por pólvora",
+        "Como símbolo de rango y respeto",
+        "Para intimidar a los prisioneros"
+      ],
+      "correctIndex": 0,
+      "explanation": "Al pasar de la cubierta soleada a la bodega oscura, cambiaban el parche de ojo y veían al instante sin esperar adaptación.",
+      "audiences": [
+        "amigos",
+        "cerebritos"
+      ]
+    },
+    {
+      "category": "Insólito & Cringe",
+      "question": "¿En qué país es legal casarse legalmente con un holograma o personaje ficticio de anime?",
+      "options": [
+        "Japón (a través de la empresa Gatebox)",
+        "Corea del Norte",
+        "Suiza",
+        "Estonia"
+      ],
+      "correctIndex": 0,
+      "explanation": "Cientos de personas han recibido certificados ceremoniales oficiales de la empresa de tecnología Gatebox en Tokio.",
+      "audiences": [
+        "amigos"
+      ]
+    },
+    {
+      "category": "Cultura Pop",
+      "question": "¿Qué banda de rock aseguró una vez sus piernas, dedos o lengua por millones de dólares; de hecho, Gene Simmons aseguró su...",
+      "options": [
+        "Lengua por 1 millón",
+        "Peluca afro",
+        "Guitarra hacha",
+        "Botas de plataforma"
+      ],
+      "correctIndex": 0,
+      "explanation": "El bajista de KISS aseguró su famosa lengua por un millón de dólares en los años 70.",
+      "audiences": [
+        "familia",
+        "amigos",
+        "parejas",
+        "cerebritos"
+      ]
+    },
+    {
+      "category": "Ciencia Bizarra",
+      "question": "¿Qué planeta del Sistema Solar tiene un día más largo que su propio año?",
+      "options": [
+        "Venus",
+        "Mercurio",
+        "Urano",
+        "Neptuno"
+      ],
+      "correctIndex": 0,
+      "explanation": "Venus tarda 243 días terrestres en girar sobre su eje, pero solo 225 días en dar la vuelta al Sol.",
+      "audiences": [
+        "familia",
+        "cerebritos",
+        "amigos"
+      ]
+    },
+    {
+      "category": "Inventos Locos",
+      "question": "¿Qué alimento fue inventado por accidente porque un niño dejó su bebida afuera en una noche helada con el palito adentro?",
+      "options": [
+        "La paleta helada (Popsicle)",
+        "El algodón de azúcar",
+        "La gelatina",
+        "El cereal inflado"
+      ],
+      "correctIndex": 0,
+      "explanation": "Frank Epperson tenía 11 años en 1905 cuando dejó agua saborizada con un agitador en el porche congelado.",
+      "audiences": [
+        "familia",
+        "cerebritos",
+        "parejas"
+      ]
+    }
+  ]
+}

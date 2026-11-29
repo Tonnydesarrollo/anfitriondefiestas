@@ -7,28 +7,37 @@ export function renderDilemasTv(g, { renderSharedPodiumOrResults }) {
 
   const d = g.dilemma || {};
   const isReveal = g.phase === 'REVEAL';
+  const isIntro = g.phase === 'INTRO';
+  const isChoice = g.phase === 'CHOICE';
   const pctA = isReveal ? (g.percentA ?? 50) : 50;
   const pctB = isReveal ? (g.percentB ?? 50) : 50;
 
+  let headerPill = '⚖️ DILEMA IMPOSIBLE — DECIDE EN TU TELÉFONO';
+  if (isIntro) headerPill = g.hotSeatPlayerName ? `🔥 RONDA FINAL: SILLA CALIENTE DE ${g.hotSeatPlayerName.toUpperCase()}` : '⚖️ ESCUCHA EL DILEMA EN LA TV';
+  if (isChoice && g.hotSeatPlayerName) headerPill = `🔥 ¿QUÉ ELEGIRÁ ${g.hotSeatPlayerName.toUpperCase()}?`;
+  if (isReveal) headerPill = '📊 ¡VEREDICTO DEL VOTÓMETRO!';
+
   return `
     <div style="display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;gap:14px;">
-      <div class="game-banner-pill">${isReveal ? '📊 ¡VEREDICTO DEL VOTÓMETRO!' : '⚖️ DILEMA IMPOSIBLE — DECIDE EN TU TELÉFONO'}</div>
+      <div class="game-banner-pill">${headerPill}</div>
       <article class="jb-card big-prompt-card" style="padding:20px 28px;margin-bottom:2px;">
         <h2>${escapeHtml(d.question || 'Elige una postura')}</h2>
       </article>
 
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:18px;width:100%;max-width:960px;">
         <article class="jb-card" style="padding:22px;background:#e0f2fe;border-color:#0284c7;">
-          <div style="display:flex;justify-content:space-between;align-items:center;">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
             <span class="jb-pill" style="background:#0284c7;color:#fff;">PORTAL A</span>
+            ${isReveal && g.aiPreferredChoice === 'A' ? '<span class="jb-pill" style="background:var(--jb-gold);">🤖 VOTO IA</span>' : ''}
             ${isReveal ? `<strong style="font-family:var(--font-display);font-size:1.85rem;color:#0369a1;">${pctA}%</strong>` : ''}
           </div>
           <p style="font-family:var(--font-display);font-size:1.45rem;margin-top:12px;line-height:1.2;">${escapeHtml(d.optionA || '')}</p>
         </article>
 
         <article class="jb-card" style="padding:22px;background:#ffedd5;border-color:#ea580c;">
-          <div style="display:flex;justify-content:space-between;align-items:center;">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
             <span class="jb-pill" style="background:#ea580c;color:#fff;">PORTAL B</span>
+            ${isReveal && g.aiPreferredChoice === 'B' ? '<span class="jb-pill" style="background:var(--jb-gold);">🤖 VOTO IA</span>' : ''}
             ${isReveal ? `<strong style="font-family:var(--font-display);font-size:1.85rem;color:#c2410c;">${pctB}%</strong>` : ''}
           </div>
           <p style="font-family:var(--font-display);font-size:1.45rem;margin-top:12px;line-height:1.2;">${escapeHtml(d.optionB || '')}</p>

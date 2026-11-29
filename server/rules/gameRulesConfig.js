@@ -139,10 +139,10 @@ export const TUTORIALS_CONFIG = {
       { step: 3, title: 'Mira el Votómetro', description: 'Observa la revelación dramática de porcentajes en la TV.', icon: '📊' }
     ],
     scoringEconomy: [
-      { event: 'Acierto de Mayoría', points: '+200 pts', description: 'Si predices correctamente la opción ganadora del salón (x2 en ronda final).', icon: '🎯' },
-      { event: 'Acierto de Veredicto IA', points: '+150 pts', description: 'Si aciertas la opción preferida por el retorcido algoritmo del Anfitrión.', icon: '🤖' },
-      { event: 'Bono Lobo Solitario', points: '+350 pts', description: 'Si eres el ÚNICO jugador de la sala que eligió esa opción.', icon: '🐺' },
-      { event: 'Dilema Dorado (50/50)', points: '+250 pts', description: 'Bono especial para todos si la sala queda dividida exactamente a la mitad.', icon: '✨' }
+      { event: 'Acierto de Mayoría / Silla Caliente', points: '+300 pts', description: 'Si predices la postura ganadora del salón o de la Silla Caliente (x2 en ronda final).', icon: '🎯' },
+      { event: 'Coincidencia con Veredicto IA', points: '+150 pts', description: 'Si compartes la postura elegida por el Anfitrión IA.', icon: '🤖' },
+      { event: 'Oveja Negra (4+ jugadores)', points: '+100 pts', description: 'Pequeño consuelo si eres el único con esa opción en salas de 4 o más.', icon: '🐺' },
+      { event: 'Dilema Dorado (50/50)', points: '+200 pts', description: 'Bono especial en salas de 4+ si el grupo queda dividido exactamente a la mitad.', icon: '✨' }
     ],
     hostNarration: '¡Llegó la hora de Dilemas Extremos! Les presentaré situaciones morales absurdas e incómodas. En sus celulares, elijan qué harían y apuesten qué votará la mayoría del salón. ¡Veamos qué tan retorcidos son sus amigos!'
   },
@@ -192,15 +192,15 @@ export const TUTORIALS_CONFIG = {
   'telepatia-fiesta': {
     gameId: 'telepatia-fiesta',
     title: 'Telepatía de Fiesta',
-    tagline: '¡Calibra el dial mental y sintoniza con la frecuencia de tus amigos!',
+    tagline: '¡El Psíquico ve el objetivo secreto, lanza 1 señal y todos calibran el dial!',
     durationSeconds: 12,
-    objective: 'Mueve tu dial de 0% a 100% en un dilema subjetivo para coincidir exactamente con la mente colmena del grupo.',
+    objective: 'En cada ronda, un jugador es el Psíquico Emisor y conoce el porcentaje secreto. Envía una pista para que tus amigos calibren su dial lo más cerca posible.',
     goldenRules: [
-      { number: 1, title: 'Dos Extremos Claros', description: 'La TV muestra una escala absurda del 0% al 100% entre dos posturas extremas.', icon: '📡' },
-      { number: 2, title: 'Calibra Sin Hablar', description: 'Desliza tu aguja en secreto en el teléfono intentando predecir dónde caerá el consenso.', icon: '🎛️' },
-      { number: 3, title: 'Sintonía Fina', description: 'Mientras más cerca estés de la mediana del salón (o de tu pareja), mayor será tu recompensa.', icon: '🧠' }
+      { number: 1, title: 'Objetivo Secreto del Psíquico', description: 'Un jugador ve un número secreto del 0% al 100% en su móvil y envía 1 palabra o frase guía.', icon: '🔮' },
+      { number: 2, title: 'Calibra Con La Pista', description: 'Todo el salón interpreta la señal y desliza su dial hacia donde cree que apunta el objetivo.', icon: '🎛️' },
+      { number: 3, title: 'Sintonía Mutua', description: 'Cuanto más cerca aterricen del objetivo, más puntos suman tanto los lectores como el Emisor.', icon: '🧠' }
     ],
-    hostNarration: '¡Enciendan sus antenas en Telepatía de Fiesta! Verán una escala del cero al cien por ciento. Calibren su dial en secreto para demostrar si comparten cerebro!'
+    hostNarration: '¡Enciendan sus antenas en Telepatía de Fiesta! En cada turno el Psíquico verá un objetivo secreto en su móvil y enviará una señal. ¡Calibren su dial para dar en el blanco!'
   }
 };
 
@@ -352,7 +352,7 @@ export const MOBILE_CTAS = {
       headline: '🅰️/🅱️ ELIGE TU POSTURA Y APUESTA',
       instruction: '1° Elige qué harías tú. 2° Apuesta qué crees que votará la mayoría del salón.',
       badge: '⚖️ DOBLE DECISIÓN',
-      subtext: 'Adivinar la mayoría te da +200 pts. ¡Ser la única oveja negra te da +350 pts!'
+      subtext: 'Adivinar la mayoría te da +300 pts (o +600 en Silla Caliente).'
     },
     CHOICE_SUBMITTED: {
       headline: '✅ ELECCIÓN Y APUESTA ENVIADAS',
@@ -372,6 +372,38 @@ export const MOBILE_CTAS = {
       badge: '✨ RESUMEN DE PUNTOS',
       subtext: 'Prepárate para el siguiente dilema.'
     }
+  },
+
+  'bomba-palabras': {
+    HOW_TO_PLAY: { headline: '📖 MIRA LA TV', instruction: 'Prepárate para desactivar la bomba con palabras reales.', badge: '💣 TUTORIAL', subtext: '' },
+    TICKING: { headline: '💣 ¡ACTIVO!', instruction: 'Escribe rápido o veta un farol en categorías abiertas.', badge: '🔥 CONTRARRELOJ', subtext: '' },
+    EXPLOSION: { headline: '💥 ¡KABOOM!', instruction: 'La mecha estalló.', badge: '💥 EXPLOSIÓN', subtext: '' },
+    RESULTS: { headline: '📊 MARCADOR', instruction: 'Revisa los supervivientes en pantalla.', badge: '🏆 PUNTOS', subtext: '' }
+  },
+
+  'falso-sabio': {
+    HOW_TO_PLAY: { headline: '📖 MIRA LA TV', instruction: 'Prepárate para engañar al salón.', badge: '🥸 TUTORIAL', subtext: '' },
+    LIE_WRITING: { headline: '✍️ INVENTA TU FAROL', instruction: 'Completa el dato con una mentira creíble.', badge: '🤥 ENGAÑO', subtext: '' },
+    TRUTH_VOTING: { headline: '🔍 ELIGE LA VERDAD', instruction: 'Detecta el dato real y da Like a la mentira más graciosa.', badge: '🗳️ VOTACIÓN', subtext: '' },
+    REVEAL: { headline: '📊 REVELACIÓN', instruction: 'Mira quién cayó en cada mentira.', badge: '✨ VEREDICTO', subtext: '' },
+    RESULTS: { headline: '🏆 MARCADOR', instruction: 'Revisa los puntos de la ronda.', badge: '🏆 PUNTOS', subtext: '' }
+  },
+
+  'trivia-caotica': {
+    HOW_TO_PLAY: { headline: '📖 MIRA LA TV', instruction: 'Preguntas rápidas con racha y Muerte Súbita.', badge: '💀 TUTORIAL', subtext: '' },
+    INTRO: { headline: '👀 MIRA LA TV', instruction: 'Prepárate para la pregunta.', badge: '💀 ATENTO', subtext: '' },
+    QUESTION: { headline: '⚡ ¡RESPONDE YA!', instruction: 'Elige la opción correcta antes que nadie.', badge: '⏱️ VELOCIDAD', subtext: '' },
+    REVEAL: { headline: '📊 SOLUCIÓN', instruction: 'Comprueba la respuesta correcta en TV.', badge: '🧠 DATO', subtext: '' },
+    RESULTS: { headline: '🏆 MARCADOR', instruction: 'Comprueba tu racha y posición.', badge: '🏆 PUNTOS', subtext: '' }
+  },
+
+  'telepatia-fiesta': {
+    HOW_TO_PLAY: { headline: '📖 MIRA LA TV', instruction: 'Psíquico Emisor + Objetivo Secreto.', badge: '📡 TUTORIAL', subtext: '' },
+    INTRO: { headline: '🔮 MIRA TU ROL', instruction: 'Descubre quién será el Psíquico Emisor.', badge: '📡 PREPARADO', subtext: '' },
+    CLUE_WRITING: { headline: '🔮 SEÑAL TELEPÁTICA', instruction: 'El Psíquico escribe una palabra guía para su número secreto.', badge: '✍️ PISTA', subtext: '' },
+    SPECTRUM: { headline: '🎛️ CALIBRA TU DIAL', instruction: 'Desliza tu aguja de 0% a 100% siguiendo la señal.', badge: '📡 SINTONÍA', subtext: '' },
+    REVEAL: { headline: '🎯 ¡OBJETIVO REVELADO!', instruction: 'Comprueba qué tan cerca quedó tu dial.', badge: '🧠 AFINIDAD', subtext: '' },
+    RESULTS: { headline: '🏆 MARCADOR', instruction: 'Revisa los puntos de telepatía.', badge: '🏆 PUNTOS', subtext: '' }
   }
 };
 

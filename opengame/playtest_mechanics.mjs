@@ -1,0 +1,210 @@
+/**
+ * OpenGame Deep Mechanics Playtest Probe
+ * Exercises edge cases, scoring fairness, pacing, exploits and contract alignment across all 7 games.
+ */
+import fs from 'fs';
+import path from 'path';
+import { fileURLToPath } from 'url';
+import { io as ioClient } from 'socket.io-client';
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const falsoSabioBank = JSON.parse(fs.readFileSync(path.join(__dirname, '../server/content/falso-sabio.json'), 'utf8'));
+
+const URL = 'http://localhost:3000';
+const sleep = (ms) => new Promise(r => setTimeout(r, ms));
+
+async function setupRoom(gameId, names) {
+  const host = ioClient(URL, { reconnection: false });
+  await new Promise(r => host.on('connect', r));
+  let latestHostState = null;
+  host.on('host:state_update', s => { latestHostState = s; });
+
+  const created = await new Promise(r => host.emit('host:create_room', {}, r));
+  const code = created.roomCode;
+  await new Promise(r => host.emit('host:set_game', { gameId }, r));
+
+  const players = [];
+  for (const name of names) {
+    const s = ioClient(URL, { reconnection: false });
+    await new Promise(r => s.on('connect', r));
+    const playerObj = { name, socket: s, priv: null };
+    s.on('player:state_update', p => { playerObj.priv = p; });
+    await new Promise(r => s.emit('player:join', { roomCode: code, playerName: name, deviceToken: `pt_${name}_${Date.now()}` }, r));
+    players.push(playerObj);
+  }
+  await sleep(150);
+  return { host, players, getHost: () => latestHostState, close: () => { host.disconnect(); players.forEach(p => p.socket.disconnect()); } };
+}
+
+async function runPlaytest() {
+  const findings = [];
+
+  // TEST 1: Duelo de Ocurrencias with 2 Players (checks zero eligible voters!)
+  {
+    const sim = await setupRoom('duelo-ocurrencias', ['Ana', 'Beto']);
+    await new Promise(r => sim.host.emit('host:start_game', {}, r));
+    await sleep(120);
+    sim.host.emit('host:skip_timer'); // HOW_TO_PLAY -> ANSWERING
+    await sleep(200);
+    for (const p of sim.players) {
+      const ans = {};
+      for (const pr of (p.priv?.game?.prompts || [])) ans[pr.duelId] = `Chiste de ${p.name}`;
+      p.socket.emit('player:submit_answers', { answers: ans });
+    }
+    await sleep(300);
+    const st = sim.getHost()?.game;
+    const anyCanVote = sim.players.some(p => !p.priv?.game?.isDuelist && p.priv?.game?.phase === 'VOTING');
+    findings.push({
+      game: 'duelo-ocurrencias (2P edge)',
+      passed: anyCanVote === true && st?.phase === 'VOTING',
+      phaseAfterSubmit: st?.phase,
+      votersAvailableIn2P: anyCanVote
+    });
+    sim.close();
+  }
+
+  // TEST 2: Bomba de Palabras spam exploit ('ASDF' on open category)
+  {
+    const sim = await setupRoom('bomba-palabras', ['Ana', 'Beto']);
+    await new Promise(r => sim.host.emit('host:start_game', {}, r));
+    await sleep(120);
+    // Find open category round by restarting at most a few skips or testing active turn
+    sim.host.emit('host:skip_timer'); // HOW_TO_PLAY -> INTRO
+    await sleep(100);
+    sim.host.emit('host:skip_timer'); // INTRO -> TICKING
+    await sleep(150);
+    const st = sim.getHost()?.game;
+    const active = sim.players.find(p => p.priv?.game?.isMyTurn);
+    const gibberishWord = st?.filter ? `QQQ${st.filter}ZZZ` : 'QQQZZZ';
+    const res = await new Promise(r => active.socket.emit('player:submit_bomba_word', { word: gibberishWord }, r));
+    const passed = res?.success === false;
+    findings.push({
+      game: 'bomba-palabras (anti-spam exploit)',
+      passed,
+      prompt: st?.prompt,
+      filter: st?.filter,
+      testedGibberish: gibberishWord,
+      acceptedByServer: res?.success,
+      error: res?.error || null
+    });
+    sim.close();
+  }
+
+  // TEST 3: Falso Sabio exact-truth exploit, duplicate lies, RESULTS phase & randomized non-repeating draw
+  {
+    const sim1 = await setupRoom('falso-sabio', ['Ana', 'Beto', 'Carlos']);
+    await new Promise(r => sim1.host.emit('host:start_game', {}, r));
+    await sleep(120);
+    sim1.host.emit('host:skip_timer'); // -> LIE_WRITING
+    await sleep(180);
+    const q1 = sim1.getHost()?.game?.fact;
+    const matchedQ = (falsoSabioBank.questions || []).find(f => f.fact === q1);
+    const actualTruth = matchedQ?.truth || 'Muerto de un infarto';
+
+    const lieRes = await new Promise(r => sim1.players[0].socket.emit('player:submit_falso_lie', { lie: actualTruth }, r));
+    // Now submit valid distinct lie from P0, then attempt identical duplicate from P1
+    await new Promise(r => sim1.players[0].socket.emit('player:submit_falso_lie', { lie: 'En secreto comiendo tacos' }, r));
+    const dupRes = await new Promise(r => sim1.players[1].socket.emit('player:submit_falso_lie', { lie: 'En secreto comiendo tacos' }, r));
+    await new Promise(r => sim1.players[1].socket.emit('player:submit_falso_lie', { lie: 'Mirando el techo' }, r));
+    await new Promise(r => sim1.players[2].socket.emit('player:submit_falso_lie', { lie: 'Dormido en el bus' }, r));
+    await sleep(250);
+
+    sim1.players.forEach(p => {
+      const selectable = p.priv?.game?.choices || [];
+      const pick = selectable.find(c => c.text !== p.priv?.game?.myLie)?.text || selectable[0]?.text;
+      if (pick) p.socket.emit('player:submit_falso_vote', { choice: pick });
+    });
+    await sleep(300);
+    sim1.host.emit('host:skip_timer'); // REVEAL -> RESULTS
+    await sleep(200);
+    const roundResPhase = sim1.getHost()?.game?.phase;
+    sim1.close();
+
+    // Check non-repeating questions across back-to-back matches on up to 2 samples (bank has 30 items)
+    const seenFacts = new Set([q1]);
+    for (let k = 0; k < 2; k++) {
+      const sim2 = await setupRoom('falso-sabio', ['Ana', 'Beto', 'Carlos']);
+      await new Promise(r => sim2.host.emit('host:start_game', {}, r));
+      await sleep(100);
+      sim2.host.emit('host:skip_timer');
+      await sleep(140);
+      seenFacts.add(sim2.getHost()?.game?.fact);
+      sim2.close();
+    }
+
+    const passed = lieRes?.success === false && dupRes?.success === false && roundResPhase === 'RESULTS' && seenFacts.size >= 2;
+    findings.push({
+      game: 'falso-sabio (replayability & truth/dup guards)',
+      passed,
+      truthAcceptedAsLie: lieRes?.success,
+      duplicateLieAccepted: dupRes?.success,
+      uniqueRound1QuestionsAcross3Matches: seenFacts.size,
+      roundResultsPhaseEmitted: roundResPhase
+    });
+  }
+
+  // TEST 4: Dilemas Extremos Majority Winner >= Lone Wolf Payout
+  {
+    const sim = await setupRoom('dilemas-extremos', ['Ana', 'Beto', 'Carlos']);
+    await new Promise(r => sim.host.emit('host:start_game', {}, r));
+    await sleep(120);
+    sim.host.emit('host:skip_timer'); // HOW_TO_PLAY -> INTRO
+    await sleep(120);
+    sim.host.emit('host:skip_timer'); // INTRO -> CHOICE
+    await sleep(150);
+    // Ana & Beto pick A and predict A (winners of majority); Carlos picks B alone and predicts B (wrong!)
+    sim.players[0].socket.emit('player:choose_dilemma', { choice: 'A', prediction: 'A' });
+    sim.players[1].socket.emit('player:choose_dilemma', { choice: 'A', prediction: 'A' });
+    sim.players[2].socket.emit('player:choose_dilemma', { choice: 'B', prediction: 'B' });
+    await sleep(300);
+    sim.host.emit('host:skip_timer'); // REVEAL -> RESULTS
+    await sleep(200);
+    const lb = sim.getHost()?.game?.leaderboard || [];
+    const anaScore = lb.find(x => x.name === 'Ana')?.score ?? 0;
+    const carlosScore = lb.find(x => x.name === 'Carlos')?.score ?? 0;
+    const passed = anaScore > carlosScore;
+    findings.push({
+      game: 'dilemas-extremos (balance 3P)',
+      passed,
+      majorityWinnerScore: anaScore,
+      loneWolfScore: carlosScore
+    });
+    sim.close();
+  }
+
+  // TEST 5: Telepatía 2P Psychic Emitter Role Clarity & Secret Target Privacy
+  {
+    const sim = await setupRoom('telepatia-fiesta', ['Ana', 'Beto']);
+    await new Promise(r => sim.host.emit('host:start_game', {}, r));
+    await sleep(120);
+    sim.host.emit('host:skip_timer'); // HOW_TO_PLAY -> INTRO
+    await sleep(120);
+    sim.host.emit('host:skip_timer'); // INTRO -> CLUE_WRITING
+    await sleep(180);
+    const p0 = sim.players[0].priv?.game;
+    const p1 = sim.players[1].priv?.game;
+    const senderExposed = typeof p0?.isSender === 'boolean' && typeof p1?.isSender === 'boolean' && p0.isSender !== p1.isSender;
+    const secretPrivateOnly = typeof p0?.secretTarget === 'number' && p1?.secretTarget === null;
+    const passed = senderExposed && secretPrivateOnly;
+    findings.push({
+      game: 'telepatia-fiesta (2P role clarity & private target)',
+      passed,
+      p0IsSender: p0?.isSender,
+      p1IsSender: p1?.isSender,
+      p0HasTarget: typeof p0?.secretTarget === 'number',
+      p1TargetHidden: p1?.secretTarget === null
+    });
+    sim.close();
+  }
+
+  console.log('\n=== OPENGAME PLAYTEST MECHANICS REPORT ===');
+  console.log(JSON.stringify(findings, null, 2));
+  const failed = findings.filter(f => !f.passed);
+  if (failed.length > 0) {
+    console.error(`\nFAIL: ${failed.length} mechanics assertion(s) regressed.`);
+    process.exit(1);
+  }
+  console.log(`\nALL ${findings.length} MECHANICS INVARIANTS PASSED.`);
+}
+
+runPlaytest().catch(err => { console.error(err); process.exit(1); });

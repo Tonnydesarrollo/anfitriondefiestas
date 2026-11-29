@@ -9,6 +9,9 @@ import { renderBombaController } from '/controller/games/bomba-palabras.js';
 import { renderFalsoController } from '/controller/games/falso-sabio.js';
 import { renderTriviaController } from '/controller/games/trivia-caotica.js';
 import { renderTelepatiaController } from '/controller/games/telepatia-fiesta.js';
+import { renderTrazoController } from '/controller/games/trazo-expres.js';
+import { renderPactoController } from '/controller/games/pacto-traicion.js';
+import { renderSubastaController } from '/controller/games/subasta-caotica.js';
 
 const CTRL_RENDERERS = {
   'duelo-ocurrencias': renderDueloController,
@@ -17,7 +20,10 @@ const CTRL_RENDERERS = {
   'bomba-palabras': renderBombaController,
   'falso-sabio': renderFalsoController,
   'trivia-caotica': renderTriviaController,
-  'telepatia-fiesta': renderTelepatiaController
+  'telepatia-fiesta': renderTelepatiaController,
+  'trazo-expres': renderTrazoController,
+  'pacto-traicion': renderPactoController,
+  'subasta-caotica': renderSubastaController
 };
 
 const els = {
@@ -112,14 +118,38 @@ function renderConnectedState(priv) {
 
   const g = priv.game;
   if (!g || priv.status === 'LOBBY') {
-    const key = `LOBBY:${priv.roomCode}`;
+    const isTeams = priv.playMode === 'TEAMS';
+    const myTeam = me.team === 'blue' ? 'blue' : 'red';
+    const key = `LOBBY:${priv.roomCode}:${priv.playMode}:${myTeam}`;
     if (lastRenderKey !== key) {
       lastRenderKey = key;
-      els.padStage.innerHTML = renderWaitCard(
-        `¡Estás dentro, ${me.name || 'Crack'}!`,
-        'Ya sales en el escenario principal. Usa los emojis de abajo para reaccionar mientras entran tus amigos.',
-        c
-      );
+      els.padStage.innerHTML = `
+        ${renderWaitCard(
+          `¡Estás dentro, ${me.name || 'Crack'}!`,
+          isTeams
+            ? `Modo Equipos activo. Estás en el ${myTeam === 'blue' ? '🔵 Equipo Azul' : '🔴 Equipo Rojo'}.`
+            : 'Ya sales en el escenario principal. Usa los emojis de abajo para reaccionar mientras entran tus amigos.',
+          c
+        )}
+        ${isTeams ? `
+          <div class="ctrl-card" style="margin-top:10px;text-align:center;">
+            <strong style="display:block;margin-bottom:8px;font-family:var(--font-display);">ELIGE TU EQUIPO</strong>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+              <button type="button" class="jb-btn team-pick-btn" data-team="red" style="background:${myTeam === 'red' ? '#E63946' : '#fff'};color:${myTeam === 'red' ? '#fff' : '#12101d'};">🔴 ROJO</button>
+              <button type="button" class="jb-btn team-pick-btn" data-team="blue" style="background:${myTeam === 'blue' ? '#2563EB' : '#fff'};color:${myTeam === 'blue' ? '#fff' : '#12101d'};">🔵 AZUL</button>
+            </div>
+          </div>
+        ` : ''}
+      `;
+      if (isTeams) {
+        els.padStage.querySelectorAll('.team-pick-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            partyAudio.unlock();
+            partyAudio.playSfx('pop');
+            socket.emit('player:switch_team', { team: btn.dataset.team });
+          });
+        });
+      }
     }
     return;
   }

@@ -86,6 +86,9 @@ def run_bench():
         "falso-sabio",
         "trivia-caotica",
         "telepatia-fiesta",
+        "trazo-expres",
+        "pacto-traicion",
+        "subasta-caotica",
     ]
 
     report = {
@@ -209,6 +212,21 @@ def run_bench():
                         elif mp.locator("#teleForm").count() > 0:
                             mp.click('#teleForm button[type="submit"]')
                             g_rep["actionsTested"].append(f"{pname}:telepatia_submit")
+                        elif mp.locator("#trazoDoneBtn").count() > 0:
+                            mp.click("#trazoDoneBtn")
+                            g_rep["actionsTested"].append(f"{pname}:trazo_done")
+                        elif mp.locator(".trazo-guess-btn").count() > 0:
+                            mp.locator(".trazo-guess-btn").first.click()
+                            g_rep["actionsTested"].append(f"{pname}:trazo_guess")
+                        elif mp.locator(".pacto-sig-btn").count() > 0:
+                            mp.locator(".pacto-sig-btn").first.click()
+                            g_rep["actionsTested"].append(f"{pname}:pacto_signal")
+                        elif mp.locator("#pactoCoopBtn").count() > 0:
+                            mp.click("#pactoCoopBtn")
+                            g_rep["actionsTested"].append(f"{pname}:pacto_choice")
+                        elif mp.locator(".subasta-bid-btn").count() > 0:
+                            mp.locator(".subasta-bid-btn").last.click()
+                            g_rep["actionsTested"].append(f"{pname}:subasta_bid")
                     except Exception:
                         pass
 

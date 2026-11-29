@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-11-29T23:26:26.550Z",
+  "timestamp": "2026-11-29T23:44:39.611Z",
   "checks": [
     {
       "id": "PARTY_ASSET_KEY_CONSISTENCY",
@@ -23,7 +23,7 @@
       "id": "PARTY_ENGINE_BOILERPLATE_DRY",
       "title": "Arquitectura OpenGame: BasePartyGame, lifecycle sin fugas y contrato único",
       "status": "PASS",
-      "details": "Los 7 motores extienden BasePartyGame sin timers huérfanos y emiten tutorial uniforme."
+      "details": "Los 10 motores extienden BasePartyGame sin timers huérfanos y emiten tutorial uniforme."
     },
     {
       "id": "PARTY_TUTORIAL_CTA_PARITY",

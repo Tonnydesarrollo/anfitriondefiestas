@@ -5,6 +5,7 @@
  */
 
 import { calculateDynamicRounds } from './rules/gameRulesConfig.js';
+import { getGameRuleMeta } from './core/contracts.js';
 
 // Readable characters omitting ambiguous symbols (no '0', 'O', '1', 'I')
 const CODE_CHARSET = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
@@ -84,6 +85,7 @@ export class RoomManager {
     }
 
     const code = this.generateCode();
+    const initialMeta = getGameRuleMeta('duelo-ocurrencias');
     const room = {
       code,
       hostSocketId,
@@ -92,12 +94,14 @@ export class RoomManager {
       status: 'LOBBY', // 'LOBBY' | 'IN_GAME' | 'FINISHED'
       currentGame: null,
       selectedGameId: 'duelo-ocurrencias',
+      playMode: 'FFA', // 'FFA' | 'TEAMS' | '1V1'
+      allowedModes: initialMeta.modes,
       totalRounds: 3,
       hostPersonality: 'FIESTA_PICANTE',
       audience: 'familia', // 'familia' | 'cerebritos' | 'parejas' | 'amigos'
       players: new Map(), // socketId -> Player
-      minPlayers: 2,
-      maxPlayers: 10
+      minPlayers: initialMeta.minPlayers,
+      maxPlayers: initialMeta.maxPlayers
     };
 
     this.rooms.set(code, room);
@@ -108,7 +112,7 @@ export class RoomManager {
   }
 
   /**
-   * Updates selected party game.
+   * Updates selected party game and enforces its honest minPlayers & allowed playModes.
    * @param {string} code 
    * @param {string} gameId 
    * @returns {boolean}
@@ -116,10 +120,58 @@ export class RoomManager {
   setSelectedGame(code, gameId) {
     const room = this.getRoom(code);
     if (!room) return false;
+    const meta = getGameRuleMeta(gameId);
     room.selectedGameId = gameId;
+    room.minPlayers = meta.minPlayers;
+    room.maxPlayers = meta.maxPlayers;
+    room.allowedModes = meta.modes;
+    if (!meta.modes.includes(room.playMode)) {
+      room.playMode = meta.modes[0] || 'FFA';
+    }
     const activeCount = Array.from(room.players.values()).filter(p => p.connected).length || 3;
     const pacing = calculateDynamicRounds(gameId, activeCount);
     room.totalRounds = pacing.rounds;
+    return true;
+  }
+
+  setPlayMode(code, mode) {
+    const room = this.getRoom(code);
+    if (!room) return false;
+    const meta = getGameRuleMeta(room.selectedGameId || 'duelo-ocurrencias');
+    const clean = String(mode || '').toUpperCase();
+    if (!meta.modes.includes(clean)) return false;
+    room.playMode = clean;
+    this.rebalanceTeamsIfNeeded(room);
+    return true;
+  }
+
+  rebalanceTeamsIfNeeded(room) {
+    const players = Array.from(room.players.values());
+    let reds = players.filter(p => p.team === 'red').length;
+    let blues = players.filter(p => p.team === 'blue').length;
+    for (const p of players) {
+      if (p.team !== 'red' && p.team !== 'blue') {
+        if (reds <= blues) {
+          p.team = 'red';
+          reds++;
+        } else {
+          p.team = 'blue';
+          blues++;
+        }
+      }
+    }
+  }
+
+  switchPlayerTeam(code, socketId, preferredTeam = null) {
+    const room = this.getRoom(code);
+    if (!room || room.status !== 'LOBBY') return false;
+    const player = room.players.get(socketId);
+    if (!player) return false;
+    if (preferredTeam === 'red' || preferredTeam === 'blue') {
+      player.team = preferredTeam;
+    } else {
+      player.team = player.team === 'red' ? 'blue' : 'red';
+    }
     return true;
   }
 
@@ -273,11 +325,15 @@ export class RoomManager {
       return { success: false, error: 'El juego ya ha comenzado en esta sala.' };
     }
 
+    const existingList = Array.from(room.players.values());
+    const redCount = existingList.filter(p => p.team === 'red').length;
+    const blueCount = existingList.filter(p => p.team === 'blue').length;
     const avatar = resolvedAvatar || this.assignAvatar(room);
     const player = {
       id: socketId,
       name: cleanName,
       avatar,
+      team: redCount <= blueCount ? 'red' : 'blue',
       score: 0,
       connected: true,
       clientIp,
@@ -399,6 +455,7 @@ export class RoomManager {
       id: p.id,
       name: p.name,
       avatar: p.avatar,
+      team: p.team || 'red',
       score: p.score,
       connected: p.connected
     }));
@@ -414,11 +471,15 @@ export class RoomManager {
       room.totalRounds = dynamicPacing.rounds;
     }
 
+    const meta = getGameRuleMeta(room.selectedGameId || 'duelo-ocurrencias');
+
     return {
       roomCode: room.code,
       status: room.status,
       hostConnected: room.hostConnected,
       selectedGameId: room.selectedGameId || 'duelo-ocurrencias',
+      playMode: room.playMode || meta.modes[0] || 'FFA',
+      allowedModes: room.allowedModes || meta.modes,
       totalRounds: room.totalRounds || dynamicPacing.rounds,
       dynamicPacing,
       audience: room.audience || 'familia',
@@ -454,10 +515,14 @@ export class RoomManager {
     return {
       roomCode: room.code,
       status: room.status,
+      selectedGameId: room.selectedGameId || 'duelo-ocurrencias',
+      playMode: room.playMode || 'FFA',
+      allowedModes: room.allowedModes || ['FFA'],
       me: {
         id: player.id,
         name: player.name,
         avatar: player.avatar,
+        team: player.team || 'red',
         score: player.score,
         connected: player.connected
       },

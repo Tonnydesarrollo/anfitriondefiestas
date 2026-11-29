@@ -65,6 +65,7 @@
               <h2 id="featuredGameTitle">Duelo de Ocurrencias</h2>
               <p id="featuredGameDesc">Respuestas absurdas cara a cara. Todo el salón vota por la mejor.</p>
               <div id="audiencePills" class="audience-pills"></div>
+              <div id="modePills" class="mode-pills"></div>
             </div>
           </article>
 
@@ -83,19 +84,19 @@
           </article>
         </aside>
 
-        <!-- Right 7-Game Pack Selector + Cast Couch -->
+        <!-- Right 10-Game Pack Selector + Cast Couch -->
         <section class="lobby-right">
           <div class="pack-strip-header">
-            <h3>ELIGE UN SHOW DEL PACK (7 JUEGOS)</h3>
+            <h3>ELIGE UN SHOW DEL PACK (10 JUEGOS)</h3>
             <span id="playerCounterBadge" class="jb-pill">0 / 10 EN ESCENARIO</span>
           </div>
 
-          <div id="packGrid" class="pack-grid" role="listbox" aria-label="Catálogo de 7 juegos"></div>
+          <div id="packGrid" class="pack-grid" role="listbox" aria-label="Catálogo de 10 juegos"></div>
 
           <div class="cast-stage-panel jb-card-dark">
             <div class="cast-stage-header">
               <span>ESPECTADORES Y CONCURSANTES LISTOS</span>
-              <span class="cast-hint">Cuando entren 2 o más amigos (o pulsa Iniciar para jugar con Bots), comienza el espectáculo.</span>
+              <span id="lobbyMinPlayersHint" class="cast-hint">Algunos juegos son 1v1 / Equipos (2+) y otros grupales (3+).</span>
             </div>
             <div id="lobbyPlayersGrid" class="lobby-players-grid"></div>
 

@@ -1,0 +1,28 @@
+{
+  "prompts": [
+    { "word": "Gato con sombrero", "category": "Animales", "audiences": ["familia", "amigos"], "decoys": ["Perro con gafas", "Zorro elegante", "Ratón cocinero"] },
+    { "word": "Pizza con piña", "category": "Comida", "audiences": ["familia", "amigos", "parejas"], "decoys": ["Taco gigante", "Hamburguesa doble", "Pastel de fresa"] },
+    { "word": "Ovni secuestrando una vaca", "category": "Ciencia Ficción", "audiences": ["familia", "amigos", "cerebritos"], "decoys": ["Cohete en la luna", "Helicóptero nocturno", "Avión de papel"] },
+    { "word": "Pulpo tocando batería", "category": "Música", "audiences": ["familia", "amigos"], "decoys": ["Araña tejiendo", "Calamar gigante", "Cangrejo guitarrista"] },
+    { "word": "Robot tomando café", "category": "Tecnología", "audiences": ["familia", "cerebritos"], "decoys": ["Tostadora enojada", "Licuadora espacial", "Televisor antiguo"] },
+    { "word": "Tiburón en patineta", "category": "Deportes", "audiences": ["familia", "amigos"], "decoys": ["Delfín saltando", "Cocodrilo en bici", "Pingüino esquiando"] },
+    { "word": "Dinosaurio con paraguas", "category": "Prehistoria", "audiences": ["familia"], "decoys": ["Dragón durmiendo", "Lagarto gigante", "Jirafa bajo la lluvia"] },
+    { "word": "Semaforo derretido", "category": "Surrealismo", "audiences": ["amigos", "cerebritos"], "decoys": ["Reloj de Dalí", "Helado cayendo", "Farol roto"] },
+    { "word": "Taco llorando", "category": "Comida", "audiences": ["amigos", "parejas"], "decoys": ["Chile picante", "Burrito feliz", "Empanada rota"] },
+    { "word": "Fantasma en el gimnasio", "category": "Terror", "audiences": ["amigos", "familia"], "decoys": ["Momia corriendo", "Esqueleto bailando", "Sábana volando"] },
+    { "word": "Pinguino con corbata", "category": "Animales", "audiences": ["familia", "parejas"], "decoys": ["Búho profesor", "Pato elegante", "Foca aplaudiendo"] },
+    { "word": "Volcán de chocolate", "category": "Naturaleza", "audiences": ["familia", "parejas"], "decoys": ["Montaña nevada", "Fuente de soda", "Castillo de arena"] },
+    { "word": "Cactus abrazando un globo", "category": "Humor", "audiences": ["familia", "amigos", "parejas"], "decoys": ["Piña con lentes", "Árbol en maceta", "Erizo asustado"] },
+    { "word": "Cena romántica a la luz de velas", "category": "Romance", "audiences": ["parejas"], "decoys": ["Desayuno en la cama", "Picnic en el parque", "Brindis de año nuevo"] },
+    { "word": "Corazón roto con curita", "category": "Romance", "audiences": ["parejas", "amigos"], "decoys": ["Carta de amor", "Anillo perdido", "Manzana mordida"] },
+    { "word": "Agujero negro tragando estrellas", "category": "Espacio", "audiences": ["cerebritos", "familia"], "decoys": ["Eclipse solar", "Remolino marino", "Ojo gigante"] },
+    { "word": "Científico loco con matraz", "category": "Ciencia", "audiences": ["cerebritos", "familia"], "decoys": ["Mago con poción", "Chef probando sopa", "Alquimista antiguo"] },
+    { "word": "Caballo de Troya", "category": "Historia", "audiences": ["cerebritos"], "decoys": ["Carreta medieval", "Jirafa de madera", "Castillo fortificado"] },
+    { "word": "Sirenita cargando el celular", "category": "Fantasía", "audiences": ["amigos", "parejas"], "decoys": ["Pez con audífonos", "Medusa brillante", "Hada con laptop"] },
+    { "word": "Abuela ninja", "category": "Acción", "audiences": ["amigos", "familia"], "decoys": ["Chef con cuchillos", "Pirata en silla", "Samurái con bastón"] },
+    { "word": "Llamarada de dragón", "category": "Fantasía", "audiences": ["familia", "amigos"], "decoys": ["Faro encendido", "Fogata nocturna", "Cohete despegando"] },
+    { "word": "Escalera al cielo", "category": "Símbolos", "audiences": ["parejas", "cerebritos"], "decoys": ["Tobogán gigante", "Puente colgante", "Torre inclinada"] },
+    { "word": "Monstruo debajo de la cama", "category": "Terror", "audiences": ["familia", "amigos"], "decoys": ["Perro escondido", "Zapato perdido", "Sombra en la puerta"] },
+    { "word": "Bomba con mecha encendida", "category": "Acción", "audiences": ["familia", "amigos", "cerebritos"], "decoys": ["Sandía con vela", "Olla hirviendo", "Balón pinchado"] }
+  ]
+}

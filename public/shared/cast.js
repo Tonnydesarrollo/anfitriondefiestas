@@ -3,15 +3,22 @@
  * Sculpted Cast Roster, Audiences, and Host Personalities.
  */
 
+export const PLAY_MODES = [
+  { id: 'FFA', label: 'Todos vs Todos', short: 'FFA', icon: '👑' },
+  { id: 'TEAMS', label: 'Equipos Rojo vs Azul', short: 'EQUIPOS', icon: '⚔️' },
+  { id: '1V1', label: 'Duelo 1 vs 1', short: '1V1', icon: '⚡' }
+];
+
 export const GAME_CATALOG = [
   {
     id: 'duelo-ocurrencias',
     title: 'Duelo de Ocurrencias',
-    shortTag: 'CHISTES 1V1',
+    shortTag: 'CHISTES 3+',
     tagline: 'Respuestas absurdas cara a cara. Todo el salón vota por la mejor.',
     poster: '/assets/posters/duelo-ocurrencias.jpg',
-    minPlayers: 2,
-    recommended: '3-8 jug.',
+    minPlayers: 3,
+    modes: ['FFA', 'TEAMS'],
+    recommended: '3-10 jug.',
     accent: '#FF6B1A',
     accentAlt: '#00B4D8',
     stageClass: 'theme-duelo'
@@ -19,10 +26,11 @@ export const GAME_CATALOG = [
   {
     id: 'impostor-silicio',
     title: 'El Impostor de Silicio',
-    shortTag: 'DEDUCCIÓN',
+    shortTag: 'DEDUCCIÓN 3+',
     tagline: 'Todos conocen la palabra secreta menos uno. Pistas crípticas y juicio.',
     poster: '/assets/posters/impostor-silicio.jpg',
     minPlayers: 3,
+    modes: ['FFA'],
     recommended: '3-10 jug.',
     accent: '#C1121F',
     accentAlt: '#F4A261',
@@ -31,46 +39,50 @@ export const GAME_CATALOG = [
   {
     id: 'dilemas-extremos',
     title: 'Dilemas Extremos',
-    shortTag: 'CONSENSOS',
+    shortTag: 'CONSENSOS 3+',
     tagline: 'Decisiones imposibles, apuestas secretas y el implacable Votómetro.',
     poster: '/assets/posters/dilemas-extremos.jpg',
-    minPlayers: 2,
-    recommended: '2-10 jug.',
+    minPlayers: 3,
+    modes: ['FFA', 'TEAMS'],
+    recommended: '3-10 jug.',
     accent: '#FF5400',
     accentAlt: '#0096C7',
     stageClass: 'theme-dilemas'
   },
   {
-    id: 'bomba-palabras',
-    title: 'Bomba de Palabras',
-    shortTag: 'CONTRARRELOJ',
-    tagline: 'Completa una palabra con la sílaba activa antes de que estalle en tus manos.',
-    poster: '/assets/posters/bomba-palabras.jpg',
-    minPlayers: 2,
-    recommended: '2-10 jug.',
-    accent: '#FFBE0B',
-    accentAlt: '#FB5607',
-    stageClass: 'theme-bomba'
-  },
-  {
     id: 'falso-sabio',
     title: 'Falso Sabio',
-    shortTag: 'ENGAÑOS',
+    shortTag: 'ENGAÑOS 3+',
     tagline: 'Inventa mentiras tan creíbles como una enciclopedia y cobra por cada víctima.',
     poster: '/assets/posters/falso-sabio.jpg',
-    minPlayers: 2,
+    minPlayers: 3,
+    modes: ['FFA', 'TEAMS'],
     recommended: '3-10 jug.',
     accent: '#D62828',
     accentAlt: '#F5EFE0',
     stageClass: 'theme-falso'
   },
   {
+    id: 'bomba-palabras',
+    title: 'Bomba de Palabras',
+    shortTag: '1V1 / EQUIPOS',
+    tagline: 'Completa una palabra con la sílaba activa antes de que estalle en tus manos.',
+    poster: '/assets/posters/bomba-palabras.jpg',
+    minPlayers: 2,
+    modes: ['1V1', 'TEAMS', 'FFA'],
+    recommended: '2-10 jug.',
+    accent: '#FFBE0B',
+    accentAlt: '#FB5607',
+    stageClass: 'theme-bomba'
+  },
+  {
     id: 'trivia-caotica',
     title: 'Trivia Caótica',
-    shortTag: 'TERROR POP',
-    tagline: 'Trivia macabra de cultura pop con bonos relámpago y ronda final doble.',
+    shortTag: '1V1 / EQUIPOS',
+    tagline: 'Trivia macabra de cultura pop con asaltos 1v1, rachas y Muerte Súbita X2.',
     poster: '/assets/posters/trivia-caotica.jpg',
     minPlayers: 2,
+    modes: ['1V1', 'TEAMS', 'FFA'],
     recommended: '2-10 jug.',
     accent: '#9B1D20',
     accentAlt: '#00E5FF',
@@ -79,14 +91,54 @@ export const GAME_CATALOG = [
   {
     id: 'telepatia-fiesta',
     title: 'Telepatía de Fiesta',
-    shortTag: 'MENTE COLMENA',
-    tagline: 'Calibra el dial secreto de 0% a 100% para sintonizar con todo el grupo.',
+    shortTag: '1V1 / EQUIPOS',
+    tagline: 'El Emisor lanza la señal secreta y los demás sintonizan su dial mental.',
     poster: '/assets/posters/telepatia-fiesta.jpg',
     minPlayers: 2,
+    modes: ['1V1', 'TEAMS', 'FFA'],
     recommended: '2-10 jug.',
     accent: '#06D6A0',
     accentAlt: '#FF2E93',
     stageClass: 'theme-telepatia'
+  },
+  {
+    id: 'trazo-expres',
+    title: 'Trazo Exprés',
+    shortTag: '1V1 / EQUIPOS',
+    tagline: 'Dibuja en vivo desde tu celular mientras tu equipo o rivales intentan adivinar.',
+    poster: '/assets/posters/trazo-expres.jpg',
+    minPlayers: 2,
+    modes: ['1V1', 'TEAMS', 'FFA'],
+    recommended: '2-10 jug.',
+    accent: '#00D4FF',
+    accentAlt: '#FFD60A',
+    stageClass: 'theme-trazo'
+  },
+  {
+    id: 'pacto-traicion',
+    title: 'Pacto y Traición',
+    shortTag: '1V1 / EQUIPOS',
+    tagline: '¿Divides el botín o apuñalas por la espalda? Pura teoría de juegos en vivo.',
+    poster: '/assets/posters/pacto-traicion.jpg',
+    minPlayers: 2,
+    modes: ['1V1', 'TEAMS', 'FFA'],
+    recommended: '2-10 jug.',
+    accent: '#10B981',
+    accentAlt: '#EF4444',
+    stageClass: 'theme-pacto'
+  },
+  {
+    id: 'subasta-caotica',
+    title: 'Subasta Trampa',
+    shortTag: '1V1 / EQUIPOS',
+    tagline: 'Puja en secreto por cofres misteriosos, pistas espía y bombas disfrazadas.',
+    poster: '/assets/posters/subasta-caotica.jpg',
+    minPlayers: 2,
+    modes: ['1V1', 'TEAMS', 'FFA'],
+    recommended: '2-10 jug.',
+    accent: '#7C3AED',
+    accentAlt: '#F59E0B',
+    stageClass: 'theme-subasta'
   }
 ];
 

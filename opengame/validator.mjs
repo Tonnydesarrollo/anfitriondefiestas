@@ -109,7 +109,10 @@ function addCheck(id, title, status, details) {
     { id: 'bomba-palabras', backend: 'bombaPalabras.js', front: 'bomba-palabras.js' },
     { id: 'falso-sabio', backend: 'falsoSabio.js', front: 'falso-sabio.js' },
     { id: 'trivia-caotica', backend: 'triviaCaotica.js', front: 'trivia-caotica.js' },
-    { id: 'telepatia-fiesta', backend: 'telepatiaFiesta.js', front: 'telepatia-fiesta.js' }
+    { id: 'telepatia-fiesta', backend: 'telepatiaFiesta.js', front: 'telepatia-fiesta.js' },
+    { id: 'trazo-expres', backend: 'trazoExpres.js', front: 'trazo-expres.js' },
+    { id: 'pacto-traicion', backend: 'pactoTraicion.js', front: 'pacto-traicion.js' },
+    { id: 'subasta-caotica', backend: 'subastaCaotica.js', front: 'subasta-caotica.js' }
   ];
 
   const sharedTv = fs.readFileSync(path.join(ROOT, 'public', 'tv', 'tvApp.js'), 'utf8');
@@ -168,7 +171,7 @@ function addCheck(id, title, status, details) {
     'Arquitectura OpenGame: BasePartyGame, lifecycle sin fugas y contrato único',
     dryOk ? 'PASS' : 'WARN',
     dryOk
-      ? 'Los 7 motores extienden BasePartyGame sin timers huérfanos y emiten tutorial uniforme.'
+      ? 'Los 10 motores extienden BasePartyGame sin timers huérfanos y emiten tutorial uniforme.'
       : { notExtendingBase, rawSetTimeouts, rawIntervals, missingCanonicalTutorial }
   );
 }

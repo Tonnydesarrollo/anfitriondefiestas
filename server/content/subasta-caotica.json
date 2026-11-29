@@ -1,0 +1,21 @@
+{
+  "startingCredits": 1000,
+  "items": [
+    { "name": "Lingote de Oro Macizo", "emoji": "🪙", "value": 850, "isTrap": false, "audiences": ["familia", "amigos", "cerebritos"], "spyClue": "Pesa muchísimo y brilla puro. Tesoro real.", "publicRange": "+200 a +950 PTS" },
+    { "name": "Maletín con Dinamita Cronometrada", "emoji": "🧨", "value": -350, "isTrap": true, "audiences": ["familia", "amigos"], "spyClue": "¡Oíste un tictac metálico adentro! Huele a pólvora.", "publicRange": "-400 a +800 PTS" },
+    { "name": "Corona del Anfitrión", "emoji": "👑", "value": 950, "isTrap": false, "audiences": ["familia", "parejas", "amigos"], "spyClue": "Auténtica joya real, sin trampa escondida.", "publicRange": "+300 a +1000 PTS" },
+    { "name": "Sushi de hace Tres Semanas", "emoji": "🍣", "value": -300, "isTrap": true, "audiences": ["amigos", "familia", "parejas"], "spyClue": "Peligro biológico grave: ¡quema puntos al abrirlo!", "publicRange": "-350 a +750 PTS" },
+    { "name": "Diamante Estelar", "emoji": "💎", "value": 750, "isTrap": false, "audiences": ["familia", "parejas", "cerebritos"], "spyClue": "Auténtica gema certificada de alto valor.", "publicRange": "+150 a +900 PTS" },
+    { "name": "Multa de Tránsito Retroactiva", "emoji": "📄", "value": -250, "isTrap": true, "audiences": ["amigos", "familia"], "spyClue": "Adentro solo hay deudas y sellos rojos.", "publicRange": "-300 a +650 PTS" },
+    { "name": "Cáliz de Victoria", "emoji": "🏆", "value": 650, "isTrap": false, "audiences": ["familia", "amigos"], "spyClue": "Vale una pequeña fortuna positiva.", "publicRange": "+100 a +800 PTS" },
+    { "name": "Contrato con Letra Chica", "emoji": "🖋️", "value": -400, "isTrap": true, "audiences": ["cerebritos", "amigos", "parejas"], "spyClue": "¡Es una trampa legal brutal! Haz que pujen otros.", "publicRange": "-400 a +900 PTS" },
+    { "name": "Reliquia Cuántica Sellada", "emoji": "⚛️", "value": 900, "isTrap": false, "audiences": ["cerebritos", "familia"], "spyClue": "Energía pura positiva: vale oro.", "publicRange": "+200 a +950 PTS" },
+    { "name": "Caja Fuerte de los Secretos", "emoji": "🔐", "value": 700, "isTrap": false, "audiences": ["parejas", "amigos"], "spyClue": "Llena de bonos reales sin trampas.", "publicRange": "+150 a +850 PTS" },
+    { "name": "Regalo Sospechosamente Barato", "emoji": "🎁", "value": -280, "isTrap": true, "audiences": ["parejas", "familia"], "spyClue": "Está vacío y te cobra gastos de envío.", "publicRange": "-300 a +700 PTS" },
+    { "name": "Moneda Antigua de Colección", "emoji": "🏺", "value": 600, "isTrap": false, "audiences": ["cerebritos", "familia"], "spyClue": "Pieza genuina de museo con saldo positivo.", "publicRange": "+100 a +750 PTS" },
+    { "name": "Batería Hinchada de Celular", "emoji": "🔋", "value": -320, "isTrap": true, "audiences": ["amigos", "cerebritos"], "spyClue": "Va a explotar en tus manos si la compras.", "publicRange": "-350 a +850 PTS" },
+    { "name": "Boleto Dorado VIP", "emoji": "🎫", "value": 800, "isTrap": false, "audiences": ["familia", "amigos", "parejas"], "spyClue": "Pase real con ganancia segura enorme.", "publicRange": "+200 a +900 PTS" },
+    { "name": "Tarjeta Clónica Sin Fondos", "emoji": "💳", "value": -350, "isTrap": true, "audiences": ["amigos", "parejas"], "spyClue": "Saldo negativo escondido. ¡No caigas!", "publicRange": "-350 a +800 PTS" },
+    { "name": "Cofre del Pirata Borracho", "emoji": "🏴‍☠️", "value": 550, "isTrap": false, "audiences": ["familia", "amigos"], "spyClue": "Tiene monedas auténticas en el fondo.", "publicRange": "+100 a +700 PTS" }
+  ]
+}

@@ -39,28 +39,34 @@ async function setupRoom(gameId, names) {
 async function runPlaytest() {
   const findings = [];
 
-  // TEST 1: Duelo de Ocurrencias with 2 Players (checks zero eligible voters!)
+  // TEST 1: Honest minPlayers & 1V1 / TEAMS mode rules (don't force 1v1 on 3+ games!)
   {
-    const sim = await setupRoom('duelo-ocurrencias', ['Ana', 'Beto']);
-    await new Promise(r => sim.host.emit('host:start_game', {}, r));
-    await sleep(120);
-    sim.host.emit('host:skip_timer'); // HOW_TO_PLAY -> ANSWERING
-    await sleep(200);
-    for (const p of sim.players) {
-      const ans = {};
-      for (const pr of (p.priv?.game?.prompts || [])) ans[pr.duelId] = `Chiste de ${p.name}`;
-      p.socket.emit('player:submit_answers', { answers: ans });
-    }
-    await sleep(300);
-    const st = sim.getHost()?.game;
-    const anyCanVote = sim.players.some(p => !p.priv?.game?.isDuelist && p.priv?.game?.phase === 'VOTING');
+    const simDuelo = await setupRoom('duelo-ocurrencias', ['Ana', 'Beto']);
+    const dueloMin = simDuelo.getHost()?.minPlayers;
+    const dueloRejects1v1 = await new Promise(r => simDuelo.host.emit('host:set_play_mode', { playMode: '1V1' }, r));
+    await new Promise(r => simDuelo.host.emit('host:set_game', { gameId: 'dilemas-extremos' }, r));
+    await sleep(100);
+    const dilemasMin = simDuelo.getHost()?.minPlayers;
+    await new Promise(r => simDuelo.host.emit('host:set_game', { gameId: 'falso-sabio' }, r));
+    await sleep(100);
+    const falsoMin = simDuelo.getHost()?.minPlayers;
+    await new Promise(r => simDuelo.host.emit('host:set_game', { gameId: 'pacto-traicion' }, r));
+    await sleep(100);
+    const pactoMin = simDuelo.getHost()?.minPlayers;
+    const pactoAccepts1v1 = await new Promise(r => simDuelo.host.emit('host:set_play_mode', { playMode: '1V1' }, r));
+    const pactoAcceptsTeams = await new Promise(r => simDuelo.host.emit('host:set_play_mode', { playMode: 'TEAMS' }, r));
+    simDuelo.close();
+
     findings.push({
-      game: 'duelo-ocurrencias (2P edge)',
-      passed: anyCanVote === true && st?.phase === 'VOTING',
-      phaseAfterSubmit: st?.phase,
-      votersAvailableIn2P: anyCanVote
+      game: 'honest-1v1-and-teams-rules',
+      passed: dueloMin === 3 && dilemasMin === 3 && falsoMin === 3 && pactoMin === 2 && dueloRejects1v1?.success === false && pactoAccepts1v1?.success === true && pactoAcceptsTeams?.success === true,
+      dueloMin,
+      dilemasMin,
+      falsoMin,
+      pactoMin,
+      dueloRejected1v1: dueloRejects1v1?.success === false,
+      pactoAccepted1v1AndTeams: pactoAccepts1v1?.success === true && pactoAcceptsTeams?.success === true
     });
-    sim.close();
   }
 
   // TEST 2: Bomba de Palabras spam exploit ('ASDF' on open category)
@@ -193,6 +199,58 @@ async function runPlaytest() {
       p1IsSender: p1?.isSender,
       p0HasTarget: typeof p0?.secretTarget === 'number',
       p1TargetHidden: p1?.secretTarget === null
+    });
+    sim.close();
+  }
+
+  // TEST 6: Pacto y Traición game-theory payoff & Teams lobby switching
+  {
+    const sim = await setupRoom('pacto-traicion', ['Ana', 'Beto', 'Carlos', 'Diana']);
+    await new Promise(r => sim.host.emit('host:set_play_mode', { playMode: 'TEAMS' }, r));
+    await new Promise(r => sim.players[0].socket.emit('player:switch_team', { team: 'red' }, r));
+    await new Promise(r => sim.players[1].socket.emit('player:switch_team', { team: 'blue' }, r));
+    await new Promise(r => sim.host.emit('host:start_game', {}, r));
+    await sleep(120);
+    sim.host.emit('host:skip_timer'); // -> NEGOTIATION
+    await sleep(120);
+    sim.host.emit('host:skip_timer'); // -> DECISION
+    await sleep(150);
+    // Everyone chooses TRAICIONAR -> mutual explosion, all stay at 0 (no free exploit)
+    sim.players.forEach(p => p.socket.emit('player:submit_pacto_choice', { choice: 'TRAICIONAR' }));
+    await sleep(600);
+    const st = sim.getHost()?.game;
+    const allZeroAfterMutualBetray = (st?.leaderboard || []).every(x => x.score === 0);
+    findings.push({
+      game: 'pacto-traicion (mutual betrayal penalty & TEAMS)',
+      passed: st?.phase === 'REVEAL' && allZeroAfterMutualBetray && Array.isArray(st?.teamStandings),
+      phase: st?.phase,
+      allZeroAfterMutualBetray,
+      hasTeamStandings: Array.isArray(st?.teamStandings)
+    });
+    sim.close();
+  }
+
+  // TEST 7: Subasta Trampa Spy clue privacy (only spy sees spyClue) & 1v1 credits deduction
+  {
+    const sim = await setupRoom('subasta-caotica', ['Ana', 'Beto']);
+    await new Promise(r => sim.host.emit('host:start_game', {}, r));
+    await sleep(120);
+    sim.host.emit('host:skip_timer'); // -> PREVIEW
+    await sleep(150);
+    const p0 = sim.players[0].priv?.game;
+    const p1 = sim.players[1].priv?.game;
+    const spyPrivacyOk = p0?.isSpy === true && typeof p0?.spyClue === 'string' && p1?.isSpy === false && p1?.spyClue === null;
+    sim.host.emit('host:skip_timer'); // -> BIDDING
+    await sleep(150);
+    sim.players[0].socket.emit('player:submit_subasta_bid', { amount: 400 });
+    sim.players[1].socket.emit('player:submit_subasta_bid', { amount: 200 });
+    await sleep(600);
+    const winnerCredits = sim.players[0].priv?.game?.credits;
+    findings.push({
+      game: 'subasta-caotica (spy privacy & sealed bid)',
+      passed: spyPrivacyOk && winnerCredits === 600,
+      spyPrivacyOk,
+      winnerCreditsLeft: winnerCredits
     });
     sim.close();
   }

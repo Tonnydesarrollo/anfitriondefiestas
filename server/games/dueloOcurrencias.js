@@ -59,50 +59,28 @@ export class DueloOcurrencias extends BasePartyGame {
     const players = this.getConnectedPlayers();
     const n = players.length;
 
-    const promptTexts = this.getFreshPrompts(Math.max(2, n));
+    const promptTexts = this.getFreshPrompts(Math.max(3, n));
     this.duels = [];
 
-    if (n === 2) {
-      // 2-Player Smart Fix: each player duels against a hidden House AI Comedian so the other player ALWAYS votes!
-      for (let i = 0; i < 2; i++) {
-        const p = players[i];
-        this.duels.push({
-          id: `duel_${this.currentRound}_${i}`,
-          promptText: promptTexts[i],
-          player1Id: p.id,
-          player1Name: p.name,
-          player2Id: '__HOUSE_AI__',
-          player2Name: 'Comediante IA',
-          answer1: '',
-          answer2: this.getHouseAiAnswer(),
-          displayA: null,
-          displayB: null,
-          votes: new Map(),
-          fastVoters: [],
-          aiJudgement: null
-        });
-      }
-    } else {
-      // Circular pairing (cap max 5 duels per round so large parties stay brisk)
-      for (let i = 0; i < n; i++) {
-        const player1 = players[i];
-        const player2 = players[(i + 1) % n];
-        this.duels.push({
-          id: `duel_${this.currentRound}_${i}`,
-          promptText: promptTexts[i % promptTexts.length],
-          player1Id: player1.id,
-          player1Name: player1.name,
-          player2Id: player2.id,
-          player2Name: player2.name,
-          answer1: '',
-          answer2: '',
-          displayA: null,
-          displayB: null,
-          votes: new Map(),
-          fastVoters: [],
-          aiJudgement: null
-        });
-      }
+    // Authentic 3+ human circular pairing (each player writes for 2 prompts and votes on others)
+    for (let i = 0; i < n; i++) {
+      const player1 = players[i];
+      const player2 = players[(i + 1) % n];
+      this.duels.push({
+        id: `duel_${this.currentRound}_${i}`,
+        promptText: promptTexts[i % promptTexts.length],
+        player1Id: player1.id,
+        player1Name: player1.name,
+        player2Id: player2.id,
+        player2Name: player2.name,
+        answer1: '',
+        answer2: '',
+        displayA: null,
+        displayB: null,
+        votes: new Map(),
+        fastVoters: [],
+        aiJudgement: null
+      });
     }
 
     this.roundScoreDeltas.clear();

@@ -33,6 +33,29 @@ export class BasePartyGame {
     return Array.from(this.room.players.values()).filter(p => p.connected);
   }
 
+  getPlayMode() {
+    return this.room?.playMode || 'FFA';
+  }
+
+  getTeamPlayers(teamId) {
+    return this.getConnectedPlayers().filter(p => (p.team || 'red') === teamId);
+  }
+
+  getTeamStandings() {
+    if (this.getPlayMode() !== 'TEAMS') return null;
+    const teams = {
+      red: { id: 'red', name: 'Equipo Rojo', emoji: '🔴', color: '#E63946', score: 0, roundDelta: 0, members: [] },
+      blue: { id: 'blue', name: 'Equipo Azul', emoji: '🔵', color: '#2563EB', score: 0, roundDelta: 0, members: [] }
+    };
+    for (const p of this.room.players.values()) {
+      const tid = p.team === 'blue' ? 'blue' : 'red';
+      teams[tid].score += (p.score || 0);
+      teams[tid].roundDelta += (p.lastRoundGain || 0);
+      teams[tid].members.push({ id: p.id, name: p.name, avatar: p.avatar, score: p.score || 0, connected: p.connected });
+    }
+    return [teams.red, teams.blue].sort((a, b) => b.score - a.score);
+  }
+
   resetAllScores() {
     for (const p of this.room.players.values()) {
       p.score = 0;
@@ -142,6 +165,7 @@ export class BasePartyGame {
           id: p.id,
           name: p.name,
           avatar: p.avatar,
+          team: p.team || 'red',
           score: p.score || 0,
           roundDelta: p.lastRoundGain || 0,
           connected: p.connected
@@ -159,6 +183,9 @@ export class BasePartyGame {
     const isTieForFirst = sorted.length > 1 && sorted[0].score === sorted[1].score && topScore > 0;
     const isCoChampion = isTieForFirst && (player.score || 0) === topScore;
     return {
+      team: player.team || 'red',
+      playMode: this.getPlayMode(),
+      teamStandings: this.getTeamStandings(),
       totalScore: player.score || 0,
       roundDelta: player.lastRoundGain || 0,
       rank: isCoChampion ? 1 : myRank,

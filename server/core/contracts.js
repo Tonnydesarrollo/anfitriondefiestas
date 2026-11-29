@@ -10,6 +10,29 @@ export const HOST_PERSONALITIES_LIST = [
   { id: 'ZEN_PASIVO_AGRESIVO', label: 'Zen Pasivo-Agresivo (Místico)' }
 ];
 
+export const PLAY_MODES_LIST = [
+  { id: 'FFA', label: 'Todos vs Todos', short: 'FFA', icon: '👑' },
+  { id: 'TEAMS', label: 'Equipos (Rojo vs Azul)', short: 'EQUIPOS', icon: '⚔️' },
+  { id: '1V1', label: 'Duelo 1 vs 1', short: '1V1', icon: '⚡' }
+];
+
+export const GAME_MODE_RULES = {
+  'duelo-ocurrencias': { minPlayers: 3, maxPlayers: 10, modes: ['FFA', 'TEAMS'] },
+  'impostor-silicio':  { minPlayers: 3, maxPlayers: 10, modes: ['FFA'] },
+  'dilemas-extremos':  { minPlayers: 3, maxPlayers: 10, modes: ['FFA', 'TEAMS'] },
+  'falso-sabio':       { minPlayers: 3, maxPlayers: 10, modes: ['FFA', 'TEAMS'] },
+  'bomba-palabras':    { minPlayers: 2, maxPlayers: 10, modes: ['1V1', 'TEAMS', 'FFA'] },
+  'trivia-caotica':    { minPlayers: 2, maxPlayers: 10, modes: ['1V1', 'TEAMS', 'FFA'] },
+  'telepatia-fiesta':  { minPlayers: 2, maxPlayers: 10, modes: ['1V1', 'TEAMS', 'FFA'] },
+  'trazo-expres':      { minPlayers: 2, maxPlayers: 10, modes: ['1V1', 'TEAMS', 'FFA'] },
+  'pacto-traicion':    { minPlayers: 2, maxPlayers: 10, modes: ['1V1', 'TEAMS', 'FFA'] },
+  'subasta-caotica':   { minPlayers: 2, maxPlayers: 10, modes: ['1V1', 'TEAMS', 'FFA'] }
+};
+
+export function getGameRuleMeta(gameId) {
+  return GAME_MODE_RULES[gameId] || { minPlayers: 2, maxPlayers: 10, modes: ['FFA'] };
+}
+
 export const CANONICAL_PHASES = Object.freeze({
   HOW_TO_PLAY: 'HOW_TO_PLAY',
   RESULTS: 'RESULTS',

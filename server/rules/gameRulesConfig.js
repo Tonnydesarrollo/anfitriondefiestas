@@ -201,6 +201,48 @@ export const TUTORIALS_CONFIG = {
       { number: 3, title: 'Sintonía Mutua', description: 'Cuanto más cerca aterricen del objetivo, más puntos suman tanto los lectores como el Emisor.', icon: '🧠' }
     ],
     hostNarration: '¡Enciendan sus antenas en Telepatía de Fiesta! En cada turno el Psíquico verá un objetivo secreto en su móvil y enviará una señal. ¡Calibren su dial para dar en el blanco!'
+  },
+
+  'trazo-expres': {
+    gameId: 'trazo-expres',
+    title: 'Trazo Exprés',
+    tagline: '¡Dibuja en vivo desde tu teléfono y haz que adivinen antes que el reloj!',
+    durationSeconds: 12,
+    objective: 'En cada ronda un Artista traza el concepto secreto en vivo hacia la TV mientras su equipo o todo el salón compiten por descifrarlo.',
+    goldenRules: [
+      { number: 1, title: 'Trazo en Directo', description: 'El Artista dibuja en la pantalla de su móvil; cada trazo aparece al instante en la TV.', icon: '🎨' },
+      { number: 2, title: 'Sin Letras ni Números', description: 'Dibuja objetos y escenas puras. Tienes 26 segundos antes de pasar a la fase de respuesta.', icon: '✏️' },
+      { number: 3, title: 'Adivina Más Rápido', description: 'Quien acierte primero gana bono de velocidad (+200 PTS) y premia al dibujante.', icon: '⚡' }
+    ],
+    hostNarration: '¡Preparen los dedos en Trazo Exprés! Alguien dibujará en vivo en la pantalla del salón mientras los demás intentan adivinar qué diablos es ese garabato!'
+  },
+
+  'pacto-traicion': {
+    gameId: 'pacto-traicion',
+    title: 'Pacto y Traición',
+    tagline: '¿Divides el botín en paz o clavas el cuchillo por la espalda?',
+    durationSeconds: 12,
+    objective: 'Negocia en las mesas de pacto y elige en secreto: si ambos cooperan, reparten el bote. Si uno traiciona, se lo lleva todo.',
+    goldenRules: [
+      { number: 1, title: 'Negocia sin Piedad', description: 'Envía promesas (o amenazas) a tu rival antes de cerrar la bóveda.', icon: '🤝' },
+      { number: 2, title: 'Cooperar o Traicionar', description: 'Cooperar + Cooperar = 50/50. Traicionar a un confiado = ¡100% del botín más bono!', icon: '🗡️' },
+      { number: 3, title: 'Doble Traición = Ruina', description: 'Si ambos traicionan en la misma mesa, la bóveda explota y ambos pierden puntos.', icon: '💥' }
+    ],
+    hostNarration: '¡Bienvenidos a Pacto y Traición! Aquí las promesas valen oro... hasta que alguien aprieta el botón de traicionar y se roba toda la bóveda.'
+  },
+
+  'subasta-caotica': {
+    gameId: 'subasta-caotica',
+    title: 'Subasta Trampa',
+    tagline: 'Pujas secretas, espías infiltrados y dinamita escondida en cada lote.',
+    durationSeconds: 12,
+    objective: 'Administra tus 1,000 monedas para ganar cofres valiosos y engañar a tus rivales para que paguen por una trampa.',
+    goldenRules: [
+      { number: 1, title: 'Un Espía Sabe la Verdad', description: 'En cada lote un jugador recibe una pista privada sobre si el cofre es tesoro o trampa.', icon: '🕵️' },
+      { number: 2, title: 'Puja Cerrada', description: 'Ofrece en secreto desde tu celular. El mayor postor paga las monedas y abre el cofre.', icon: '🔨' },
+      { number: 3, title: 'Cuidado con los Faroles', description: 'Si logras que un rival compre una trampa, ¡el Espía cobra bono por engaño!', icon: '💣' }
+    ],
+    hostNarration: '¡Abran paso al martillo de Subasta Trampa! Tienen mil monedas, información infiltrada y cofres que pueden hacerlos ricos... o volar por los aires.'
   }
 };
 
@@ -404,6 +446,31 @@ export const MOBILE_CTAS = {
     SPECTRUM: { headline: '🎛️ CALIBRA TU DIAL', instruction: 'Desliza tu aguja de 0% a 100% siguiendo la señal.', badge: '📡 SINTONÍA', subtext: '' },
     REVEAL: { headline: '🎯 ¡OBJETIVO REVELADO!', instruction: 'Comprueba qué tan cerca quedó tu dial.', badge: '🧠 AFINIDAD', subtext: '' },
     RESULTS: { headline: '🏆 MARCADOR', instruction: 'Revisa los puntos de telepatía.', badge: '🏆 PUNTOS', subtext: '' }
+  },
+
+  'trazo-expres': {
+    HOW_TO_PLAY: { headline: '📖 MIRA LA TV', instruction: 'Prepárate para dibujar y adivinar en vivo.', badge: '🎨 TUTORIAL', subtext: '' },
+    INTRO: { headline: '🎨 TURNO DE DIBUJO', instruction: 'Mira quién será el Artista de esta ronda.', badge: '✏️ PREPARADO', subtext: '' },
+    DRAWING: { headline: '✏️ ¡A DIBUJAR!', instruction: 'Dibuja en tu lienzo si eres el Artista o sigue la TV en vivo.', badge: '🎨 EN VIVO', subtext: '' },
+    GUESSING: { headline: '🔍 ¡ADIVINA EL TRAZO!', instruction: 'Elige rápidamente qué dibujó el Artista.', badge: '⚡ RESPONDE', subtext: '' },
+    REVEAL: { headline: '🎉 ¡OBRA REVELADA!', instruction: 'Comprueba cuál era la palabra real.', badge: '🖼️ VEREDICTO', subtext: '' },
+    RESULTS: { headline: '🏆 MARCADOR', instruction: 'Revisa el tablero de puntos.', badge: '🏆 PUNTOS', subtext: '' }
+  },
+
+  'pacto-traicion': {
+    HOW_TO_PLAY: { headline: '📖 MIRA LA TV', instruction: 'Cooperar o Traicionar: decide el destino de la bóveda.', badge: '🗡️ TUTORIAL', subtext: '' },
+    NEGOTIATION: { headline: '🤝 NEGOCIA CON TU MESA', instruction: 'Envía una señal táctica o promesa rápida antes de votar.', badge: '💬 TÁCTICA', subtext: '' },
+    DECISION: { headline: '⚖️ ELIGE EN SECRETO', instruction: '¿Divides el botín o apuñalas por la espalda?', badge: '🤫 DECISIÓN', subtext: '' },
+    REVEAL: { headline: '💥 ¡CARTAS SOBRE LA MESA!', instruction: 'Mira quién cumplió y quién traicionó en TV.', badge: '🪙 VEREDICTO', subtext: '' },
+    RESULTS: { headline: '🏆 MARCADOR', instruction: 'Comprueba los puntos y el Karma de la sala.', badge: '🏆 PUNTOS', subtext: '' }
+  },
+
+  'subasta-caotica': {
+    HOW_TO_PLAY: { headline: '📖 MIRA LA TV', instruction: 'Administra tus monedas y detecta trampas.', badge: '🔨 TUTORIAL', subtext: '' },
+    PREVIEW: { headline: '🔎 LOTE EN EXHIBICIÓN', instruction: 'Mira si eres el Espía secreto de este cofre.', badge: '🕵️ PISTA', subtext: '' },
+    BIDDING: { headline: '💰 ¡HAZ TU PUJA CERRADA!', instruction: 'Elige cuántas monedas arriesgas o pasa en $0.', badge: '🔨 SUBASTA', subtext: '' },
+    REVEAL: { headline: '💼 ¡COFRE ABIERTO!', instruction: 'Descubre en la TV si fue tesoro o dinamita.', badge: '💎 VEREDICTO', subtext: '' },
+    RESULTS: { headline: '🏆 MARCADOR', instruction: 'Revisa saldo de monedas y puntuación.', badge: '🏆 PUNTOS', subtext: '' }
   }
 };
 
@@ -791,6 +858,30 @@ export function calculateDynamicRounds(gameId, playerCount = 3) {
         rounds: 4,
         title: '🎓 4 PREGUNTAS INSÓLITAS (FAROLES MAESTROS Y VERDAD FINAL)',
         reason: '4 rondas de mentiras ingeniosas que dan tiempo a los rezagados para tender trampas y recuperar terreno.'
+      };
+    }
+
+    case 'trazo-expres': {
+      return {
+        rounds: 4,
+        title: '🎨 4 LIENZOS EN VIVO (TRAZO Y ADIVINANZA)',
+        reason: '4 turnos alternados para dibujar en vivo y cazar bonos de velocidad en 1v1, Equipos o FFA.'
+      };
+    }
+
+    case 'pacto-traicion': {
+      return {
+        rounds: 4,
+        title: '🗡️ 4 BÓVEDAS PROGRESIVAS (TEORÍA DE JUEGOS)',
+        reason: 'Bote creciente en 4 rondas hasta el Gran Botín Final X2.'
+      };
+    }
+
+    case 'subasta-caotica': {
+      return {
+        rounds: 4,
+        title: '🔨 4 LOTES CLANDESTINOS (ESPÍAS Y TRAMPAS)',
+        reason: '4 rondas para gestionar 1,000 monedas entre tesoros y cebos explosivos.'
       };
     }
 

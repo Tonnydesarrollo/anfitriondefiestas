@@ -19,6 +19,9 @@ body.theme-bomba { background-color: #2b0f13; --theme-accent: #ffbe0b; --theme-a
 body.theme-falso { background-color: #18181b; --theme-accent: #d62828; --theme-accent-alt: #f5efe0; }
 body.theme-trivia { background-color: #1c0b10; --theme-accent: #9b1d20; --theme-accent-alt: #00e5ff; }
 body.theme-telepatia { background-color: #161b29; --theme-accent: #06d6a0; --theme-accent-alt: #ff2e93; }
+body.theme-trazo { background-color: #0e1d26; --theme-accent: #00d4ff; --theme-accent-alt: #ffd60a; }
+body.theme-pacto { background-color: #0f211c; --theme-accent: #10b981; --theme-accent-alt: #ef4444; }
+body.theme-subasta { background-color: #1f1235; --theme-accent: #7c3aed; --theme-accent-alt: #f59e0b; }
 
 .stage-spotlights {
   position: fixed;
@@ -262,6 +265,70 @@ body.theme-telepatia { background-color: #161b29; --theme-accent: #06d6a0; --the
   transform: translateY(-1px);
 }
 
+.mode-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 6px;
+}
+
+.mode-btn {
+  border: 2.5px solid var(--jb-ink);
+  border-radius: 10px;
+  padding: 5px 9px;
+  font-family: var(--font-title);
+  font-weight: 700;
+  font-size: 0.72rem;
+  background: #fff;
+  color: var(--jb-ink);
+  cursor: pointer;
+  box-shadow: 0 3px 0 var(--jb-ink);
+  transition: transform 0.12s var(--jb-ease-out), background 0.12s;
+}
+.mode-btn.active {
+  background: var(--jb-ink);
+  color: var(--jb-gold);
+  transform: translateY(-1px);
+}
+.mode-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+.team-pill {
+  font-family: var(--font-title);
+  font-size: 0.68rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+  border: 2px solid var(--jb-ink);
+  color: #fff;
+}
+.team-pill.red { background: #e63946; }
+.team-pill.blue { background: #2563eb; }
+
+.teams-scoreboard-banner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  width: 100%;
+  max-width: 820px;
+}
+.team-banner-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 18px;
+  border-radius: 16px;
+  border: 3px solid var(--jb-ink);
+  box-shadow: 0 5px 0 var(--jb-ink);
+  color: #fff;
+  font-family: var(--font-display);
+}
+.team-banner-card.red { background: linear-gradient(135deg, #e63946, #b91c1c); }
+.team-banner-card.blue { background: linear-gradient(135deg, #2563eb, #1d4ed8); }
+
 /* Join Ticket Card */
 .join-ticket-card {
   display: flex;
@@ -354,8 +421,8 @@ body.theme-telepatia { background-color: #161b29; --theme-accent: #06d6a0; --the
 
 .pack-grid {
   display: grid;
-  grid-template-columns: repeat(7, minmax(0, 1fr));
-  gap: 10px;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 8px;
   flex-shrink: 0;
 }
 

@@ -1,4 +1,4 @@
-import { GAME_CATALOG, AUDIENCE_MODES, getGameMeta, resolveCast, renderCastImg, escapeHtml } from '/shared/cast.js';
+import { GAME_CATALOG, AUDIENCE_MODES, PLAY_MODES, getGameMeta, resolveCast, renderCastImg, escapeHtml } from '/shared/cast.js';
 import { BACKEND_URL } from '/shared/config.js';
 import { partyAudio } from '/shared/audio.js';
 
@@ -10,6 +10,9 @@ import { renderBombaTv } from '/tv/games/bomba-palabras.js';
 import { renderFalsoTv } from '/tv/games/falso-sabio.js';
 import { renderTriviaTv } from '/tv/games/trivia-caotica.js';
 import { renderTelepatiaTv } from '/tv/games/telepatia-fiesta.js';
+import { renderTrazoTv } from '/tv/games/trazo-expres.js';
+import { renderPactoTv } from '/tv/games/pacto-traicion.js';
+import { renderSubastaTv } from '/tv/games/subasta-caotica.js';
 
 const TV_RENDERERS = {
   'duelo-ocurrencias': renderDueloTv,
@@ -18,7 +21,10 @@ const TV_RENDERERS = {
   'bomba-palabras': renderBombaTv,
   'falso-sabio': renderFalsoTv,
   'trivia-caotica': renderTriviaTv,
-  'telepatia-fiesta': renderTelepatiaTv
+  'telepatia-fiesta': renderTelepatiaTv,
+  'trazo-expres': renderTrazoTv,
+  'pacto-traicion': renderPactoTv,
+  'subasta-caotica': renderSubastaTv
 };
 
 const els = {
@@ -38,6 +44,8 @@ const els = {
   featuredGameTitle: document.getElementById('featuredGameTitle'),
   featuredGameDesc: document.getElementById('featuredGameDesc'),
   audiencePills: document.getElementById('audiencePills'),
+  modePills: document.getElementById('modePills'),
+  lobbyMinPlayersHint: document.getElementById('lobbyMinPlayersHint'),
   joinUrlLabel: document.getElementById('joinUrlLabel'),
   lobbyRoomCode: document.getElementById('lobbyRoomCode'),
   lobbyQrImg: document.getElementById('lobbyQrImg'),
@@ -150,16 +158,43 @@ function renderPackGrid(selectedGameId) {
   });
 }
 
+function renderModePills(room) {
+  if (!els.modePills) return;
+  const activeMode = room.playMode || 'FFA';
+  const allowed = room.allowedModes || ['FFA'];
+  els.modePills.innerHTML = PLAY_MODES.map(m => {
+    const isAllowed = allowed.includes(m.id);
+    return `
+      <button type="button" class="mode-btn ${m.id === activeMode ? 'active' : ''}" data-mode="${m.id}" ${isAllowed ? '' : 'disabled title="Este juego no soporta este modo"'}>
+        ${m.icon} ${escapeHtml(m.short)}
+      </button>
+    `;
+  }).join('');
+
+  els.modePills.querySelectorAll('.mode-btn:not(:disabled)').forEach(btn => {
+    btn.addEventListener('click', () => {
+      partyAudio.unlock();
+      partyAudio.playSfx('pop');
+      socket.emit('host:set_play_mode', { playMode: btn.dataset.mode });
+    });
+  });
+}
+
 function renderCastSeats(room) {
   const players = room.players || [];
+  const isTeams = room.playMode === 'TEAMS';
   els.playerCounterBadge.textContent = `${players.length} / ${room.maxPlayers || 10} EN ESCENARIO`;
 
   const cards = players.map(p => {
     const c = resolveCast(p.avatar);
+    const teamTag = isTeams
+      ? `<span class="team-pill ${p.team === 'blue' ? 'blue' : 'red'}">${p.team === 'blue' ? '🔵 AZUL' : '🔴 ROJO'}</span>`
+      : '';
     return `
       <div class="cast-seat-card" style="--seat-color:${c.color}">
         ${renderCastImg(c, 'cast-seat-img')}
         <div class="cast-seat-name">${escapeHtml(p.name)}</div>
+        ${teamTag}
       </div>
     `;
   });
@@ -203,13 +238,42 @@ export function renderSharedPodiumOrResults(game) {
   const list = game.leaderboard || game.podium || game.players || [];
   const topScore = list[0]?.score || 0;
   const isTie = list.length > 1 && list[0].score === list[1].score && topScore > 0;
+  const playMode = game.playMode || state.room?.playMode || 'FFA';
+
+  // Compute or use backend team standings when in TEAMS mode
+  let teamStandings = game.teamStandings || null;
+  if (!teamStandings && playMode === 'TEAMS' && list.length > 0) {
+    const redSum = list.filter(p => (p.team || 'red') === 'red').reduce((acc, p) => acc + (p.score || 0), 0);
+    const blueSum = list.filter(p => p.team === 'blue').reduce((acc, p) => acc + (p.score || 0), 0);
+    teamStandings = [
+      { id: 'red', name: 'Equipo Rojo', emoji: '🔴', score: redSum },
+      { id: 'blue', name: 'Equipo Azul', emoji: '🔵', score: blueSum }
+    ].sort((a, b) => b.score - a.score);
+  }
+
+  const teamsBannerHtml = (playMode === 'TEAMS' && teamStandings) ? `
+    <div class="teams-scoreboard-banner">
+      ${teamStandings.map(t => `
+        <div class="team-banner-card ${t.id}">
+          <span style="font-size:1.15rem;">${t.emoji} ${escapeHtml(t.name.toUpperCase())}</span>
+          <strong style="font-family:var(--font-code);font-size:1.45rem;">${(t.score || 0).toLocaleString()} PTS</strong>
+        </div>
+      `).join('')}
+    </div>
+  ` : '';
 
   if (game.phase === 'PODIUM') {
     const top3 = list.slice(0, 3);
     const medals = ['1° LUGAR', '2° LUGAR', '3° LUGAR'];
+    const leadTeam = teamStandings?.[0];
     return `
       <div class="podium-stage">
-        <div class="podium-banner">${isTie ? '🤝 ¡EMPATE HISTÓRICO EN LA CIMA!' : '👑 ¡PODIO FINAL DEL SHOW!'}</div>
+        <div class="podium-banner">${
+          playMode === 'TEAMS' && leadTeam
+            ? (teamStandings[0].score === teamStandings[1].score ? '🤝 ¡EMPATE ENTRE EQUIPOS!' : `🏆 ¡GANA ${escapeHtml(leadTeam.name.toUpperCase())}!`)
+            : (isTie ? '🤝 ¡EMPATE HISTÓRICO EN LA CIMA!' : '👑 ¡PODIO FINAL DEL SHOW!')
+        }</div>
+        ${teamsBannerHtml}
         <div class="podium-row">
           ${top3.map((p, idx) => {
             const c = resolveCast(p.avatar);
@@ -233,17 +297,19 @@ export function renderSharedPodiumOrResults(game) {
   return `
     <div style="display:flex;flex-direction:column;align-items:center;gap:14px;width:100%;">
       <div class="game-banner-pill">TABLA DE POSICIONES — RONDA ${game.currentRound || 1}/${game.totalRounds || 3}</div>
+      ${teamsBannerHtml}
       <div class="scoreboard-grid">
         ${list.map((p, idx) => {
           const c = resolveCast(p.avatar);
           const delta = p.roundDelta ?? p.lastRoundGain ?? 0;
+          const teamDot = playMode === 'TEAMS' ? (p.team === 'blue' ? '🔵 ' : '🔴 ') : '';
           return `
             <div class="jb-card score-row-card" style="border-left:10px solid ${c.color};">
               <strong style="font-family:var(--font-display);font-size:1.3rem;">#${idx + 1}</strong>
               ${renderCastImg(c, 'score-row-avatar')}
               <div class="score-row-meta">
-                <div class="score-row-name">${escapeHtml(p.name)}</div>
-                ${delta > 0 ? `<div class="score-row-delta">+${delta} pts</div>` : ''}
+                <div class="score-row-name">${teamDot}${escapeHtml(p.name)}</div>
+                ${delta > 0 ? `<div class="score-row-delta">+${delta} pts</div>` : (delta < 0 ? `<div class="score-row-delta" style="color:#dc2626;">${delta} pts</div>` : '')}
               </div>
               <div class="score-row-total">${(p.score || 0).toLocaleString()}</div>
             </div>
@@ -339,7 +405,13 @@ function renderRoom(room) {
     els.featuredGameTitle.textContent = meta.title;
     els.featuredGameDesc.textContent = meta.tagline;
     els.lobbyRoomCode.textContent = room.roomCode;
+    if (els.lobbyMinPlayersHint) {
+      els.lobbyMinPlayersHint.textContent = meta.minPlayers >= 3
+        ? `Juego grupal (${meta.minPlayers}+ jugadores). Modos: ${(meta.modes || []).join(' / ')}`
+        : `Compatible con 1 vs 1, Equipos o Todos vs Todos (${meta.minPlayers}+ jugadores).`;
+    }
     renderAudiencePills(room.audience || 'familia');
+    renderModePills(room);
     renderPackGrid(activeGameId);
     renderCastSeats(room);
     els.stageTimerBar.classList.add('hidden');

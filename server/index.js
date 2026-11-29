@@ -21,6 +21,9 @@ import { BombaPalabras } from './games/bombaPalabras.js';
 import { FalsoSabio } from './games/falsoSabio.js';
 import { TriviaCaoticaGame } from './games/triviaCaotica.js';
 import { TelepatiaFiestaGame } from './games/telepatiaFiesta.js';
+import { TrazoExpresGame } from './games/trazoExpres.js';
+import { PactoTraicionGame } from './games/pactoTraicion.js';
+import { SubastaCaoticaGame } from './games/subastaCaotica.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -509,6 +512,30 @@ io.on('connection', (socket) => {
         customRounds
       );
       console.log(`[Host] Started Telepatía de Fiesta in room ${room.code} (${customRounds} rondas)`);
+    } else if (selectedGame === 'trazo-expres') {
+      room.currentGame = new TrazoExpresGame(
+        room,
+        (roomCode) => { syncRoomState(roomCode); },
+        (roomCode, timer) => { emitTimerTick(roomCode, timer); },
+        customRounds
+      );
+      console.log(`[Host] Started Trazo Exprés in room ${room.code} (${customRounds} rondas)`);
+    } else if (selectedGame === 'pacto-traicion') {
+      room.currentGame = new PactoTraicionGame(
+        room,
+        (roomCode) => { syncRoomState(roomCode); },
+        (roomCode, timer) => { emitTimerTick(roomCode, timer); },
+        customRounds
+      );
+      console.log(`[Host] Started Pacto y Traición in room ${room.code} (${customRounds} rondas)`);
+    } else if (selectedGame === 'subasta-caotica') {
+      room.currentGame = new SubastaCaoticaGame(
+        room,
+        (roomCode) => { syncRoomState(roomCode); },
+        (roomCode, timer) => { emitTimerTick(roomCode, timer); },
+        customRounds
+      );
+      console.log(`[Host] Started Subasta Trampa in room ${room.code} (${customRounds} rondas)`);
     } else {
       room.currentGame = new DueloOcurrencias(
         room, 
@@ -585,6 +612,22 @@ io.on('connection', (socket) => {
       console.log(`[Host] Selected game for room ${session.roomCode} changed to: ${gameId}`);
       syncRoomState(session.roomCode);
       if (typeof callback === 'function') callback({ success: true, gameId });
+    }
+  });
+
+  /**
+   * Host selects play mode (FFA | TEAMS | 1V1).
+   */
+  socket.on('host:set_play_mode', (data = {}, callback) => {
+    const session = roomManager.getSession(socket.id);
+    if (!session || !session.isHost) return;
+
+    const updated = roomManager.setPlayMode(session.roomCode, data.playMode);
+    if (updated) {
+      syncRoomState(session.roomCode);
+      if (typeof callback === 'function') callback({ success: true, playMode: data.playMode });
+    } else if (typeof callback === 'function') {
+      callback({ success: false, error: 'Este juego no soporta ese modo.' });
     }
   });
 
@@ -876,6 +919,86 @@ io.on('connection', (socket) => {
     if (!room || !room.currentGame || typeof room.currentGame.submitLike !== 'function') return;
 
     const result = room.currentGame.submitLike(socket.id, choice);
+    if (typeof callback === 'function') callback(result);
+    syncRoomState(room.code);
+  });
+
+  socket.on('player:switch_team', ({ team } = {}, callback) => {
+    const session = roomManager.getSession(socket.id);
+    if (!session || session.isHost) return;
+
+    const ok = roomManager.switchPlayerTeam(session.roomCode, socket.id, team);
+    if (typeof callback === 'function') callback({ success: ok });
+    syncRoomState(session.roomCode);
+  });
+
+  socket.on('player:submit_trazo_stroke', (strokeData = {}, callback) => {
+    const session = roomManager.getSession(socket.id);
+    if (!session || session.isHost) return;
+
+    const room = roomManager.getRoom(session.roomCode);
+    if (!room || !room.currentGame || typeof room.currentGame.submitStroke !== 'function') return;
+
+    const result = room.currentGame.submitStroke(socket.id, strokeData);
+    if (typeof callback === 'function') callback(result);
+  });
+
+  socket.on('player:submit_trazo_done', (_data = {}, callback) => {
+    const session = roomManager.getSession(socket.id);
+    if (!session || session.isHost) return;
+
+    const room = roomManager.getRoom(session.roomCode);
+    if (!room || !room.currentGame || typeof room.currentGame.finishDrawingEarly !== 'function') return;
+
+    const result = room.currentGame.finishDrawingEarly(socket.id);
+    if (typeof callback === 'function') callback(result);
+    syncRoomState(room.code);
+  });
+
+  socket.on('player:submit_trazo_guess', ({ guess }, callback) => {
+    const session = roomManager.getSession(socket.id);
+    if (!session || session.isHost) return;
+
+    const room = roomManager.getRoom(session.roomCode);
+    if (!room || !room.currentGame || typeof room.currentGame.submitGuess !== 'function') return;
+
+    const result = room.currentGame.submitGuess(socket.id, guess);
+    if (typeof callback === 'function') callback(result);
+    syncRoomState(room.code);
+  });
+
+  socket.on('player:submit_pacto_signal', ({ signal }, callback) => {
+    const session = roomManager.getSession(socket.id);
+    if (!session || session.isHost) return;
+
+    const room = roomManager.getRoom(session.roomCode);
+    if (!room || !room.currentGame || typeof room.currentGame.submitSignal !== 'function') return;
+
+    const result = room.currentGame.submitSignal(socket.id, signal);
+    if (typeof callback === 'function') callback(result);
+    syncRoomState(room.code);
+  });
+
+  socket.on('player:submit_pacto_choice', ({ choice }, callback) => {
+    const session = roomManager.getSession(socket.id);
+    if (!session || session.isHost) return;
+
+    const room = roomManager.getRoom(session.roomCode);
+    if (!room || !room.currentGame || typeof room.currentGame.submitChoice !== 'function') return;
+
+    const result = room.currentGame.submitChoice(socket.id, choice);
+    if (typeof callback === 'function') callback(result);
+    syncRoomState(room.code);
+  });
+
+  socket.on('player:submit_subasta_bid', ({ amount }, callback) => {
+    const session = roomManager.getSession(socket.id);
+    if (!session || session.isHost) return;
+
+    const room = roomManager.getRoom(session.roomCode);
+    if (!room || !room.currentGame || typeof room.currentGame.submitBid !== 'function') return;
+
+    const result = room.currentGame.submitBid(socket.id, amount);
     if (typeof callback === 'function') callback(result);
     syncRoomState(room.code);
   });

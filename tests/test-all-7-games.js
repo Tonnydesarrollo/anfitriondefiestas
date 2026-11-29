@@ -135,11 +135,11 @@ async function testAll7Games() {
   }
 
   // ==========================================
-  // 3. DILEMAS EXTREMOS
+  // 3. DILEMAS EXTREMOS (3+ Jugadores)
   // ==========================================
-  console.log('\n--- 3. Probando DILEMAS EXTREMOS (2 Jugadores) ---');
+  console.log('\n--- 3. Probando DILEMAS EXTREMOS (3 Jugadores) ---');
   {
-    const { host, players, getHostState } = await createRoomWithPlayers('dilemas-extremos', 2, 'amigos', 2);
+    const { host, players, getHostState } = await createRoomWithPlayers('dilemas-extremos', 2, 'amigos', 3);
     await new Promise((res) => host.emit('host:start_game', {}, res));
     await sleep(300);
 
@@ -316,7 +316,105 @@ async function testAll7Games() {
     players.forEach(p => p.socket.disconnect());
   }
 
-  console.log('\n🎉 ¡TODOS LOS TESTS DE LOS 7 JUEGOS JACKBOX-STYLE PASARON CON 100% DE ÉXITO!');
+  // ==========================================
+  // 8. TRAZO EXPRÉS (1v1 - 2 JUGADORES)
+  // ==========================================
+  console.log('\n--- 8. Probando TRAZO EXPRÉS (1v1 / 2 Jugadores) ---');
+  {
+    const { host, players, getHostState } = await createRoomWithPlayers('trazo-expres', 2, 'familia', 2);
+    await new Promise((res) => host.emit('host:set_play_mode', { playMode: '1V1' }, res));
+    await new Promise((res) => host.emit('host:start_game', {}, res));
+    await sleep(250);
+
+    host.emit('host:skip_timer'); // HOW_TO_PLAY -> INTRO
+    await sleep(200);
+    host.emit('host:skip_timer'); // INTRO -> DRAWING
+    await sleep(250);
+
+    const drawerWord = players[0].socket._lastState?.game?.secretWord;
+    if (!drawerWord) throw new Error('FAIL: Trazo Exprés no mostró palabra secreta al artista');
+    players[0].socket.emit('player:submit_trazo_stroke', { points: [{ x: 0.2, y: 0.2 }, { x: 0.8, y: 0.8 }], color: '#e63946', width: 6 });
+    await sleep(150);
+    players[0].socket.emit('player:submit_trazo_done');
+    await sleep(300);
+
+    const hsGuess = getHostState();
+    if (hsGuess?.game?.phase !== 'GUESSING') throw new Error(`FAIL: Trazo debió avanzar a GUESSING, llegó ${hsGuess?.game?.phase}`);
+    if (!hsGuess?.game?.strokes?.length) throw new Error('FAIL: Trazo no transmitió los trazos a la TV');
+
+    players[1].socket.emit('player:submit_trazo_guess', { guess: drawerWord });
+    await sleep(650);
+    const hsRev = getHostState();
+    if (hsRev?.game?.phase !== 'REVEAL') throw new Error(`FAIL: Trazo debió pasar a REVEAL, llegó ${hsRev?.game?.phase}`);
+    if ((hsRev?.game?.leaderboard?.[0]?.score || 0) <= 0) throw new Error('FAIL: Trazo no sumó puntos tras acierto');
+
+    console.log('✅ Trazo Exprés (1v1) verificado al 100%.');
+    host.disconnect();
+    players.forEach(p => p.socket.disconnect());
+  }
+
+  // ==========================================
+  // 9. PACTO Y TRAICIÓN (1v1 y TEAMS)
+  // ==========================================
+  console.log('\n--- 9. Probando PACTO Y TRAICIÓN (1v1 / Cooperar vs Traicionar) ---');
+  {
+    const { host, players, getHostState } = await createRoomWithPlayers('pacto-traicion', 2, 'amigos', 2);
+    await new Promise((res) => host.emit('host:set_play_mode', { playMode: 'TEAMS' }, res));
+    await new Promise((res) => host.emit('host:start_game', {}, res));
+    await sleep(250);
+
+    host.emit('host:skip_timer'); // HOW_TO_PLAY -> NEGOTIATION
+    await sleep(250);
+    players[0].socket.emit('player:submit_pacto_signal', { signal: '🤝 Juro que hoy sí coopero' });
+    await sleep(150);
+    host.emit('host:skip_timer'); // NEGOTIATION -> DECISION
+    await sleep(250);
+
+    players[0].socket.emit('player:submit_pacto_choice', { choice: 'COOPERAR' });
+    players[1].socket.emit('player:submit_pacto_choice', { choice: 'TRAICIONAR' });
+    await sleep(650);
+
+    const hsRev = getHostState();
+    if (hsRev?.game?.phase !== 'REVEAL') throw new Error(`FAIL: Pacto debió pasar a REVEAL, llegó ${hsRev?.game?.phase}`);
+    const betrayer = hsRev?.game?.leaderboard?.find(x => x.name === players[1].name);
+    const cooperator = hsRev?.game?.leaderboard?.find(x => x.name === players[0].name);
+    if ((betrayer?.score || 0) <= (cooperator?.score || 0)) throw new Error('FAIL: Traicionar a quien coopera debió robar todo el botín');
+    if (!hsRev?.game?.teamStandings || hsRev.game.teamStandings.length !== 2) throw new Error('FAIL: Pacto TEAMS debe emitir teamStandings');
+
+    console.log('✅ Pacto y Traición (Equipos & Teoría de Juegos) verificado al 100%.');
+    host.disconnect();
+    players.forEach(p => p.socket.disconnect());
+  }
+
+  // ==========================================
+  // 10. SUBASTA TRAMPA (1v1 - 2 JUGADORES)
+  // ==========================================
+  console.log('\n--- 10. Probando SUBASTA TRAMPA (1v1 / Espía y Puja) ---');
+  {
+    const { host, players, getHostState } = await createRoomWithPlayers('subasta-caotica', 2, 'familia', 2);
+    await new Promise((res) => host.emit('host:set_play_mode', { playMode: '1V1' }, res));
+    await new Promise((res) => host.emit('host:start_game', {}, res));
+    await sleep(250);
+
+    host.emit('host:skip_timer'); // HOW_TO_PLAY -> PREVIEW
+    await sleep(250);
+    host.emit('host:skip_timer'); // PREVIEW -> BIDDING
+    await sleep(250);
+
+    players[0].socket.emit('player:submit_subasta_bid', { amount: 250 });
+    players[1].socket.emit('player:submit_subasta_bid', { amount: 100 });
+    await sleep(650);
+
+    const hsRev = getHostState();
+    if (hsRev?.game?.phase !== 'REVEAL') throw new Error(`FAIL: Subasta debió pasar a REVEAL, llegó ${hsRev?.game?.phase}`);
+    if (hsRev?.game?.winningBid !== 250) throw new Error(`FAIL: Puja ganadora esperada 250, fue ${hsRev?.game?.winningBid}`);
+
+    console.log('✅ Subasta Trampa (1v1) verificado al 100%.');
+    host.disconnect();
+    players.forEach(p => p.socket.disconnect());
+  }
+
+  console.log('\n🎉 ¡TODOS LOS TESTS DE LOS 10 JUEGOS JACKBOX-STYLE PASARON CON 100% DE ÉXITO!');
   process.exit(0);
 }
 

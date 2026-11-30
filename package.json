@@ -11,7 +11,9 @@
     "opengame:validate": "node opengame/validator.mjs",
     "opengame:bench": "python opengame/bench.py",
     "opengame:playtest": "node opengame/playtest_mechanics.mjs",
-    "opengame:agents": "node opengame/playtest_agents.mjs"
+    "opengame:agents": "node opengame/playtest_agents.mjs",
+    "forge:worker": "node server/ai/contentForgeWorker.js --once",
+    "forge:daemon": "node server/ai/contentForgeWorker.js --daemon"
   },
   "dependencies": {
     "cors": "^2.8.5",

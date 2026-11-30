@@ -10,5 +10,8 @@ services:
       - NODE_ENV=production
       - OLLAMA_HOST=http://host.docker.internal:11434
       - VOICE_WORKER_URL=http://100.70.121.47:3900
+      - CONTENT_FORGE_ENABLED=false
+    volumes:
+      - ./data/generated:/app/server/content/generated
     extra_hosts:
       - "host.docker.internal:host-gateway"

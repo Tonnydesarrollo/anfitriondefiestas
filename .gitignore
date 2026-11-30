@@ -10,3 +10,5 @@ Thumbs.db
 scratch/
 opengame/bench-shots/
 opengame/agent-shots/
+server/content/generated/*.json
+data/generated/

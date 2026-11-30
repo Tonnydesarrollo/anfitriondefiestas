@@ -14,6 +14,12 @@ import QRCode from 'qrcode';
 
 import { roomManager, AVATAR_POOL } from './roomManager.js';
 import { HOST_PERSONALITIES_LIST } from './core/contracts.js';
+import {
+  getForgeStatus,
+  runForgeCycle,
+  ingestVerifiedBatch,
+  startBackgroundForgeIfEnabled
+} from './ai/contentForgeWorker.js';
 import { DueloOcurrencias } from './games/dueloOcurrencias.js';
 import { ImpostorSilicio } from './games/impostorSilicio.js';
 import { DilemasExtremos } from './games/dilemasExtremos.js';
@@ -336,6 +342,32 @@ app.get('/api/room/:code/qr', async (req, res) => {
 // Sculpted character cast catalog & runtime metadata
 app.get('/api/cast', (req, res) => {
   res.json({ cast: AVATAR_POOL });
+});
+
+// Content Forge Dual-Agent Endpoints (Generator + Verifier)
+function checkForgeAuth(req) {
+  const token = process.env.CONTENT_FORGE_TOKEN;
+  if (!token) return true;
+  return req.headers['x-forge-token'] === token;
+}
+
+app.get('/api/forge/status', (req, res) => {
+  res.json(getForgeStatus());
+});
+
+app.post('/api/forge/run', async (req, res) => {
+  if (!checkForgeAuth(req)) return res.status(401).json({ error: 'Token Forge inválido' });
+  const { countPerCycle, games, pushTo } = req.body || {};
+  const result = await runForgeCycle({ countPerCycle, games, pushTo });
+  res.json(result);
+});
+
+app.post('/api/forge/ingest', (req, res) => {
+  if (!checkForgeAuth(req)) return res.status(401).json({ error: 'Token Forge inválido' });
+  const items = req.body?.items;
+  if (!Array.isArray(items)) return res.status(400).json({ error: 'Se requiere arreglo items[]' });
+  const result = ingestVerifiedBatch(items);
+  res.json(result);
 });
 
 app.get('/api/meta', (req, res) => {
@@ -1053,6 +1085,7 @@ io.on('connection', (socket) => {
 
 // Start HTTP and WebSocket Server
 server.listen(PORT, '0.0.0.0', () => {
+  startBackgroundForgeIfEnabled();
   console.log(`
 ======================================================
   🎉 ANFITRIÓN DE FIESTAS - PARTY GAME SERVER 🎉

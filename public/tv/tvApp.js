@@ -1,6 +1,7 @@
 import { GAME_CATALOG, AUDIENCE_MODES, PLAY_MODES, getGameMeta, resolveCast, renderCastImg, escapeHtml } from '/shared/cast.js';
 import { BACKEND_URL } from '/shared/config.js';
 import { partyAudio } from '/shared/audio.js';
+import { renderCharacterEmoteSvg } from '/shared/characterEmojis.js';
 
 // Game Stage Renderers (loaded modularly)
 import { renderDueloTv } from '/tv/games/duelo-ocurrencias.js';
@@ -462,17 +463,40 @@ function renderRoom(room) {
   speakHostLines(room);
 }
 
-// Spawn floating reactions from phones
-function spawnFloatingReaction({ emoji, playerName }) {
+let lastReactionSfxAt = 0;
+
+// Spawn floating character sticker reactions from phones
+function spawnFloatingReaction({ emoji, emoteId, playerName, avatar }) {
+  if (!els.reactionLayer) return;
+  const c = resolveCast(avatar);
+  const resolvedEmoteId = emoteId || (
+    emoji === '😂' ? 'laugh' :
+    emoji === '🔥' ? 'fire' :
+    emoji === '👏' ? 'clap' :
+    emoji === '🤯' ? 'shock' :
+    emoji === '💀' ? 'dead' :
+    emoji === '🧐' ? 'sus' : 'laugh'
+  );
+
   const node = document.createElement('div');
   node.className = 'floating-reaction';
-  node.style.left = `${14 + Math.random() * 64}%`;
+  node.style.left = `${10 + Math.random() * 74}%`;
+  node.style.setProperty('--react-color', c.color || '#ffd60a');
   node.innerHTML = `
-    <span class="floating-reaction-emoji">${escapeHtml(emoji || '🔥')}</span>
+    <div class="floating-reaction-sticker">
+      ${renderCharacterEmoteSvg(c.id || 'crimson', resolvedEmoteId, 74)}
+    </div>
     ${playerName ? `<span class="floating-reaction-sender">${escapeHtml(playerName)}</span>` : ''}
   `;
   els.reactionLayer.appendChild(node);
-  setTimeout(() => node.remove(), 2700);
+
+  const now = Date.now();
+  if (now - lastReactionSfxAt > 140) {
+    lastReactionSfxAt = now;
+    try { partyAudio.playSfx('pop'); } catch (_) {}
+  }
+
+  setTimeout(() => node.remove(), 3200);
 }
 
 // Button Bindings
@@ -510,12 +534,16 @@ els.backLobbyBtn.addEventListener('click', () => {
   socket.emit('host:restart_game');
 });
 
+let activeHostRoomCode = null;
+
 // Socket Listeners
 socket.on('connect', () => {
   socket.emit('host:create_room', {
+    reclaimCode: activeHostRoomCode,
     frontendOrigin: window.location.origin,
     backendUrl: BACKEND_URL
   }, (res) => {
+    if (res?.roomCode) activeHostRoomCode = res.roomCode;
     if (res?.qrCodeDataUrl) els.lobbyQrImg.src = res.qrCodeDataUrl;
     if (res?.joinUrl) els.joinUrlLabel.textContent = res.joinUrl.replace(/^https?:\/\//, '');
     if (res?.state) renderRoom(res.state);

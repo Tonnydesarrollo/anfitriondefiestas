@@ -417,7 +417,8 @@ io.on('connection', (socket) => {
    */
   socket.on('host:create_room', async (data = {}, callback) => {
     try {
-      const room = roomManager.createRoom(socket.id);
+      const room = (data.reclaimCode && roomManager.reclaimHost(data.reclaimCode, socket.id))
+        || roomManager.createRoom(socket.id);
       socket.join(room.code);
 
       // Determine appropriate join URL (supports Vercel frontend + Docker backend)
@@ -1038,36 +1039,47 @@ io.on('connection', (socket) => {
   /**
    * Player sends a custom character sticker/emote to pop up on the Host screen.
    */
-  socket.on('player:react', ({ emoji, emoteId, emoteSvg }) => {
+  socket.on('player:react', (payload = {}, callback) => {
+    const { emoji, emoteId, emoteSvg } = payload || {};
     const session = roomManager.getSession(socket.id);
-    if (!session || session.isHost) return;
+    if (!session || session.isHost) {
+      if (typeof callback === 'function') callback({ success: false, error: 'Sin sesión de jugador' });
+      return;
+    }
 
     const room = roomManager.getRoom(session.roomCode);
-    if (!room || !room.hostSocketId) return;
+    if (!room || !room.hostSocketId) {
+      if (typeof callback === 'function') callback({ success: false, error: 'TV desconectada' });
+      return;
+    }
 
     const player = room.players.get(socket.id);
-    if (player) {
-      // Robust mapping: resolve whether sent as emoteId or standard emoji/id string
-      let resolvedId = emoteId;
-      if (!resolvedId && emoji) {
-        const raw = String(emoji).toLowerCase();
-        if (raw.includes('laugh') || raw.includes('😂') || raw.includes('risas') || raw.includes('jaja')) resolvedId = 'laugh';
-        else if (raw.includes('shock') || raw.includes('😱') || raw.includes('sorpresa') || raw.includes('grito')) resolvedId = 'shock';
-        else if (raw.includes('fire') || raw.includes('🔥') || raw.includes('fuego') || raw.includes('hype')) resolvedId = 'fire';
-        else if (raw.includes('sus') || raw.includes('👀') || raw.includes('🧐') || raw.includes('ojo') || raw.includes('sospecha')) resolvedId = 'sus';
-        else if (raw.includes('dead') || raw.includes('💀') || raw.includes('rip') || raw.includes('muerto') || raw.includes('falleci')) resolvedId = 'dead';
-        else resolvedId = 'happy';
-      }
-      resolvedId = resolvedId || 'happy';
-
-      io.to(room.hostSocketId).emit('host:player_reaction', {
-        playerName: player.name,
-        avatar: player.avatar,
-        emoteId: resolvedId,
-        emoteSvg: typeof emoteSvg === 'string' && emoteSvg.length < 20000 ? emoteSvg : undefined,
-        emoji: emoji || resolvedId
-      });
+    if (!player) {
+      if (typeof callback === 'function') callback({ success: false, error: 'Jugador no encontrado' });
+      return;
     }
+
+    let resolvedId = emoteId;
+    if (!resolvedId && emoji) {
+      const raw = String(emoji).toLowerCase();
+      if (raw.includes('laugh') || raw.includes('😂') || raw.includes('risas') || raw.includes('jaja')) resolvedId = 'laugh';
+      else if (raw.includes('shock') || raw.includes('😱') || raw.includes('🤯') || raw.includes('sorpresa')) resolvedId = 'shock';
+      else if (raw.includes('fire') || raw.includes('🔥') || raw.includes('fuego')) resolvedId = 'fire';
+      else if (raw.includes('clap') || raw.includes('👏')) resolvedId = 'clap';
+      else if (raw.includes('sus') || raw.includes('🧐') || raw.includes('👀')) resolvedId = 'sus';
+      else if (raw.includes('dead') || raw.includes('💀') || raw.includes('rip')) resolvedId = 'dead';
+      else resolvedId = 'laugh';
+    }
+    resolvedId = resolvedId || 'laugh';
+
+    io.to(room.hostSocketId).emit('host:player_reaction', {
+      playerName: player.name,
+      avatar: player.avatar,
+      emoteId: resolvedId,
+      emoteSvg: typeof emoteSvg === 'string' && emoteSvg.length < 20000 ? emoteSvg : undefined,
+      emoji: emoji || resolvedId
+    });
+    if (typeof callback === 'function') callback({ success: true, emoteId: resolvedId });
   });
 
   // ==========================================

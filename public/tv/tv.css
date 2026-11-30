@@ -819,33 +819,46 @@ body.theme-subasta { background-color: #1f1235; --theme-accent: #7c3aed; --theme
   position: fixed;
   inset: 0;
   pointer-events: none;
-  z-index: 40;
+  z-index: 999;
   overflow: hidden;
 }
 
 .floating-reaction {
   position: absolute;
-  bottom: 30px;
+  bottom: 6%;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 2px;
-  animation: jb-float-react 2.6s var(--jb-ease-out) forwards;
+  gap: 4px;
+  animation: jb-float-react 3.1s var(--jb-ease-out) forwards;
+}
+
+.floating-reaction-sticker {
+  background: rgba(255, 253, 247, 0.96);
+  border: 3.5px solid var(--react-color, var(--jb-ink));
+  border-radius: 22px;
+  padding: 6px;
+  box-shadow: 0 6px 0 var(--jb-ink), 0 12px 24px rgba(0, 0, 0, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .floating-reaction-emoji {
-  font-size: 2.5rem;
+  font-size: 3rem;
   filter: drop-shadow(0 4px 0 var(--jb-ink));
 }
 
 .floating-reaction-sender {
   background: var(--jb-ink);
   color: var(--jb-gold);
-  border: 2px solid #fff;
+  border: 2.5px solid var(--react-color, #fff);
   border-radius: 999px;
-  padding: 2px 8px;
-  font-size: 0.72rem;
+  padding: 3px 10px;
+  font-family: var(--font-display);
+  font-size: 0.85rem;
   font-weight: 800;
+  box-shadow: 0 3px 0 rgba(0, 0, 0, 0.45);
 }
 
 /* GAME MODULE COMMON STAGE CONTAINERS */

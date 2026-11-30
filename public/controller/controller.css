@@ -382,7 +382,10 @@
 
 /* Reaction Footer */
 .pad-reaction-bar {
-  padding: 8px 12px 12px;
+  position: sticky;
+  bottom: 0;
+  z-index: 45;
+  padding: 8px 10px 10px;
   background: #141820;
   border-top: 3px solid var(--jb-ink);
   display: flex;
@@ -397,30 +400,77 @@
   font-weight: 900;
   letter-spacing: 0.1em;
   color: #94a3b8;
+  transition: color 0.15s ease;
+}
+
+.react-label.sent {
+  color: var(--jb-mint);
+}
+
+.react-label.err {
+  color: #f87171;
 }
 
 .react-btns {
   display: flex;
-  gap: clamp(4px, 2vw, 10px);
+  gap: clamp(4px, 1.8vw, 8px);
   width: 100%;
   justify-content: center;
 }
 
 .react-btn {
+  position: relative;
   flex: 1;
-  max-width: 48px;
-  min-width: 32px;
-  height: 42px;
-  border-radius: 12px;
+  max-width: 56px;
+  min-width: 40px;
+  height: 52px;
+  padding: 2px;
+  border-radius: 14px;
   border: 2.5px solid var(--jb-ink);
   background: #232936;
-  font-size: clamp(1rem, 4vw, 1.35rem);
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.25rem;
   cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
   box-shadow: 0 3px 0 var(--jb-ink);
-  transition: transform 0.12s var(--jb-ease-out);
+  transition: transform 0.12s var(--jb-ease-out), border-color 0.15s ease;
 }
 
-.react-btn:active {
+.react-btn svg.char-emote-svg {
+  width: 34px;
+  height: 34px;
+  pointer-events: none;
+}
+
+.react-btn-tag {
+  font-size: 0.52rem;
+  font-weight: 900;
+  color: #cbd5e1;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  pointer-events: none;
+}
+
+.react-btn:active,
+.react-btn.popping {
   transform: translateY(3px) scale(0.92);
   box-shadow: none;
+  border-color: var(--jb-gold);
+}
+
+.mobile-react-pop {
+  position: fixed;
+  z-index: 90;
+  pointer-events: none;
+  animation: mobile-react-rise 0.85s var(--jb-ease-out) forwards;
+}
+
+@keyframes mobile-react-rise {
+  0% { opacity: 0; transform: translate(-50%, 0) scale(0.6); }
+  22% { opacity: 1; transform: translate(-50%, -28px) scale(1.18); }
+  100% { opacity: 0; transform: translate(-50%, -86px) scale(0.92); }
 }

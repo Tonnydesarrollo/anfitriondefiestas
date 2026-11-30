@@ -111,6 +111,20 @@ export class RoomManager {
     return room;
   }
 
+  reclaimHost(roomCode, newHostSocketId) {
+    if (!roomCode || !newHostSocketId) return null;
+    const room = this.rooms.get(String(roomCode).toUpperCase().trim());
+    if (!room) return null;
+    if (room.hostSocketId && room.hostSocketId !== newHostSocketId) {
+      this.socketMap.delete(room.hostSocketId);
+    }
+    room.hostSocketId = newHostSocketId;
+    room.hostConnected = true;
+    this.socketMap.set(newHostSocketId, { roomCode: room.code, isHost: true });
+    console.log(`[RoomManager] Host reclaimed room ${room.code} (New Host: ${newHostSocketId})`);
+    return room;
+  }
+
   /**
    * Keeps room.playMode and room.allowedModes synced automatically to game + connected player count.
    */

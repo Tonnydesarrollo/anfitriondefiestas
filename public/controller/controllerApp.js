@@ -1,6 +1,7 @@
 import { CAST_ROSTER, resolveCast, escapeHtml, getGameMeta } from '/shared/cast.js';
 import { BACKEND_URL } from '/shared/config.js';
 import { partyAudio } from '/shared/audio.js';
+import { REACTION_CATALOG, renderCharacterEmoteSvg } from '/shared/characterEmojis.js';
 
 import { renderDueloController } from '/controller/games/duelo-ocurrencias.js';
 import { renderImpostorController } from '/controller/games/impostor-silicio.js';
@@ -41,13 +42,17 @@ const els = {
   padPlayerName: document.getElementById('padPlayerName'),
   padRoomCode: document.getElementById('padRoomCode'),
   padScoreNum: document.getElementById('padScoreNum'),
-  padStage: document.getElementById('padStage')
+  padStage: document.getElementById('padStage'),
+  reactBtnsContainer: document.getElementById('reactBtnsContainer'),
+  reactFeedbackPill: document.getElementById('reactFeedbackPill')
 };
 
 const params = new URLSearchParams(window.location.search);
 let selectedAvatarId = params.get('avatar') || CAST_ROSTER[Math.floor(Math.random() * CAST_ROSTER.length)].id;
 let myPrivateState = null;
 let lastRenderKey = '';
+let renderedReactionAvatarId = '';
+let reactionLabelTimer = null;
 
 function getDeviceToken() {
   let tok = localStorage.getItem('anfitrion_device_token');
@@ -115,6 +120,7 @@ function renderConnectedState(priv) {
   els.padPlayerName.textContent = me.name || 'Jugador';
   els.padRoomCode.textContent = priv.roomCode;
   els.padScoreNum.textContent = (me.score || 0).toLocaleString();
+  renderReactionBar(c.id || selectedAvatarId);
 
   const g = priv.game;
   if (!g || priv.status === 'LOBBY') {
@@ -252,13 +258,76 @@ function submitJoin(e) {
 
 els.joinForm.addEventListener('submit', submitJoin);
 
-// Bottom emoji reaction flinger
-document.querySelectorAll('.react-btn').forEach(btn => {
-  btn.addEventListener('click', () => {
-    partyAudio.playSfx('pop');
-    socket.emit('player:react', { emoji: btn.dataset.emoji });
+// Bottom character-themed emoji reaction flinger
+function launchPhoneReactionPop(btn, avatarId, emoteId) {
+  try {
+    const rect = btn.getBoundingClientRect();
+    const pop = document.createElement('div');
+    pop.className = 'mobile-react-pop';
+    pop.style.left = `${rect.left + rect.width / 2}px`;
+    pop.style.top = `${rect.top - 10}px`;
+    pop.innerHTML = renderCharacterEmoteSvg(avatarId, emoteId, 48);
+    document.body.appendChild(pop);
+    setTimeout(() => pop.remove(), 900);
+  } catch (_) {}
+}
+
+function setReactionLabel(text, mode = '') {
+  if (!els.reactFeedbackPill) return;
+  els.reactFeedbackPill.textContent = text;
+  els.reactFeedbackPill.classList.remove('sent', 'err');
+  if (mode) els.reactFeedbackPill.classList.add(mode);
+  if (reactionLabelTimer) clearTimeout(reactionLabelTimer);
+  reactionLabelTimer = setTimeout(() => {
+    if (!els.reactFeedbackPill) return;
+    els.reactFeedbackPill.textContent = 'REACCIONA EN LA TV';
+    els.reactFeedbackPill.classList.remove('sent', 'err');
+  }, 1300);
+}
+
+function renderReactionBar(avatarId = 'crimson') {
+  const safeId = avatarId || 'crimson';
+  if (!els.reactBtnsContainer || renderedReactionAvatarId === safeId) return;
+  renderedReactionAvatarId = safeId;
+
+  els.reactBtnsContainer.innerHTML = REACTION_CATALOG.map(r => `
+    <button type="button" class="react-btn" data-emote-id="${r.id}" data-emoji="${r.emoji}" aria-label="${escapeHtml(r.label)}" title="${escapeHtml(r.label)}">
+      ${renderCharacterEmoteSvg(safeId, r.id, 34)}
+      <span class="react-btn-tag">${escapeHtml(r.label)}</span>
+    </button>
+  `).join('');
+
+  els.reactBtnsContainer.querySelectorAll('.react-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      try { partyAudio.unlock(); partyAudio.playSfx('pop'); } catch (_) {}
+      if (navigator.vibrate) try { navigator.vibrate(15); } catch (_) {}
+
+      btn.classList.remove('popping');
+      void btn.offsetWidth;
+      btn.classList.add('popping');
+      setTimeout(() => btn.classList.remove('popping'), 220);
+
+      const emoteId = btn.dataset.emoteId || 'laugh';
+      const emoji = btn.dataset.emoji || '😂';
+      launchPhoneReactionPop(btn, renderedReactionAvatarId, emoteId);
+      setReactionLabel('📡 ¡ENVIADO A LA TV!', 'sent');
+
+      if (!socket.connected) {
+        socket.connect();
+        setReactionLabel('⚠️ SIN CONEXIÓN — RECONECTANDO...', 'err');
+        return;
+      }
+
+      socket.emit('player:react', { emoteId, emoji }, (ack) => {
+        if (ack && ack.success === false) {
+          setReactionLabel(`⚠️ ${ack.error || 'NO LLEGÓ A LA TV'}`, 'err');
+        }
+      });
+    });
   });
-});
+}
+
+renderReactionBar(selectedAvatarId);
 
 // Socket listeners
 socket.on('connect', () => {

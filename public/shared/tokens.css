@@ -177,14 +177,16 @@ html, body {
 }
 
 @keyframes jb-float-react {
-  0% { opacity: 0; transform: translateY(40px) scale(0.5) rotate(-14deg); }
-  18% { opacity: 1; transform: translateY(-10px) scale(1.12) rotate(8deg); }
-  80% { opacity: 1; transform: translateY(-130px) scale(1) rotate(-6deg); }
-  100% { opacity: 0; transform: translateY(-200px) scale(0.75) rotate(10deg); }
+  0% { opacity: 0; transform: translateY(30px) scale(0.55) rotate(-10deg); }
+  16% { opacity: 1; transform: translateY(-4vh) scale(1.12) rotate(6deg); }
+  80% { opacity: 1; transform: translateY(-48vh) scale(1) rotate(-5deg); }
+  100% { opacity: 0; transform: translateY(-64vh) scale(0.78) rotate(8deg); }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
+  *:not(.floating-reaction):not(.mobile-react-pop),
+  *:not(.floating-reaction):not(.mobile-react-pop)::before,
+  *:not(.floating-reaction):not(.mobile-react-pop)::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;

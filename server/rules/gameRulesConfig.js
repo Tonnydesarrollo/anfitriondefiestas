@@ -222,11 +222,11 @@ export const TUTORIALS_CONFIG = {
     title: 'Pacto y Traición',
     tagline: '¡Pacta en paz, blinda con escudo o traiciona antes de que te atrapen!',
     durationSeconds: 14,
-    objective: 'Tres cartas sin jugada invencible: Pactar da premio dorado si ambos cumplen; Blindar atrapa y multa al traidor; Traicionar roba solo si el rival confió.',
+    objective: 'Tres cartas piedra-papel-tijera sin jugada gratis: Pactar gana contra Pacto o Escudo; Blindar caza al Traidor pero cuesta puntos si nadie ataca; Traicionar roba al ingenuo.',
     goldenRules: [
-      { number: 1, title: '🤝 Pactar = +60% Mutuo', description: 'Si ambos pactan ganan 60% del bote cada uno (el mejor premio limpio de la mesa).', icon: '🤝' },
-      { number: 2, title: '🛡️ Blindar Caza al Ladrón', description: 'Si tu rival traiciona y tú Blindas, le quitas el 80% del bote y él pierde puntos.', icon: '🛡️' },
-      { number: 3, title: '🗡️ Traicionar Es Alto Riesgo', description: 'Roba el 100% si el rival pactó, pero cae contra Escudo o doble traición.', icon: '🗡️' }
+      { number: 1, title: '🤝 Pactar Gana al Escudo', description: 'Ganas +62% mutuo (o +50% si el rival se Blindó por miedo), pero quedas en 0 si te Traicionan.', icon: '🤝' },
+      { number: 2, title: '🛡️ Blindar Tiene Costo', description: 'Caza al Traidor (+80% y él pierde puntos), pero si nadie traiciona pagas -20% por paranoia.', icon: '🛡️' },
+      { number: 3, title: '🗡️ Traicionar Es Alto Riesgo', description: 'Robas el 100% si el rival Pactó, pero pierdes fuerte contra Escudo o doble traición.', icon: '🗡️' }
     ],
     hostNarration: '¡Bienvenidos a Pacto y Traición! Pactar paga oro si confían, Traicionar roba al ingenuo, pero ¡cuidado! Quien elija Blindar cazará al traidor y le hará perder puntos!'
   },

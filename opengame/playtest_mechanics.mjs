@@ -216,28 +216,44 @@ async function runPlaytest() {
     sim.close();
   }
 
-  // TEST 6: Pacto y Traición — BLINDAR catches TRAICIONAR (no dominant betray strategy!) + Teams
+  // TEST 6: Pacto y Traición — true zero-dominance RPS cycle (BLINDAR catches TRAICIONAR, PACTAR beats BLINDAR!)
   {
     const sim = await setupRoom('pacto-traicion', ['Ana', 'Beto']);
     await new Promise(r => sim.host.emit('host:start_game', {}, r));
     await sleep(120);
     sim.host.emit('host:skip_timer'); // -> NEGOTIATION
-    await sleep(120);
+    await sleep(100);
     sim.host.emit('host:skip_timer'); // -> DECISION
     await sleep(150);
-    // Ana picks BLINDAR, Beto picks TRAICIONAR -> Ana catches thief (+640), Beto gets penalized (-250 -> 0 floor)
+    // Round 1: Ana picks BLINDAR vs Beto TRAICIONAR -> Shield wins +640, Thief -280 (score floor 0)
     sim.players[0].socket.emit('player:submit_pacto_choice', { choice: 'BLINDAR' });
     sim.players[1].socket.emit('player:submit_pacto_choice', { choice: 'TRAICIONAR' });
     await sleep(600);
-    const st = sim.getHost()?.game;
-    const ana = (st?.leaderboard || []).find(x => x.name === 'Ana');
-    const beto = (st?.leaderboard || []).find(x => x.name === 'Beto');
+    const st1 = sim.getHost()?.game;
+    const ana1 = (st1?.leaderboard || []).find(x => x.name === 'Ana');
+    const beto1 = (st1?.leaderboard || []).find(x => x.name === 'Beto');
+
+    // Round 2: Advance to Round 2 DECISION, test PACTAR vs BLINDAR -> Shield loses upkeep!
+    sim.host.emit('host:skip_timer'); // REVEAL -> RESULTS
+    await sleep(100);
+    sim.host.emit('host:skip_timer'); // RESULTS -> R2 NEGOTIATION
+    await sleep(100);
+    sim.host.emit('host:skip_timer'); // R2 NEGOTIATION -> R2 DECISION
+    await sleep(150);
+    sim.players[0].socket.emit('player:submit_pacto_choice', { choice: 'PACTAR' });
+    sim.players[1].socket.emit('player:submit_pacto_choice', { choice: 'BLINDAR' });
+    await sleep(600);
+    const st2 = sim.getHost()?.game;
+    const anaR2Delta = (st2?.leaderboard || []).find(x => x.name === 'Ana')?.roundDelta;
+    const betoR2Delta = (st2?.leaderboard || []).find(x => x.name === 'Beto')?.roundDelta;
+
     findings.push({
-      game: 'pacto-traicion (shield counters betray - no dominant strategy)',
-      passed: st?.phase === 'REVEAL' && (ana?.score || 0) >= 600 && (beto?.score || 0) === 0,
-      phase: st?.phase,
-      shieldScore: ana?.score,
-      betrayerScore: beto?.score
+      game: 'pacto-traicion (zero-dominance RPS matrix)',
+      passed: st1?.phase === 'REVEAL' && (ana1?.score || 0) >= 600 && (beto1?.score || 0) === 0 && anaR2Delta > 0 && betoR2Delta < 0,
+      r1ShieldScore: ana1?.score,
+      r1ThiefScore: beto1?.score,
+      r2PactDeltaVsShield: anaR2Delta,
+      r2ShieldCostVsPact: betoR2Delta
     });
     sim.close();
   }

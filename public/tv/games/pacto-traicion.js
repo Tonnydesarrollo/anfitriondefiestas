@@ -16,7 +16,8 @@ export function renderPactoTv(g, { renderSharedPodiumOrResults }) {
   const isRev = g.phase === 'REVEAL';
   const pairs = g.pairs || [];
   const pot = g.vault?.basePot || 800;
-  const pen = g.vault?.trapPenalty || 250;
+  const shieldCost = Math.round(pot * 0.2);
+  const betrayPen = Math.max(g.vault?.trapPenalty || 250, Math.round(pot * 0.35));
 
   return `
     <div style="display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;gap:12px;">
@@ -24,12 +25,12 @@ export function renderPactoTv(g, { renderSharedPodiumOrResults }) {
         🗡️ ${escapeHtml(g.vault?.title || 'BÓVEDA')} • BOTE: ${pot.toLocaleString()} PTS
       </div>
 
-      <article class="jb-card big-prompt-card" style="background:#fffdf7;padding:12px 22px;max-width:960px;">
+      <article class="jb-card big-prompt-card" style="background:#fffdf7;padding:12px 22px;max-width:980px;">
         <h2>${isNeg ? '🤝 Negocien antes de elegir carta' : (isDec ? '⚖️ Elijan en secreto en su celular' : '💥 ¡Cartas sobre la mesa!')}</h2>
         <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:8px;">
-          <span class="jb-pill" style="background:#10b981;color:#fff;font-size:0.78rem;">🤝+🤝 Pacto = +${Math.round(pot * 0.6)} c/u</span>
-          <span class="jb-pill" style="background:#2563eb;color:#fff;font-size:0.78rem;">🛡️ vs 🗡️ Escudo Caza = +${Math.round(pot * 0.8)} / Ladrón -${pen}</span>
-          <span class="jb-pill" style="background:#ef4444;color:#fff;font-size:0.78rem;">🗡️ vs 🤝 Robo = +${pot} (o -${pen} si ambos traicionan)</span>
+          <span class="jb-pill" style="background:#10b981;color:#fff;font-size:0.78rem;">🤝 Pacto: +${Math.round(pot * 0.625)} mutuo / +${Math.round(pot * 0.5)} vs Escudo</span>
+          <span class="jb-pill" style="background:#2563eb;color:#fff;font-size:0.78rem;">🛡️ Escudo: +${Math.round(pot * 0.8)} si caza ladrón (o -${shieldCost} si nadie ataca)</span>
+          <span class="jb-pill" style="background:#ef4444;color:#fff;font-size:0.78rem;">🗡️ Traición: +${pot} vs Pacto (o -${betrayPen} vs Escudo)</span>
         </div>
       </article>
 

@@ -3,7 +3,8 @@ import { escapeHtml } from '/shared/cast.js';
 export function renderPactoController(g, { stage, socket, shouldSkipRedraw, renderWaitCard }) {
   const rivalsText = (g.opponents || []).join(' y ') || 'tu rival';
   const pot = g.vault?.basePot || 800;
-  const pen = g.vault?.trapPenalty || 250;
+  const shieldCost = Math.round(pot * 0.2);
+  const pen = Math.max(g.vault?.trapPenalty || 250, Math.round(pot * 0.35));
 
   if (g.phase === 'NEGOTIATION') {
     if (shouldSkipRedraw(`NEG:${g.currentRound}:${g.mySignal || ''}`)) return;
@@ -43,16 +44,16 @@ export function renderPactoController(g, { stage, socket, shouldSkipRedraw, rend
         <h2 style="margin-top:8px;">⚖️ Elige tu carta secreta</h2>
         <div style="display:grid;grid-template-columns:1fr;gap:10px;margin-top:12px;text-align:left;">
           <button type="button" id="pactoCoopBtn" class="jb-btn" style="background:#10b981;color:#fff;padding:14px;">
-            <strong style="display:block;font-size:1.05rem;">🤝 PACTAR (+${Math.round(pot * 0.6)} si pactan)</strong>
-            <span style="font-size:0.78rem;opacity:0.92;">Máxima ganancia mutua limpia, pero vulnerable a traición.</span>
+            <strong style="display:block;font-size:1.05rem;">🤝 PACTAR (+${Math.round(pot * 0.625)} / +${Math.round(pot * 0.5)} vs Escudo)</strong>
+            <span style="font-size:0.78rem;opacity:0.92;">Gana contra Pacto y contra Escudo, pero te roba un Traidor (0).</span>
           </button>
           <button type="button" id="pactoShieldBtn" class="jb-btn" style="background:#2563eb;color:#fff;padding:14px;">
-            <strong style="display:block;font-size:1.05rem;">🛡️ BLINDAR (Caza traidores: +${Math.round(pot * 0.8)})</strong>
-            <span style="font-size:0.78rem;opacity:0.92;">Si el rival traiciona, lo atrapas y pierde -${pen} PTS.</span>
+            <strong style="display:block;font-size:1.05rem;">🛡️ BLINDAR (Caza ladrón: +${Math.round(pot * 0.8)})</strong>
+            <span style="font-size:0.78rem;opacity:0.92;">Destruye al Traidor (-${pen}), pero cuesta -${shieldCost} si nadie ataca.</span>
           </button>
           <button type="button" id="pactoBetrayBtn" class="jb-btn" style="background:#ef4444;color:#fff;padding:14px;">
             <strong style="display:block;font-size:1.05rem;">🗡️ TRAICIONAR (Robar +${pot})</strong>
-            <span style="font-size:0.78rem;opacity:0.92;">Robas todo si pacta, pero pierdes -${pen} contra Escudo o doble robo.</span>
+            <span style="font-size:0.78rem;opacity:0.92;">Robas todo si el rival Pacta, pero caes en negativo contra Escudo o Traición.</span>
           </button>
         </div>
       </div>

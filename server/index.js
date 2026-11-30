@@ -169,16 +169,22 @@ const DEFAULT_HOST_VOICE_PROFILES = [
   {
     id: 'host-cookie-jackbox',
     name: '🎩 Cookie Jackbox (Anfitrión Sarcástico TV)',
+    displayTitle: '🎩 Cookie Jackbox',
+    hostImage: '/assets/host/cookie-host.png',
+    accentColor: '#14B8A6',
     gender: 'M',
     pitch_shift_hz: 6,
     formant_ratio: 1.03,
     speed: 1.12,
     base_voice: 'es-MX-JorgeNeural',
-    catchphrase: '¡Bienvenidos a Duelo de Ocurrencias! Espero que hayan traído su ingenio, porque la piedad se quedó en el camerino.'
+    catchphrase: '¡Bienvenidos al show! Espero que hayan traído su ingenio, porque la piedad se quedó en el camerino.'
   },
   {
     id: 'host-lucha-libre',
     name: '🤼 El Rudísimo (Narrador de Lucha y Arena)',
+    displayTitle: '🤼 El Rudísimo',
+    hostImage: '/assets/host/lucha-host.png',
+    accentColor: '#E63946',
     gender: 'M',
     pitch_shift_hz: -6,
     formant_ratio: 0.95,
@@ -189,6 +195,9 @@ const DEFAULT_HOST_VOICE_PROFILES = [
   {
     id: 'host-don-showman',
     name: '🎺 Don Showman (Gigante del Sábado TV)',
+    displayTitle: '🎺 Don Showman',
+    hostImage: '/assets/host/showman-host.png',
+    accentColor: '#3B82F6',
     gender: 'M',
     pitch_shift_hz: -9,
     formant_ratio: 0.96,
@@ -199,6 +208,9 @@ const DEFAULT_HOST_VOICE_PROFILES = [
   {
     id: 'host-ia-sarcastica',
     name: '🤖 S.I.L.I.C.I.O. 9000 (IA Mordaz / GLaDOS)',
+    displayTitle: '🤖 S.I.L.I.C.I.O. 9000',
+    hostImage: '/assets/host/ia-host.png',
+    accentColor: '#00D4FF',
     gender: 'F',
     pitch_shift_hz: 12,
     formant_ratio: 1.05,
@@ -209,6 +221,9 @@ const DEFAULT_HOST_VOICE_PROFILES = [
   {
     id: 'host-diva-chisme',
     name: '💃 La Diva del Chisme (Conductora Explosiva)',
+    displayTitle: '💃 La Diva del Chisme',
+    hostImage: '/assets/host/diva-host.png',
+    accentColor: '#FF2E93',
     gender: 'F',
     pitch_shift_hz: 8,
     formant_ratio: 1.03,
@@ -219,6 +234,9 @@ const DEFAULT_HOST_VOICE_PROFILES = [
   {
     id: 'host-inspector-noir',
     name: '🕵️ Inspector Noir (Detective de Misterio)',
+    displayTitle: '🕵️ Inspector Noir',
+    hostImage: '/assets/host/noir-host.png',
+    accentColor: '#94A3B8',
     gender: 'M',
     pitch_shift_hz: -14,
     formant_ratio: 0.93,
@@ -229,16 +247,22 @@ const DEFAULT_HOST_VOICE_PROFILES = [
   {
     id: 'host-pibe-canchero',
     name: '🧉 El Pibe Canchero (Showman Late-Night)',
+    displayTitle: '🧉 El Pibe Canchero',
+    hostImage: '/assets/host/pibe-host.png',
+    accentColor: '#FF7B1C',
     gender: 'M',
     pitch_shift_hz: 4,
     formant_ratio: 1.01,
     speed: 1.11,
     base_voice: 'es-AR-TomasNeural',
-    catchphrase: '¡Pero mirá qué equipazo tenemos esta noche, papá! Agárrense fuerte los celulares que esto se pone picante.'
+    catchphrase: '¡Pero mirá qué equipazo tenemos esta noche, papá! Agárrense fuerte los celulares que esto se pone bueno.'
   },
   {
     id: 'host-tio-chabelote',
     name: '🎪 Tío Chabelote (Concurso Retro Caricatura)',
+    displayTitle: '🎪 Tío Chabelote',
+    hostImage: '/assets/host/chabelo-host.png',
+    accentColor: '#FFD60A',
     gender: 'M',
     pitch_shift_hz: 18,
     formant_ratio: 1.07,
@@ -623,7 +647,7 @@ io.on('connection', (socket) => {
     const session = roomManager.getSession(socket.id);
     if (!session || !session.isHost) return;
 
-    const personalityId = data.personality || 'FIESTA_PICANTE';
+    const personalityId = data.personality || 'FAMILIAR_SARCASTICO';
     const updated = roomManager.setHostPersonality(session.roomCode, personalityId);
     if (updated) {
       console.log(`[Host] AI Personality for room ${session.roomCode} changed to: ${personalityId}`);

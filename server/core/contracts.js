@@ -4,8 +4,8 @@
  */
 
 export const HOST_PERSONALITIES_LIST = [
-  { id: 'FIESTA_PICANTE', label: 'Fiesta Picante (Irreverente)' },
   { id: 'FAMILIAR_SARCASTICO', label: 'Familiar Sarcástico (Ingenio)' },
+  { id: 'FIESTA_PICANTE', label: 'Fiesta Picante (Irreverente)' },
   { id: 'JUEZ_TIRANO', label: 'Juez Tirano (Teatral)' },
   { id: 'ZEN_PASIVO_AGRESIVO', label: 'Zen Pasivo-Agresivo (Místico)' }
 ];

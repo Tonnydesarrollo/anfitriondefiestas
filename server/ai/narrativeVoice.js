@@ -42,7 +42,7 @@ export const HOST_PERSONALITIES = {
   }
 };
 
-export const DEFAULT_PERSONALITY = 'FIESTA_PICANTE';
+export const DEFAULT_PERSONALITY = 'FAMILIAR_SARCASTICO';
 
 /**
  * Banco temático de diálogos de respaldo categorizados por personalidad.

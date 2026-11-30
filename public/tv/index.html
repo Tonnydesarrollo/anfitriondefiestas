@@ -33,8 +33,8 @@
         </label>
 
         <select id="personalitySelect" class="studio-select" title="Personalidad del Anfitrión">
+          <option value="FAMILIAR_SARCASTICO" selected>Familiar Sarcástico</option>
           <option value="FIESTA_PICANTE">Fiesta Picante</option>
-          <option value="FAMILIAR_SARCASTICO">Familiar Sarcástico</option>
           <option value="JUEZ_TIRANO">Juez Tirano</option>
           <option value="ZEN_PASIVO_AGRESIVO">Zen Pasivo-Agresivo</option>
         </select>
@@ -122,14 +122,15 @@
       </section>
     </main>
 
-    <!-- Persistent On-Stage Cookie Host Puppet + Speech Bubble -->
-    <div id="hostCorner" class="host-corner">
+    <!-- Persistent On-Stage Host Puppet + Speech Bubble (changes per selected voice) -->
+    <div id="hostCorner" class="host-corner" style="--host-accent:#14B8A6;">
       <div id="hostBubble" class="host-speech-bubble jb-card hidden">
         <p id="hostSubtitleText">¡Bienvenidos al show!</p>
       </div>
       <div id="hostPuppetWrap" class="host-puppet-wrap is-idle">
-        <img src="/assets/host/cookie-host.png" alt="Cookie Host" class="host-puppet-img" draggable="false" />
+        <img id="hostPuppetImg" src="/assets/host/cookie-host.png" alt="Cookie Jackbox" class="host-puppet-img" draggable="false" />
       </div>
+      <div id="hostNameBadge" class="host-name-badge">🎩 Cookie Jackbox</div>
     </div>
   </div>
 

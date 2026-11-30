@@ -65,7 +65,7 @@ function getFallbackCommentary(answerA, answerB) {
  * @param {string} playerBName Second player's name
  * @returns {Promise<{winner: 'A'|'B', commentary: string, bonusPoints: number, source: string}>}
  */
-export async function judgeDuel(promptText, answerA, playerAName, answerB, playerBName, personality = 'FIESTA_PICANTE') {
+export async function judgeDuel(promptText, answerA, playerAName, answerB, playerBName, personality = 'FAMILIAR_SARCASTICO') {
   const cleanPrompt = sanitize(promptText);
   const cleanA = sanitize(answerA);
   const cleanB = sanitize(answerB);

@@ -119,7 +119,7 @@ export class DilemasExtremos extends BasePartyGame {
     this.notifyStateChange();
     this.startCountdown(this.timer, () => this.applyScoringAndShowResults(votesA, votesB));
 
-    const personality = this.room.hostPersonality || 'FIESTA_PICANTE';
+    const personality = this.room.hostPersonality || 'FAMILIAR_SARCASTICO';
     judgeDuel(
       `Dilema del grupo: "${this.currentDilemma.question}"`,
       `${this.currentDilemma.optionA} (${votesA} votos)`,

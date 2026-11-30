@@ -39,6 +39,20 @@ class PartyAudioEngine {
     }
   }
 
+  setSelectedVoice(voiceId) {
+    this.selectedVoiceId = String(voiceId || '');
+    try {
+      if (typeof localStorage !== 'undefined' && this.selectedVoiceId) {
+        localStorage.setItem('anfitrion_voice_id', this.selectedVoiceId);
+      }
+    } catch (_) {}
+  }
+
+  getSelectedVoiceProfile() {
+    if (!this.selectedVoiceId || !Array.isArray(this.voices)) return null;
+    return this.voices.find(v => (v.id || v.name) === this.selectedVoiceId) || null;
+  }
+
   async loadVoices() {
     try {
       const res = await fetch(`${BACKEND_URL}/api/voices`);
@@ -46,6 +60,13 @@ class PartyAudioEngine {
       const data = await res.json();
       const list = Array.isArray(data) ? data : (data.profiles || data.voices || []);
       this.voices = list;
+      let saved = '';
+      try {
+        saved = typeof localStorage !== 'undefined' ? (localStorage.getItem('anfitrion_voice_id') || '') : '';
+      } catch (_) {}
+      if (!this.selectedVoiceId && saved && list.some(v => (v.id || v.name) === saved)) {
+        this.selectedVoiceId = saved;
+      }
       if (!this.selectedVoiceId && list.length > 0) {
         const showman = list.find(v => /cookie|show|pepe|locutor|don/i.test(v.id || v.name || ''));
         this.selectedVoiceId = (showman || list[0]).id || (showman || list[0]).name || '';
@@ -130,13 +151,25 @@ class PartyAudioEngine {
       if (myToken !== this.speechToken) return;
     }
 
-    // Fallback cleanly to Spanish browser speech if Voice Studio offline
+    // Fallback cleanly to Spanish browser speech tuned to active host voice profile
     if (window.speechSynthesis) {
       try {
+        const profile = this.getSelectedVoiceProfile();
         const utter = new SpeechSynthesisUtterance(text);
         utter.lang = 'es-MX';
-        utter.rate = 1.05;
-        utter.pitch = 1.04;
+        utter.rate = Math.max(0.85, Math.min(1.25, Number(profile?.speed) || 1.05));
+        const shift = Number(profile?.pitch_shift_hz) || 0;
+        utter.pitch = Math.max(0.65, Math.min(1.5, 1.02 + shift / 36));
+        const sysVoices = window.speechSynthesis.getVoices?.() || [];
+        const esVoices = sysVoices.filter(v => /^es/i.test(v.lang || ''));
+        if (esVoices.length > 1 && profile?.gender) {
+          const wantFem = String(profile.gender).toUpperCase() === 'F';
+          const genderPick = esVoices.find(v =>
+            wantFem ? /sabina|dalia|elvira|salome|paulina|helena|laura|monica|fem/i.test(v.name)
+                    : /jorge|raul|pablo|alvaro|tomas|gonzalo|diego|carlos|male/i.test(v.name)
+          );
+          if (genderPick) utter.voice = genderPick;
+        }
         utter.onend = () => { if (myToken === this.speechToken) this._emitSpeaking(false, ''); };
         utter.onerror = () => { if (myToken === this.speechToken) this._emitSpeaking(false, ''); };
         window.speechSynthesis.speak(utter);

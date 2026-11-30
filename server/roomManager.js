@@ -97,7 +97,7 @@ export class RoomManager {
       playMode: 'FFA', // 'FFA' | 'TEAMS' | '1V1'
       allowedModes: initialMeta.modes,
       totalRounds: 3,
-      hostPersonality: 'FIESTA_PICANTE',
+      hostPersonality: 'FAMILIAR_SARCASTICO',
       audience: 'familia', // 'familia' | 'cerebritos' | 'parejas' | 'amigos'
       players: new Map(), // socketId -> Player
       minPlayers: initialMeta.minPlayers,
@@ -530,7 +530,7 @@ export class RoomManager {
       totalRounds: room.totalRounds || dynamicPacing.rounds,
       dynamicPacing,
       audience: room.audience || 'familia',
-      hostPersonality: room.hostPersonality || 'FIESTA_PICANTE',
+      hostPersonality: room.hostPersonality || 'FAMILIAR_SARCASTICO',
       playersCount: playersList.length,
       players: playersList,
       minPlayers: room.minPlayers,

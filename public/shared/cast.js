@@ -161,11 +161,98 @@ export const AUDIENCE_MODES = [
 ];
 
 export const PERSONALITIES = [
-  { id: 'FIESTA_PICANTE', label: 'Modo Fiesta Picante' },
   { id: 'FAMILIAR_SARCASTICO', label: 'Modo Familiar Sarcástico' },
+  { id: 'FIESTA_PICANTE', label: 'Modo Fiesta Picante' },
   { id: 'JUEZ_TIRANO', label: 'Modo Juez Tirano' },
   { id: 'ZEN_PASIVO_AGRESIVO', label: 'Modo Zen Pasivo-Agresivo' }
 ];
+
+export const HOST_VOICE_PERSONAS = [
+  {
+    id: 'host-cookie-jackbox',
+    pattern: /cookie|jackbox|showman\s*tv|pepe|locutor/i,
+    displayTitle: '🎩 Cookie Jackbox',
+    hostImage: '/assets/host/cookie-host.png',
+    accentColor: '#14B8A6',
+    catchphrase: '¡Bienvenidos al show! Espero que hayan traído su ingenio, porque la piedad se quedó en el camerino.'
+  },
+  {
+    id: 'host-lucha-libre',
+    pattern: /lucha|rudisimo|rud[ií]simo|arena/i,
+    displayTitle: '🤼 El Rudísimo',
+    hostImage: '/assets/host/lucha-host.png',
+    accentColor: '#E63946',
+    catchphrase: '¡Arrrancan las hostilidades en el cuadrilátero de la fiesta! ¡A darle con todo desde la primera caída!'
+  },
+  {
+    id: 'host-don-showman',
+    pattern: /don[-_\s]?showman|sabado|sábado|estelar/i,
+    displayTitle: '🎺 Don Showman',
+    hostImage: '/assets/host/showman-host.png',
+    accentColor: '#3B82F6',
+    catchphrase: '¡Qué dice el público! ¡Se encienden las luces del gran estelar y que pase el primer valiente de la noche!'
+  },
+  {
+    id: 'host-ia-sarcastica',
+    pattern: /ia[-_\s]?sarcast|silicio|glados|robot|cyber/i,
+    displayTitle: '🤖 S.I.L.I.C.I.O. 9000',
+    hostImage: '/assets/host/ia-host.png',
+    accentColor: '#00D4FF',
+    catchphrase: 'Protocolo de entretenimiento humano iniciado. Sus probabilidades de sobrevivir sin hacer el ridículo son del tres por ciento.'
+  },
+  {
+    id: 'host-diva-chisme',
+    pattern: /diva|chisme|salome|conductora/i,
+    displayTitle: '💃 La Diva del Chisme',
+    hostImage: '/assets/host/diva-host.png',
+    accentColor: '#FF2E93',
+    catchphrase: '¡Ay, mis amores! Prepárense porque hoy vamos a sacar todos los trapitos al sol en esta sala.'
+  },
+  {
+    id: 'host-inspector-noir',
+    pattern: /noir|inspector|detective|misterio/i,
+    displayTitle: '🕵️ Inspector Noir',
+    hostImage: '/assets/host/noir-host.png',
+    accentColor: '#94A3B8',
+    catchphrase: 'Cierren las puertas. Hay un impostor entre nosotros y nadie saldrá de esta sala hasta encontrar la verdad.'
+  },
+  {
+    id: 'host-pibe-canchero',
+    pattern: /pibe|canchero|tomas|argent/i,
+    displayTitle: '🧉 El Pibe Canchero',
+    hostImage: '/assets/host/pibe-host.png',
+    accentColor: '#FF7B1C',
+    catchphrase: '¡Pero mirá qué equipazo tenemos esta noche, papá! Agárrense fuerte los celulares que esto se pone bueno.'
+  },
+  {
+    id: 'host-tio-chabelote',
+    pattern: /chabel|retro|tio|cuates|catafixia/i,
+    displayTitle: '🎪 Tío Chabelote',
+    hostImage: '/assets/host/chabelo-host.png',
+    accentColor: '#FFD60A',
+    catchphrase: '¡Hola cuates! ¿Qué prefieren: los puntos de esta ronda o lo que hay detrás de la catafixia número tres?'
+  }
+];
+
+export function resolveHostByVoice(voiceInput) {
+  const obj = (voiceInput && typeof voiceInput === 'object') ? voiceInput : null;
+  const rawId = String(obj?.id || voiceInput || '').replace(/^vs:/, '').trim();
+  const rawName = String(obj?.name || obj?.label || '').trim();
+  const haystack = `${rawId} ${rawName}`;
+
+  const matched =
+    HOST_VOICE_PERSONAS.find(h => h.id === rawId) ||
+    HOST_VOICE_PERSONAS.find(h => h.pattern.test(haystack)) ||
+    HOST_VOICE_PERSONAS[0];
+
+  return {
+    id: rawId || matched.id,
+    displayTitle: obj?.displayTitle || (obj?.id && obj?.id === matched.id ? matched.displayTitle : (rawName ? rawName.split('(')[0].trim() : matched.displayTitle)),
+    hostImage: obj?.hostImage || matched.hostImage,
+    accentColor: obj?.accentColor || matched.accentColor,
+    catchphrase: obj?.catchphrase || matched.catchphrase
+  };
+}
 
 export function getGameMeta(gameId) {
   return GAME_CATALOG.find(g => g.id === gameId) || GAME_CATALOG[0];

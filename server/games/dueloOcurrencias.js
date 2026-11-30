@@ -318,7 +318,7 @@ export class DueloOcurrencias extends BasePartyGame {
           duel.displayA.authorName,
           duel.displayB.text,
           duel.displayB.authorName,
-          this.room?.hostPersonality || 'FIESTA_PICANTE'
+          this.room?.hostPersonality || 'FAMILIAR_SARCASTICO'
         ),
         new Promise((_, rej) => this.scheduleTimeout(2200, () => rej(new Error('ai_fast_cap'))))
       ]);

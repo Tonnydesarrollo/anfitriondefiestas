@@ -1,4 +1,4 @@
-import { GAME_CATALOG, AUDIENCE_MODES, PLAY_MODES, getGameMeta, resolveCast, renderCastImg, escapeHtml } from '/shared/cast.js';
+import { GAME_CATALOG, AUDIENCE_MODES, PLAY_MODES, getGameMeta, resolveCast, renderCastImg, resolveHostByVoice, escapeHtml } from '/shared/cast.js';
 import { BACKEND_URL } from '/shared/config.js';
 import { partyAudio } from '/shared/audio.js';
 import { renderCharacterEmoteSvg } from '/shared/characterEmojis.js';
@@ -60,9 +60,12 @@ const els = {
   stageTimerNum: document.getElementById('stageTimerNum'),
   gameStageSlot: document.getElementById('gameStageSlot'),
 
+  hostCorner: document.getElementById('hostCorner'),
   hostBubble: document.getElementById('hostBubble'),
   hostSubtitleText: document.getElementById('hostSubtitleText'),
   hostPuppetWrap: document.getElementById('hostPuppetWrap'),
+  hostPuppetImg: document.getElementById('hostPuppetImg'),
+  hostNameBadge: document.getElementById('hostNameBadge'),
   reactionLayer: document.getElementById('reactionLayer')
 };
 
@@ -91,6 +94,34 @@ partyAudio.setSpeakingListener((speaking, subtitle) => {
 // Socket.IO connection
 const socket = window.io(BACKEND_URL || undefined, { transports: ['websocket', 'polling'] });
 
+function applyHostVoiceAppearance(voiceId, { announce = false } = {}) {
+  const profile = (partyAudio.voices || []).find(v => (v.id || v.name) === voiceId) || { id: voiceId };
+  const hostMeta = resolveHostByVoice(profile);
+
+  if (els.hostCorner && hostMeta.accentColor) {
+    els.hostCorner.style.setProperty('--host-accent', hostMeta.accentColor);
+  }
+  if (els.hostPuppetImg && hostMeta.hostImage) {
+    els.hostPuppetImg.src = hostMeta.hostImage;
+    els.hostPuppetImg.alt = hostMeta.displayTitle || 'Anfitrión del Show';
+  }
+  if (els.hostNameBadge && hostMeta.displayTitle) {
+    els.hostNameBadge.textContent = hostMeta.displayTitle;
+  }
+
+  if (announce && els.hostPuppetWrap) {
+    els.hostPuppetWrap.classList.remove('is-swapping');
+    void els.hostPuppetWrap.offsetWidth;
+    els.hostPuppetWrap.classList.add('is-swapping');
+    setTimeout(() => els.hostPuppetWrap?.classList.remove('is-swapping'), 520);
+
+    partyAudio.unlock();
+    partyAudio.playSfx('pop');
+    partyAudio.speak(hostMeta.catchphrase, `voice_switch_${hostMeta.id}_${Date.now()}`);
+  }
+  return hostMeta;
+}
+
 async function initVoices() {
   const voices = await partyAudio.loadVoices();
   els.voiceSelect.innerHTML = '';
@@ -99,6 +130,7 @@ async function initVoices() {
     opt.value = '';
     opt.textContent = 'Voz Sistema ES';
     els.voiceSelect.appendChild(opt);
+    applyHostVoiceAppearance('', { announce: false });
     return;
   }
   for (const v of voices) {
@@ -109,6 +141,7 @@ async function initVoices() {
     if (id === partyAudio.selectedVoiceId) opt.selected = true;
     els.voiceSelect.appendChild(opt);
   }
+  applyHostVoiceAppearance(partyAudio.selectedVoiceId || els.voiceSelect.value, { announce: false });
 }
 
 async function fetchQr(code) {
@@ -509,8 +542,8 @@ els.toggleAudioBtn.addEventListener('click', () => {
 });
 
 els.voiceSelect.addEventListener('change', () => {
-  partyAudio.selectedVoiceId = els.voiceSelect.value;
-  partyAudio.speak('¡Probando micro en vivo! ¿Listos para el show?', `test_${Date.now()}`);
+  partyAudio.setSelectedVoice(els.voiceSelect.value);
+  applyHostVoiceAppearance(els.voiceSelect.value, { announce: true });
 });
 
 els.personalitySelect.addEventListener('change', () => {

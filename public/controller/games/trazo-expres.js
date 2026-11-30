@@ -37,15 +37,16 @@ export function renderTrazoController(g, { stage, socket, shouldSkipRedraw, rend
       </div>
       <div class="ctrl-card" style="padding:10px;display:flex;flex-direction:column;gap:8px;align-items:center;">
         <canvas id="trazoCanvas" width="320" height="220" style="width:100%;max-width:340px;height:210px;background:#fff;border:3px solid #12101d;border-radius:14px;touch-action:none;cursor:crosshair;"></canvas>
-        <div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:center;width:100%;">
-          <button type="button" class="jb-btn trazo-color-btn" data-color="#12101d" style="background:#12101d;color:#fff;padding:6px 10px;">⬛</button>
-          <button type="button" class="jb-btn trazo-color-btn" data-color="#e63946" style="background:#e63946;color:#fff;padding:6px 10px;">🟥</button>
-          <button type="button" class="jb-btn trazo-color-btn" data-color="#2563eb" style="background:#2563eb;color:#fff;padding:6px 10px;">🟦</button>
-          <button type="button" class="jb-btn trazo-color-btn" data-color="#059669" style="background:#059669;color:#fff;padding:6px 10px;">🟩</button>
-          <button type="button" id="trazoUndoBtn" class="jb-btn jb-btn-paper" style="padding:6px 10px;">↩️</button>
-          <button type="button" id="trazoClearBtn" class="jb-btn jb-btn-paper" style="padding:6px 10px;">🗑️</button>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;width:100%;">
+          <button type="button" class="jb-btn trazo-color-btn" data-color="#12101d" style="background:#12101d;color:#fff;min-width:46px;min-height:46px;padding:8px 12px;">⬛</button>
+          <button type="button" class="jb-btn trazo-color-btn" data-color="#e63946" style="background:#e63946;color:#fff;min-width:46px;min-height:46px;padding:8px 12px;">🟥</button>
+          <button type="button" class="jb-btn trazo-color-btn" data-color="#2563eb" style="background:#2563eb;color:#fff;min-width:46px;min-height:46px;padding:8px 12px;">🟦</button>
+          <button type="button" class="jb-btn trazo-color-btn" data-color="#059669" style="background:#059669;color:#fff;min-width:46px;min-height:46px;padding:8px 12px;">🟩</button>
+          <button type="button" id="trazoUndoBtn" class="jb-btn jb-btn-paper" style="min-width:46px;min-height:46px;padding:8px 12px;">↩️</button>
+          <button type="button" id="trazoClearBtn" class="jb-btn jb-btn-paper" style="min-width:46px;min-height:46px;padding:8px 12px;">🗑️</button>
         </div>
-        <button type="button" id="trazoDoneBtn" class="jb-btn jb-btn-primary" style="width:100%;">✅ ¡LISTO, QUE ADIVINEN!</button>
+        <p id="trazoErr" class="join-error hidden" style="margin:0;"></p>
+        <button type="button" id="trazoDoneBtn" class="jb-btn jb-btn-primary" style="width:100%;min-height:52px;padding:12px 16px;font-size:1.05rem;">✅ ¡LISTO, QUE ADIVINEN!</button>
       </div>
     `;
 
@@ -54,6 +55,7 @@ export function renderTrazoController(g, { stage, socket, shouldSkipRedraw, rend
     let activeColor = '#12101d';
     let isDrawingStroke = false;
     let currentPts = [];
+    let lastFlush = 0;
 
     stage.querySelectorAll('.trazo-color-btn').forEach(b => {
       b.addEventListener('click', () => { activeColor = b.dataset.color; });
@@ -72,6 +74,7 @@ export function renderTrazoController(g, { stage, socket, shouldSkipRedraw, rend
       canvas.setPointerCapture(e.pointerId);
       const pt = getRelPos(e);
       currentPts = [pt];
+      lastFlush = Date.now();
       ctx.strokeStyle = activeColor;
       ctx.lineWidth = 4;
       ctx.lineCap = 'round';
@@ -85,6 +88,13 @@ export function renderTrazoController(g, { stage, socket, shouldSkipRedraw, rend
       currentPts.push(pt);
       ctx.lineTo(pt.x * canvas.width, pt.y * canvas.height);
       ctx.stroke();
+      const now = Date.now();
+      if (currentPts.length >= 6 && now - lastFlush > 140) {
+        const tail = currentPts[currentPts.length - 1];
+        socket.emit('player:submit_trazo_stroke', { points: currentPts, color: activeColor, width: 5 });
+        currentPts = [tail];
+        lastFlush = now;
+      }
     });
 
     const endStroke = () => {
@@ -106,7 +116,14 @@ export function renderTrazoController(g, { stage, socket, shouldSkipRedraw, rend
       socket.emit('player:submit_trazo_stroke', { clear: true });
     });
     document.getElementById('trazoDoneBtn')?.addEventListener('click', () => {
-      socket.emit('player:submit_trazo_done');
+      const errEl = document.getElementById('trazoErr');
+      errEl?.classList.add('hidden');
+      socket.emit('player:submit_trazo_done', {}, (res) => {
+        if (res && res.success === false && errEl) {
+          errEl.textContent = res.error || 'Dibuja un trazo primero.';
+          errEl.classList.remove('hidden');
+        }
+      });
     });
     return;
   }

@@ -6,7 +6,7 @@
 
 import { BasePartyGame } from '../core/BasePartyGame.js';
 import { loadContent, drawUnusedItems } from '../core/contentLoader.js';
-import { spanishSimilarity } from '../core/contracts.js';
+import { normalizeSpanish, spanishSimilarity } from '../core/contracts.js';
 import { getTutorial, getMobileCTA } from '../rules/gameRulesConfig.js';
 
 export class FalsoSabio extends BasePartyGame {
@@ -29,7 +29,7 @@ export class FalsoSabio extends BasePartyGame {
     this.currentRound = 1;
     this.usedQuestionKeys.clear();
     this.resetAllScores();
-    this.startHowToPlayPhase(() => this.startRound(), 12);
+    this.startHowToPlayPhase(() => this.startRound(), 9);
   }
 
   startRound() {
@@ -50,7 +50,7 @@ export class FalsoSabio extends BasePartyGame {
     const [picked] = drawUnusedItems(content.questions || [], this.usedQuestionKeys, 1, q => q.fact);
     this.currentQuestion = picked;
 
-    this.timer = 28;
+    this.timer = 22;
     this.notifyStateChange();
     this.startCountdown(this.timer, () => this.finishLieWriting());
   }
@@ -58,10 +58,19 @@ export class FalsoSabio extends BasePartyGame {
   submitLie(socketId, lieText) {
     if (this.phase !== 'LIE_WRITING') return { success: false, error: 'No es momento de escribir faroles.' };
     const cleanLie = String(lieText || '').trim().slice(0, 70);
-    if (cleanLie.length < 2) return { success: false, error: 'Escribe una mentira más convincente.' };
+    if (cleanLie.length < 3 || !/[A-ZÁÉÍÓÚÜÑ0-9]/i.test(cleanLie)) {
+      return { success: false, error: 'Escribe una mentira más convincente (mínimo 3 caracteres).' };
+    }
 
-    // 1. Guard against writing the actual truth!
-    if (spanishSimilarity(cleanLie, this.currentQuestion?.truth || '') >= 0.82) {
+    // 1. Guard against writing or embedding the actual truth!
+    const normLie = normalizeSpanish(cleanLie);
+    const truthText = this.currentQuestion?.truth || '';
+    const normTruth = normalizeSpanish(truthText);
+    if (
+      spanishSimilarity(cleanLie, truthText) >= 0.80 ||
+      (normTruth.length >= 4 && normLie.includes(normTruth)) ||
+      (normLie.length >= 4 && normTruth.includes(normLie))
+    ) {
       if (!this.truthSpotters.has(socketId)) {
         this.truthSpotters.add(socketId);
         const p = this.room.players.get(socketId);
@@ -74,7 +83,7 @@ export class FalsoSabio extends BasePartyGame {
       return { success: false, error: '¡Demasiado cerca de la verdad! (+100 bono ojo clínico). Inventa un engaño diferente.' };
     }
 
-    // 2. Guard against duplicating another player's lie
+    // 2. Guard against duplicating another player's lie or built-in decoys
     for (const [otherId, otherLie] of this.playerLies.entries()) {
       if (otherId !== socketId && spanishSimilarity(cleanLie, otherLie) >= 0.85) {
         return { success: false, error: 'Otro jugador ya escribió casi lo mismo. ¡Cambia tu farol!' };
@@ -85,7 +94,7 @@ export class FalsoSabio extends BasePartyGame {
     this.notifyStateChange();
 
     const activePlayers = this.getConnectedPlayers();
-    if (this.playerLies.size >= activePlayers.length) {
+    if (activePlayers.length > 0 && activePlayers.every(p => this.playerLies.has(p.id))) {
       this.clearCountdown();
       this.finishLieWriting();
     }
@@ -111,7 +120,7 @@ export class FalsoSabio extends BasePartyGame {
     }
 
     this.mixedOptions = options.sort(() => Math.random() - 0.5);
-    this.timer = 20;
+    this.timer = 17;
     this.notifyStateChange();
     this.startCountdown(this.timer, () => this.revealResults());
   }
@@ -126,7 +135,7 @@ export class FalsoSabio extends BasePartyGame {
     this.notifyStateChange();
 
     const activePlayers = this.getConnectedPlayers();
-    if (this.playerVotes.size >= activePlayers.length) {
+    if (activePlayers.length > 0 && activePlayers.every(p => this.playerVotes.has(p.id))) {
       this.clearCountdown();
       this.revealResults();
     }
@@ -163,7 +172,8 @@ export class FalsoSabio extends BasePartyGame {
         const trickedOption = this.mixedOptions.find(o => o.text === chosen);
         if (trickedOption && trickedOption.authorId !== 'TRUTH' && trickedOption.authorId !== 'DECOY') {
           const author = this.room.players.get(trickedOption.authorId);
-          if (author && author.id !== voterId) {
+          const sameTeamBluff = this.getPlayMode() === 'TEAMS' && author?.team && author.team === voter.team;
+          if (author && author.id !== voterId && !sameTeamBluff) {
             const pts = 250 * mult;
             author.score += pts;
             author.lastRoundGain = (author.lastRoundGain || 0) + pts;
@@ -173,12 +183,14 @@ export class FalsoSabio extends BasePartyGame {
       }
     }
 
-    // Award humor likes (+50 per thumbs-up)
+    // Award humor likes (+50 per thumbs-up, no same-team farming)
     for (const [likerId, text] of this.playerLikes.entries()) {
+      const liker = this.room.players.get(likerId);
       const liked = this.mixedOptions.find(o => o.text === text);
       if (liked && liked.authorId !== 'TRUTH' && liked.authorId !== 'DECOY' && liked.authorId !== likerId) {
         const author = this.room.players.get(liked.authorId);
-        if (author) {
+        const sameTeamLike = this.getPlayMode() === 'TEAMS' && author?.team && author.team === liker?.team;
+        if (author && !sameTeamLike) {
           const bonus = 50 * mult;
           author.score += bonus;
           author.lastRoundGain = (author.lastRoundGain || 0) + bonus;
@@ -191,7 +203,7 @@ export class FalsoSabio extends BasePartyGame {
       ? `¡Nadie encontró la verdad! La respuesta real era "${truthText}". ¡Qué panda de engañados!`
       : `¡${truthFinders} descubrieron "${truthText}"! Pero los faroleros también hicieron de las suyas.`;
 
-    this.timer = 10;
+    this.timer = 8;
     this.notifyStateChange();
     this.startCountdown(this.timer, () => this.startRoundResults());
   }
@@ -199,7 +211,7 @@ export class FalsoSabio extends BasePartyGame {
   startRoundResults() {
     this.clearCountdown();
     this.phase = 'RESULTS';
-    this.timer = 7;
+    this.timer = 5;
     this.notifyStateChange();
 
     this.startCountdown(this.timer, () => {
@@ -210,6 +222,22 @@ export class FalsoSabio extends BasePartyGame {
         this.showPodium();
       }
     });
+  }
+
+  migratePlayerMaps(oldId, newId) {
+    if (this.truthSpotters.has(oldId)) {
+      this.truthSpotters.delete(oldId);
+      this.truthSpotters.add(newId);
+    }
+    for (const m of [this.playerLies, this.playerVotes, this.playerLikes, this.playerRoundDeltas]) {
+      if (m.has(oldId)) {
+        m.set(newId, m.get(oldId));
+        m.delete(oldId);
+      }
+    }
+    for (const opt of this.mixedOptions) {
+      if (opt.authorId === oldId) opt.authorId = newId;
+    }
   }
 
   skipTimer() {
@@ -263,6 +291,8 @@ export class FalsoSabio extends BasePartyGame {
       gameId: this.id,
       gameTitle: this.title,
       phase: this.phase,
+      playMode: this.getPlayMode(),
+      teamStandings: this.getTeamStandings(),
       tutorial: this.phase === 'HOW_TO_PLAY' ? tut : null,
       howToPlay: tut,
       cta: getMobileCTA('falso-sabio', this.phase, {}),

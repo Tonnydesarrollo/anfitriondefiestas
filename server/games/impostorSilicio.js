@@ -6,6 +6,7 @@
 
 import { BasePartyGame } from '../core/BasePartyGame.js';
 import { loadContent, drawUnusedItems } from '../core/contentLoader.js';
+import { normalizeSpanish, spanishSimilarity } from '../core/contracts.js';
 import { getTutorial, getMobileCTA } from '../rules/gameRulesConfig.js';
 
 export class ImpostorSilicio extends BasePartyGame {
@@ -34,7 +35,7 @@ export class ImpostorSilicio extends BasePartyGame {
     this.resetAllScores();
     for (const p of this.room.players.values()) this.accumulatedSuspicion.set(p.id, 0);
 
-    this.startHowToPlayPhase(() => this.startRound(), 14);
+    this.startHowToPlayPhase(() => this.startRound(), 9);
   }
 
   pickNextImpostor(activePlayers) {
@@ -68,21 +69,21 @@ export class ImpostorSilicio extends BasePartyGame {
     this.impostorSocketId = this.pickNextImpostor(this.getConnectedPlayers());
 
     this.phase = 'INTRO';
-    this.timer = 7;
+    this.timer = 5;
     this.notifyStateChange();
     this.startCountdown(this.timer, () => this.startClues1Phase());
   }
 
   startClues1Phase() {
     this.phase = 'CLUES_1';
-    this.timer = 26;
+    this.timer = 20;
     this.notifyStateChange();
     this.startCountdown(this.timer, () => this.startCluesReveal1Phase());
   }
 
   startCluesReveal1Phase() {
     this.phase = 'CLUES_REVEAL_1';
-    this.timer = 8;
+    this.timer = 6;
     this.aiCommentary = 'Primer vistazo al tablero de pistas... ¿Alguien parece fuera de tono?';
     this.notifyStateChange();
     this.startCountdown(this.timer, () => this.startClues2Phase());
@@ -90,7 +91,7 @@ export class ImpostorSilicio extends BasePartyGame {
 
   startClues2Phase() {
     this.phase = 'CLUES_2';
-    this.timer = 22;
+    this.timer = 18;
     this.notifyStateChange();
     this.startCountdown(this.timer, () => this.startDebatePhase());
   }
@@ -100,21 +101,46 @@ export class ImpostorSilicio extends BasePartyGame {
       return { success: false, error: 'No es la fase de pistas.' };
     }
     const cleanClue = String(clueText || '').trim().slice(0, 30);
-    if (!cleanClue) return { success: false, error: 'La pista no puede estar vacía.' };
+    if (cleanClue.length < 2 || !/[A-ZÁÉÍÓÚÜÑ]/i.test(cleanClue)) {
+      return { success: false, error: 'Escribe una pista real (mínimo 2 letras).' };
+    }
+
+    const secretWord = this.currentWordData?.word || '';
+    const normSecret = normalizeSpanish(secretWord);
+    const normClue = normalizeSpanish(cleanClue);
+    if (
+      spanishSimilarity(cleanClue, secretWord) >= 0.80 ||
+      (normSecret.length >= 3 && normClue.includes(normSecret)) ||
+      (normClue.length >= 3 && normSecret.includes(normClue))
+    ) {
+      return { success: false, error: '¡No reveles la palabra secreta! Da una pista indirecta.' };
+    }
 
     const existing = this.playerClues.get(socketId) || {};
+    if (this.phase === 'CLUES_2' && existing.clue1 && spanishSimilarity(cleanClue, existing.clue1) >= 0.85) {
+      return { success: false, error: 'Tu segunda pista debe ser distinta a la primera.' };
+    }
+
+    for (const [otherId, clues] of this.playerClues.entries()) {
+      if (otherId === socketId) continue;
+      if ((clues.clue1 && spanishSimilarity(cleanClue, clues.clue1) >= 0.85) ||
+          (clues.clue2 && spanishSimilarity(cleanClue, clues.clue2) >= 0.85)) {
+        return { success: false, error: '¡Otro jugador ya dio esa pista! Sé original.' };
+      }
+    }
+
     if (this.phase === 'CLUES_2') existing.clue2 = cleanClue;
     else existing.clue1 = cleanClue;
     this.playerClues.set(socketId, existing);
     this.notifyStateChange();
 
     const activePlayers = this.getConnectedPlayers();
-    const submittedCount = activePlayers.filter(p => {
+    const allSubmitted = activePlayers.length > 0 && activePlayers.every(p => {
       const c = this.playerClues.get(p.id);
       return this.phase === 'CLUES_2' ? Boolean(c?.clue2) : Boolean(c?.clue1);
-    }).length;
+    });
 
-    if (submittedCount >= activePlayers.length) {
+    if (allSubmitted) {
       this.clearCountdown();
       if (this.phase === 'CLUES_1' || this.phase === 'CLUES') this.startCluesReveal1Phase();
       else this.startDebatePhase();
@@ -128,7 +154,7 @@ export class ImpostorSilicio extends BasePartyGame {
 
   startDebatePhase() {
     this.phase = 'DEBATE';
-    this.timer = 22;
+    this.timer = 18;
     const cluesList = [];
     for (const [id, clues] of this.playerClues.entries()) {
       const p = this.room.players.get(id);
@@ -142,7 +168,7 @@ export class ImpostorSilicio extends BasePartyGame {
   startVotingPhase() {
     this.phase = 'VOTING';
     this.playerVotes.clear();
-    this.timer = 18;
+    this.timer = 16;
     this.notifyStateChange();
     this.startCountdown(this.timer, () => this.finishVoting());
   }
@@ -155,7 +181,7 @@ export class ImpostorSilicio extends BasePartyGame {
     this.notifyStateChange();
 
     const activePlayers = this.getConnectedPlayers();
-    if (this.playerVotes.size >= activePlayers.length) {
+    if (activePlayers.length > 0 && activePlayers.every(p => this.playerVotes.has(p.id))) {
       this.clearCountdown();
       this.finishVoting();
     }
@@ -202,13 +228,13 @@ export class ImpostorSilicio extends BasePartyGame {
     const isImpostorCaught = Boolean(this.votedOutSocketId) && this.votedOutSocketId === this.impostorSocketId;
 
     this.phase = 'RESOLUTION';
-    this.timer = 9;
+    this.timer = 7;
     this.notifyStateChange();
 
     this.startCountdown(this.timer, () => {
       if (isImpostorCaught) {
         this.phase = 'ESCAPE';
-        this.timer = 12;
+        this.timer = 11;
         this.notifyStateChange();
         this.startCountdown(this.timer, () => this.tallyPointsAndFinishRound());
       } else {
@@ -221,7 +247,7 @@ export class ImpostorSilicio extends BasePartyGame {
     if (this.phase !== 'ESCAPE' || socketId !== this.impostorSocketId) {
       return { success: false, error: 'Acción no permitida.' };
     }
-    if (guessedWord.toLowerCase().trim() === this.currentWordData.word.toLowerCase().trim()) {
+    if (normalizeSpanish(guessedWord) === normalizeSpanish(this.currentWordData.word)) {
       this.impostorGuessedCorrectly = true;
     }
     this.clearCountdown();
@@ -242,7 +268,7 @@ export class ImpostorSilicio extends BasePartyGame {
 
     this.resetRoundGains();
 
-    // Baseline clue bonus
+    // Baseline clue bonus ONLY for valid clues submitted (still no participation = 0)
     for (const [playerId, clues] of this.playerClues.entries()) {
       const p = this.room.players.get(playerId);
       if (!p) continue;
@@ -253,7 +279,10 @@ export class ImpostorSilicio extends BasePartyGame {
 
     const roundMultiplier = this.currentRound === this.totalRounds ? 2.0 : 1.0;
 
-    if (isImpostorCaught && !this.impostorGuessedCorrectly) {
+    if (this.playerVotes.size === 0) {
+      // Total AFK lobby: nobody voted, Impostor does NOT win free +900 points
+      this.aiCommentary = `¡Nadie votó en el juicio! Se cancela la recompensa. La palabra era "${this.currentWordData.word}".`;
+    } else if (isImpostorCaught && !this.impostorGuessedCorrectly) {
       for (const [voterId, suspectId] of this.playerVotes.entries()) {
         if (suspectId === this.impostorSocketId) {
           const voter = this.room.players.get(voterId);
@@ -273,19 +302,15 @@ export class ImpostorSilicio extends BasePartyGame {
       }
       this.aiCommentary = `¡ESCAPE LEGENDARIO! ${impostorPlayer?.name || 'El impostor'} adivinó "${this.currentWordData.word}" y se robó el botín.`;
     } else {
-      if (impostorPlayer) {
+      if (impostorPlayer && (this.playerClues.has(this.impostorSocketId) || this.playerVotes.has(this.impostorSocketId))) {
         const gain = Math.round(900 * roundMultiplier);
         impostorPlayer.score = (impostorPlayer.score || 0) + gain;
         impostorPlayer.lastRoundGain = (impostorPlayer.lastRoundGain || 0) + gain;
       }
-      if (votedPlayer) {
-        votedPlayer.score = (votedPlayer.score || 0) + 150;
-        votedPlayer.lastRoundGain = (votedPlayer.lastRoundGain || 0) + 150;
-      }
-      this.aiCommentary = `¡ENGAÑO MAESTRO! Expulsaron a ${votedPlayer?.name || 'un inocente'}. El impostor era ${impostorPlayer?.name} (palabra: "${this.currentWordData.word}").`;
+      this.aiCommentary = `¡ENGAÑO MAESTRO! Expulsaron a ${votedPlayer?.name || 'nadie'}. El impostor era ${impostorPlayer?.name} (palabra: "${this.currentWordData.word}").`;
     }
 
-    this.timer = 9;
+    this.timer = 6;
     this.notifyStateChange();
 
     this.startCountdown(this.timer, () => {
@@ -296,6 +321,24 @@ export class ImpostorSilicio extends BasePartyGame {
         this.showPodium();
       }
     });
+  }
+
+  migratePlayerMaps(oldId, newId) {
+    if (this.impostorSocketId === oldId) this.impostorSocketId = newId;
+    if (this.votedOutSocketId === oldId) this.votedOutSocketId = newId;
+    if (this.previousImpostorIds.has(oldId)) {
+      this.previousImpostorIds.delete(oldId);
+      this.previousImpostorIds.add(newId);
+    }
+    for (const m of [this.playerClues, this.playerVotes, this.accumulatedSuspicion]) {
+      if (m.has(oldId)) {
+        m.set(newId, m.get(oldId));
+        m.delete(oldId);
+      }
+    }
+    for (const [voterId, suspectId] of this.playerVotes.entries()) {
+      if (suspectId === oldId) this.playerVotes.set(voterId, newId);
+    }
   }
 
   skipTimer() {

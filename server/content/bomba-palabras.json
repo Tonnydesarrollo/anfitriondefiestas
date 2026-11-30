@@ -10,6 +10,7 @@
       "id": "mente",
       "prompt": "Palabras que terminen en: -MENTE",
       "filter": "MENTE",
+      "matchType": "endsWith",
       "type": "syllable"
     },
     {

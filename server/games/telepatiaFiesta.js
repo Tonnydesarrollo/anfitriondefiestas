@@ -12,6 +12,7 @@
 
 import { BasePartyGame } from '../core/BasePartyGame.js';
 import { loadContent, drawUnusedItems } from '../core/contentLoader.js';
+import { containsNumericOrAxisCheat } from '../core/contracts.js';
 import { getTutorial, getMobileCTA } from '../rules/gameRulesConfig.js';
 
 export class TelepatiaFiestaGame extends BasePartyGame {
@@ -24,6 +25,7 @@ export class TelepatiaFiestaGame extends BasePartyGame {
     this.senderName = '';
     this.secretTarget = 50;
     this.emitterClue = '';
+    this.emitterSubmitted = false;
     this.playerValues = new Map();
     this.aiCommentary = null;
     this.duelResult = null;
@@ -35,13 +37,14 @@ export class TelepatiaFiestaGame extends BasePartyGame {
     this.currentRound = 1;
     this.usedPromptKeys.clear();
     this.resetAllScores();
-    this.startHowToPlayPhase(() => this.startRound(), 11);
+    this.startHowToPlayPhase(() => this.startRound(), 9);
   }
 
   startRound() {
     this.clearCountdown();
     this.playerValues.clear();
     this.emitterClue = '';
+    this.emitterSubmitted = false;
     this.aiCommentary = null;
     this.duelResult = null;
     this.groupResult = null;
@@ -56,7 +59,13 @@ export class TelepatiaFiestaGame extends BasePartyGame {
     this.currentPrompt = randomItem;
 
     const players = this.getConnectedPlayers();
-    const sender = players[(this.currentRound - 1) % Math.max(1, players.length)];
+    let senderPool = players;
+    if (this.getPlayMode() === 'TEAMS') {
+      const targetTeam = this.currentRound % 2 === 1 ? 'red' : 'blue';
+      const teamPlayers = players.filter(p => (p.team || 'red') === targetTeam);
+      if (teamPlayers.length > 0) senderPool = teamPlayers;
+    }
+    const sender = senderPool[Math.floor((this.currentRound - 1) / (this.getPlayMode() === 'TEAMS' ? 2 : 1)) % Math.max(1, senderPool.length)];
     this.senderId = sender?.id || null;
     this.senderName = sender?.name || 'Psíquico';
 
@@ -64,7 +73,7 @@ export class TelepatiaFiestaGame extends BasePartyGame {
     this.secretTarget = Math.floor(8 + Math.random() * 85);
 
     this.phase = 'INTRO';
-    this.timer = 5;
+    this.timer = 4;
     this.notifyStateChange();
     this.startCountdown(this.timer, () => this.startClueWritingPhase());
   }
@@ -72,10 +81,10 @@ export class TelepatiaFiestaGame extends BasePartyGame {
   startClueWritingPhase() {
     this.clearCountdown();
     this.phase = 'CLUE_WRITING';
-    this.timer = 18;
+    this.timer = 14;
     this.notifyStateChange();
     this.startCountdown(this.timer, () => {
-      if (!this.emitterClue) this.emitterClue = `Señal (${this.secretTarget > 50 ? 'Hacia el máximo' : 'Hacia el mínimo'})`;
+      if (!this.emitterClue) this.emitterClue = 'Sin señal psíquica (intuición libre)';
       this.startSpectrumPhase();
     });
   }
@@ -85,8 +94,14 @@ export class TelepatiaFiestaGame extends BasePartyGame {
       return { success: false, error: 'Solo el Psíquico Emisor envía la señal en esta fase.' };
     }
     const clean = String(clueText || '').trim().slice(0, 60);
-    if (!clean) return { success: false, error: 'Escribe una palabra o frase guía.' };
+    if (clean.length < 2 || !/[A-ZÁÉÍÓÚÜÑ]/i.test(clean)) {
+      return { success: false, error: 'Escribe una palabra o frase guía real.' };
+    }
+    if (containsNumericOrAxisCheat(clean, this.currentPrompt?.leftLabel, this.currentPrompt?.rightLabel)) {
+      return { success: false, error: '¡Prohibido usar números, porcentajes ni copiar las palabras de los extremos!' };
+    }
     this.emitterClue = clean;
+    this.emitterSubmitted = true;
     this.clearCountdown();
     this.startSpectrumPhase();
     return { success: true };
@@ -94,9 +109,9 @@ export class TelepatiaFiestaGame extends BasePartyGame {
 
   startSpectrumPhase() {
     this.clearCountdown();
-    if (!this.emitterClue) this.emitterClue = 'Intuición pura del salón';
+    if (!this.emitterClue) this.emitterClue = 'Sin señal psíquica (intuición libre)';
     this.phase = 'SPECTRUM';
-    this.timer = 22;
+    this.timer = 18;
     this.notifyStateChange();
     this.startCountdown(this.timer, () => this.finishSpectrumPhase());
   }
@@ -104,18 +119,16 @@ export class TelepatiaFiestaGame extends BasePartyGame {
   submitValue(socketId, val) {
     if (this.phase !== 'SPECTRUM') return { success: false, error: 'No es momento de calibrar sintonía' };
     if (socketId === this.senderId && this.getConnectedPlayers().length >= 2) {
-      // Emitter already set the target signal; allow harmless ack if old script submits anyway
-      if (!this.playerValues.has(socketId)) {
-        this.playerValues.set(socketId, this.secretTarget);
-      }
-    } else if (this.playerValues.has(socketId)) {
+      return { success: false, error: 'Tú eres el Psíquico Emisor en esta ronda.' };
+    }
+    if (this.playerValues.has(socketId)) {
       return { success: false, error: 'Ya enviaste tu posición' };
     }
 
     let num = parseInt(val, 10);
     if (isNaN(num)) num = 50;
     num = Math.max(0, Math.min(100, num));
-    this.playerValues.set(socketId, socketId === this.senderId ? this.secretTarget : num);
+    this.playerValues.set(socketId, num);
     this.notifyStateChange();
 
     const listenersNeeded = this.getConnectedPlayers().filter(p => p.id !== this.senderId);
@@ -131,22 +144,25 @@ export class TelepatiaFiestaGame extends BasePartyGame {
   finishSpectrumPhase() {
     this.clearCountdown();
     this.phase = 'REVEAL';
-    this.timer = 11;
+    this.timer = 8;
 
     const roundMultiplier = this.currentRound === this.totalRounds ? 2 : 1;
     const playersList = Array.from(this.room.players.values());
     const listeners = playersList.filter(p => p.id !== this.senderId);
-
-    for (const p of listeners) {
-      if (!this.playerValues.has(p.id)) this.playerValues.set(p.id, 50);
-    }
+    const activeListeners = listeners.filter(p => this.playerValues.has(p.id));
+    const sender = this.room.players.get(this.senderId);
+    const isTeamMode = this.getPlayMode() === 'TEAMS';
 
     let inTargetZoneCount = 0;
     let totalListenerPts = 0;
-    const listenerVals = listeners.map(p => this.playerValues.get(p.id) ?? 50);
+    const listenerVals = activeListeners.map(p => this.playerValues.get(p.id));
 
     listeners.forEach(p => {
-      const val = this.playerValues.get(p.id) ?? 50;
+      if (!this.playerValues.has(p.id)) {
+        p.lastRoundGain = 0; // AFK zero-points rule
+        return;
+      }
+      const val = this.playerValues.get(p.id);
       const dist = Math.abs(val - this.secretTarget);
       let gain = 0;
       if (dist <= 5) { gain = 1000 * roundMultiplier; inTargetZoneCount++; }
@@ -154,29 +170,35 @@ export class TelepatiaFiestaGame extends BasePartyGame {
       else if (dist <= 28) { gain = 350 * roundMultiplier; }
       else { gain = 75 * roundMultiplier; }
 
+      if (isTeamMode && sender?.team && p.team === sender.team && dist <= 15) {
+        gain += Math.round(150 * roundMultiplier); // Sintonía de equipo
+      }
+
       p.score = (p.score || 0) + gain;
       p.lastRoundGain = gain;
       totalListenerPts += gain;
     });
 
-    // Emitter earns psychic leadership points proportional to listeners landing close!
-    const sender = this.room.players.get(this.senderId);
     if (sender) {
-      const senderPts = Math.min(900 * roundMultiplier, inTargetZoneCount * 350 * roundMultiplier + 150 * roundMultiplier);
-      sender.score = (sender.score || 0) + senderPts;
-      sender.lastRoundGain = senderPts;
+      if (this.emitterSubmitted && activeListeners.length > 0) {
+        const senderPts = Math.min(900 * roundMultiplier, inTargetZoneCount * 350 * roundMultiplier + 150 * roundMultiplier);
+        sender.score = (sender.score || 0) + senderPts;
+        sender.lastRoundGain = senderPts;
+      } else {
+        sender.lastRoundGain = 0;
+      }
     }
 
     const avgGuess = listenerVals.length > 0
       ? Math.round(listenerVals.reduce((a, b) => a + b, 0) / listenerVals.length)
       : this.secretTarget;
-    const diff = Math.abs(avgGuess - this.secretTarget);
-    const affinity = Math.max(0, 100 - diff);
+    const diff = listenerVals.length > 0 ? Math.abs(avgGuess - this.secretTarget) : 100;
+    const affinity = listenerVals.length > 0 ? Math.max(0, 100 - diff) : 0;
 
     this.duelResult = {
       diff,
       affinityPercent: affinity,
-      readerName: listeners[0]?.name || 'Salón',
+      readerName: activeListeners[0]?.name || 'Salón',
       senderName: sender?.name || 'Psíquico',
       senderValue: this.secretTarget,
       points: totalListenerPts,
@@ -193,7 +215,7 @@ export class TelepatiaFiestaGame extends BasePartyGame {
   finishRound() {
     this.clearCountdown();
     this.phase = 'RESULTS';
-    this.timer = 8;
+    this.timer = 5;
     this.notifyStateChange();
     this.startCountdown(this.timer, () => {
       if (this.currentRound < this.totalRounds) {
@@ -203,6 +225,14 @@ export class TelepatiaFiestaGame extends BasePartyGame {
         this.showPodium();
       }
     });
+  }
+
+  migratePlayerMaps(oldId, newId) {
+    if (this.senderId === oldId) this.senderId = newId;
+    if (this.playerValues.has(oldId)) {
+      this.playerValues.set(newId, this.playerValues.get(oldId));
+      this.playerValues.delete(oldId);
+    }
   }
 
   skipTimer() {
@@ -226,8 +256,8 @@ export class TelepatiaFiestaGame extends BasePartyGame {
     const isReveal = ['REVEAL', 'RESULTS', 'PODIUM'].includes(this.phase);
     const playersDisplay = this.buildLeaderboard(p => ({
       isSender: p.id === this.senderId,
-      hasSubmitted: p.id === this.senderId ? Boolean(this.emitterClue) : this.playerValues.has(p.id),
-      value: isReveal && p.id !== this.senderId ? (this.playerValues.get(p.id) ?? 50) : null
+      hasSubmitted: p.id === this.senderId ? this.emitterSubmitted : this.playerValues.has(p.id),
+      value: isReveal && p.id !== this.senderId && this.playerValues.has(p.id) ? this.playerValues.get(p.id) : null
     }));
 
     const tut = getTutorial('telepatia-fiesta');
@@ -235,6 +265,8 @@ export class TelepatiaFiestaGame extends BasePartyGame {
       gameId: this.id,
       gameTitle: this.title,
       phase: this.phase,
+      playMode: this.getPlayMode(),
+      teamStandings: this.getTeamStandings(),
       tutorial: this.phase === 'HOW_TO_PLAY' ? tut : null,
       howToPlay: tut,
       cta: getMobileCTA('telepatia-fiesta', this.phase, {}),
@@ -262,7 +294,7 @@ export class TelepatiaFiestaGame extends BasePartyGame {
   getPrivateState(socketId) {
     const isSender = socketId === this.senderId;
     const isReveal = ['REVEAL', 'RESULTS', 'PODIUM'].includes(this.phase);
-    const hasSubmitted = isSender ? Boolean(this.emitterClue) : this.playerValues.has(socketId);
+    const hasSubmitted = isSender ? this.emitterSubmitted : this.playerValues.has(socketId);
 
     return {
       gameId: this.id,

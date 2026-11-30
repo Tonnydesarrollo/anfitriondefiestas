@@ -29,7 +29,7 @@ export class TriviaCaoticaGame extends BasePartyGame {
     this.usedQuestionKeys.clear();
     this.streaks.clear();
     this.resetAllScores();
-    this.startHowToPlayPhase(() => this.startRound(), 11);
+    this.startHowToPlayPhase(() => this.startRound(), 8);
   }
 
   startRound() {
@@ -55,7 +55,7 @@ export class TriviaCaoticaGame extends BasePartyGame {
     this.correctAnswerIndex = optsWithMeta.findIndex(o => o.isCorrect);
 
     this.phase = 'INTRO';
-    this.timer = 5;
+    this.timer = 4;
     this.notifyStateChange();
     this.startCountdown(this.timer, () => this.startQuestionPhase());
   }
@@ -64,7 +64,7 @@ export class TriviaCaoticaGame extends BasePartyGame {
     this.clearCountdown();
     this.phase = 'QUESTION';
     this.questionStartTime = Date.now();
-    this.timer = 20;
+    this.timer = 16;
     this.notifyStateChange();
     this.startCountdown(this.timer, () => this.finishQuestionPhase());
   }
@@ -87,8 +87,8 @@ export class TriviaCaoticaGame extends BasePartyGame {
 
     this.notifyStateChange();
 
-    const connectedCount = this.getConnectedPlayers().length;
-    if (this.playerAnswers.size >= connectedCount) {
+    const activePlayers = this.getConnectedPlayers();
+    if (activePlayers.length > 0 && activePlayers.every(p => this.playerAnswers.has(p.id))) {
       this.scheduleTimeout(450, () => {
         if (this.phase === 'QUESTION') this.finishQuestionPhase();
       });
@@ -99,7 +99,7 @@ export class TriviaCaoticaGame extends BasePartyGame {
   finishQuestionPhase() {
     this.clearCountdown();
     this.phase = 'REVEAL';
-    this.timer = 11;
+    this.timer = 8;
 
     const isSuddenDeath = this.currentRound === this.totalRounds;
     const roundMultiplier = isSuddenDeath ? 2 : 1;
@@ -160,9 +160,23 @@ export class TriviaCaoticaGame extends BasePartyGame {
         p.lastRoundGain = totalGain;
       });
 
+      if (this.getPlayMode() === 'TEAMS') {
+        const connected = this.getConnectedPlayers();
+        for (const teamId of ['red', 'blue']) {
+          const teamMembers = connected.filter(p => (p.team || 'red') === teamId);
+          if (teamMembers.length >= 2 && teamMembers.every(m => this.playerAnswers.get(m.id)?.isCorrect)) {
+            const sweepPts = Math.round(150 * roundMultiplier);
+            teamMembers.forEach(m => {
+              m.score = (m.score || 0) + sweepPts;
+              m.lastRoundGain = (m.lastRoundGain || 0) + sweepPts;
+            });
+          }
+        }
+      }
+
       incorrectPlayers.forEach(p => {
         this.streaks.set(p.id, 0);
-        if (isSuddenDeath && this.playerAnswers.has(p.id)) {
+        if (isSuddenDeath) {
           p.score = Math.max(0, (p.score || 0) - 150);
           p.lastRoundGain = -150;
         } else {
@@ -182,7 +196,7 @@ export class TriviaCaoticaGame extends BasePartyGame {
   finishRound() {
     this.clearCountdown();
     this.phase = 'RESULTS';
-    this.timer = 8;
+    this.timer = 5;
     this.notifyStateChange();
     this.startCountdown(this.timer, () => {
       if (this.currentRound < this.totalRounds) {
@@ -192,6 +206,17 @@ export class TriviaCaoticaGame extends BasePartyGame {
         this.showPodium();
       }
     });
+  }
+
+  migratePlayerMaps(oldId, newId) {
+    if (this.playerAnswers.has(oldId)) {
+      this.playerAnswers.set(newId, this.playerAnswers.get(oldId));
+      this.playerAnswers.delete(oldId);
+    }
+    if (this.streaks.has(oldId)) {
+      this.streaks.set(newId, this.streaks.get(oldId));
+      this.streaks.delete(oldId);
+    }
   }
 
   skipTimer() {
@@ -227,6 +252,8 @@ export class TriviaCaoticaGame extends BasePartyGame {
       gameId: this.id,
       gameTitle: this.title,
       phase: this.phase,
+      playMode: this.getPlayMode(),
+      teamStandings: this.getTeamStandings(),
       tutorial: this.phase === 'HOW_TO_PLAY' ? tut : null,
       howToPlay: tut,
       cta: getMobileCTA('trivia-caotica', this.phase, {}),

@@ -170,10 +170,18 @@ function renderConnectedState(priv) {
   }
 
   if (g.phase === 'PODIUM') {
-    const badgeText = g.isTie
+    let badgeText = g.isTie
       ? (g.isCoChampion ? '🤝 ¡CO-CAMPEÓN EMPATADO!' : `Quedaste en #${g.rank}`)
       : (g.isWinner ? '👑 ¡CAMPEÓN DEL SHOW!' : `Finalizaste en puesto #${g.rank || '-'}`);
-    const key = `PODIUM:${g.gameId}:${g.rank}:${g.totalScore}`;
+    if (g.playMode === 'TEAMS' && Array.isArray(g.teamStandings) && g.teamStandings.length >= 2) {
+      const topTeam = g.teamStandings[0];
+      const tieTeams = g.teamStandings[0].score === g.teamStandings[1].score;
+      const wonTeam = !tieTeams && topTeam.id === me.team;
+      badgeText = tieTeams
+        ? '🤝 ¡EMPATE DE EQUIPOS!'
+        : (wonTeam ? `🏆 ¡GANÓ TU ${topTeam.name.toUpperCase()}!` : `🥈 Ganó ${topTeam.name}`);
+    }
+    const key = `PODIUM:${g.gameId}:${g.playMode}:${g.rank}:${g.totalScore}`;
     if (lastRenderKey !== key) {
       lastRenderKey = key;
       els.padStage.innerHTML = renderWaitCard(

@@ -2,9 +2,9 @@ import { escapeHtml } from '/shared/cast.js';
 
 export function renderSubastaController(g, { stage, socket, shouldSkipRedraw, renderWaitCard }) {
   const spyBanner = g.isSpy
-    ? `<div class="ctrl-card" style="background:#fef3c7;border-color:#d97706;margin-bottom:10px;">
-        <strong>🕵️ ERES EL ESPÍA DEL LOTE</strong>
-        <p style="margin-top:4px;font-weight:800;">"${escapeHtml(g.spyClue || '')}"</p>
+    ? `<div class="ctrl-card" style="background:#fde68a;border:3px solid #b45309;color:#12101d;margin-bottom:10px;">
+        <strong style="color:#92400e;font-family:var(--font-title);">🕵️ ERES EL ESPÍA DEL LOTE</strong>
+        <p style="margin-top:4px;font-weight:900;color:#12101d;font-size:1.05rem;">"${escapeHtml(g.spyClue || '')}"</p>
       </div>`
     : '';
 

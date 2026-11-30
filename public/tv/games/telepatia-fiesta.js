@@ -1,5 +1,7 @@
 import { resolveCast, renderCastImg, escapeHtml } from '/shared/cast.js';
 
+const cleanEdgeLabel = (s) => String(s || '').replace(/\s*\(\s*(0|100)%\s*\)/g, '').trim();
+
 export function renderTelepatiaTv(g, { renderSharedPodiumOrResults }) {
   if (g.phase === 'RESULTS' || g.phase === 'PODIUM') {
     return renderSharedPodiumOrResults(g);
@@ -31,8 +33,8 @@ export function renderTelepatiaTv(g, { renderSharedPodiumOrResults }) {
 
       <article class="jb-card" style="width:100%;max-width:940px;padding:22px 26px;background:#fffdf7;">
         <div style="display:flex;justify-content:space-between;font-family:var(--font-display);font-size:1.1rem;margin-bottom:14px;">
-          <span class="jb-pill" style="background:#ffbe0b;">0% • ${escapeHtml(g.leftLabel || 'Cero')}</span>
-          <span class="jb-pill" style="background:#ff2e93;color:#fff;">100% • ${escapeHtml(g.rightLabel || 'Máximo')}</span>
+          <span class="jb-pill" style="background:#ffbe0b;">0% • ${escapeHtml(cleanEdgeLabel(g.leftLabel) || 'Cero')}</span>
+          <span class="jb-pill" style="background:#ff2e93;color:#fff;">100% • ${escapeHtml(cleanEdgeLabel(g.rightLabel) || 'Máximo')}</span>
         </div>
 
         <div style="position:relative;height:44px;border-radius:999px;border:var(--jb-border);background:linear-gradient(90deg,#ffd60a 0%,#06d6a0 50%,#ff2e93 100%);box-shadow:0 5px 0 var(--jb-ink);margin:24px 0 12px;">

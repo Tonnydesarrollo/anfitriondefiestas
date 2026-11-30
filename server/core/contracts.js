@@ -123,10 +123,19 @@ export function isPlausibleSpanishWord(rawWord) {
   if (/(.)\1\1/.test(clean)) {
     return { valid: false, reason: 'No se valen letras repetidas sin sentido.' };
   }
-  // Must contain at least one vowel
+  // Must contain at least one vowel AND at least one consonant (blocks "AEIOU", "AEIO")
   const vowelCount = (clean.match(/[AEIOU]/g) || []).length;
-  if (vowelCount === 0) {
-    return { valid: false, reason: 'Debe contener vocales como una palabra real.' };
+  const consonantCount = (clean.match(/[BCDFGHJKLMNÑPQRSTVWXYZ]/g) || []).length;
+  if (vowelCount === 0 || consonantCount === 0) {
+    return { valid: false, reason: 'Debe combinar vocales y consonantes como una palabra real.' };
+  }
+  // Reject 3+ consecutive vowels ("AEIOU", "AEIQUIO" abuse) except real common patterns or 4+ streaks
+  if (/[AEIOU]{3,}/.test(clean)) {
+    return { valid: false, reason: 'Demasiadas vocales seguidas: escribe una palabra real.' };
+  }
+  // Reject repeating 2-char syllables ("CACACA", "LALALA")
+  if (/^(.{2})\1{1,}$/.test(clean)) {
+    return { valid: false, reason: 'No se valen sílabas repetidas sin sentido.' };
   }
   // Reject extreme consonant clusters (4+ consonants in a row like "XXXTR", "ASDFG", "ZXCVB")
   if (/[BCDFGHJKLMNÑPQRSTVWXYZ]{4,}/.test(clean)) {
@@ -137,4 +146,41 @@ export function isPlausibleSpanishWord(rawWord) {
     return { valid: false, reason: '¡Eso parece teclazo al azar! Escribe una palabra de verdad.' };
   }
   return { valid: true, normalized: clean };
+}
+
+/**
+ * Simple Spanish stemmer to block plural clones (PERRO vs PERROS, CASA vs CASAS).
+ */
+export function stemSpanishWord(cleanWord = '') {
+  let w = normalizeSpanish(cleanWord).replace(/\s+/g, '');
+  if (w.length > 4 && w.endsWith('ES')) w = w.slice(0, -2);
+  else if (w.length > 3 && w.endsWith('S')) w = w.slice(0, -1);
+  return w;
+}
+
+const NUMERIC_CHEAT_WORDS = [
+  'CERO', 'UNO', 'DOS', 'TRES', 'CUATRO', 'CINCO', 'SEIS', 'SIETE', 'OCHO', 'NUEVE', 'DIEZ',
+  'ONCE', 'DOCE', 'TRECE', 'CATORCE', 'QUINCE', 'VEINTE', 'TREINTA', 'CUARENTA', 'CINCUENTA', 'SESENTA', 'SETENTA', 'OCHENTA', 'NOVENTA', 'CIEN',
+  'PORCIENTO', 'PORCENTAJE', 'MITAD', 'TERCIO', 'IZQUIERDA', 'DERECHA', 'CENTRO', 'MAXIMO', 'MINIMO', 'EXACTO', 'EXACTAMENTE'
+];
+
+export function containsNumericOrAxisCheat(clue, leftLabel = '', rightLabel = '') {
+  const raw = String(clue || '');
+  if (/\d|%/.test(raw)) {
+    return '¡Trampa detectada! Prohibido usar números o porcentajes en la señal.';
+  }
+  const tokens = normalizeSpanish(raw).split(' ').filter(Boolean);
+  for (const t of tokens) {
+    if (NUMERIC_CHEAT_WORDS.includes(t) || /^(DIECI|VEINTI)[A-Z]+$/.test(t)) {
+      return '¡Sin spoilers numéricos ni palabras de dirección ("cien", "mitad", "izquierda")!';
+    }
+  }
+  const axisWords = new Set(
+    [...normalizeSpanish(leftLabel).split(' '), ...normalizeSpanish(rightLabel).split(' ')]
+      .filter(w => w.length >= 5)
+  );
+  if (tokens.some(t => axisWords.has(t))) {
+    return '¡No copies palabras del título de los extremos del espectro!';
+  }
+  return null;
 }

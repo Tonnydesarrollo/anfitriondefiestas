@@ -10,7 +10,8 @@
     "test": "node tests/test-all-7-games.js",
     "opengame:validate": "node opengame/validator.mjs",
     "opengame:bench": "python opengame/bench.py",
-    "opengame:playtest": "node opengame/playtest_mechanics.mjs"
+    "opengame:playtest": "node opengame/playtest_mechanics.mjs",
+    "opengame:agents": "node opengame/playtest_agents.mjs"
   },
   "dependencies": {
     "cors": "^2.8.5",

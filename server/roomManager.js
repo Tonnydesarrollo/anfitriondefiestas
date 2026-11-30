@@ -177,11 +177,19 @@ export class RoomManager {
     if (!room || room.status !== 'LOBBY') return false;
     const player = room.players.get(socketId);
     if (!player) return false;
-    if (preferredTeam === 'red' || preferredTeam === 'blue') {
-      player.team = preferredTeam;
-    } else {
-      player.team = player.team === 'red' ? 'blue' : 'red';
+    const targetTeam = (preferredTeam === 'red' || preferredTeam === 'blue')
+      ? preferredTeam
+      : (player.team === 'red' ? 'blue' : 'red');
+    if (player.team === targetTeam) return true;
+
+    const allPlayers = Array.from(room.players.values());
+    const targetCount = allPlayers.filter(p => p.team === targetTeam).length;
+    const maxPerTeam = Math.ceil(allPlayers.length / 2);
+    // Prevent leaving an empty team or unbalanced 4v0 / 3v1 lobbies!
+    if (allPlayers.length >= 2 && targetCount >= maxPerTeam) {
+      return false;
     }
+    player.team = targetTeam;
     return true;
   }
 
@@ -277,15 +285,19 @@ export class RoomManager {
       );
     }
 
-    // 2. Fallback: match by IP address only if player disconnected AND name matches
+    // 2. Fallback: match by IP address only if player disconnected, name matches, and no hijacked/omitted token
     if (!existingPlayerEntry && clientIp && cleanName) {
       existingPlayerEntry = Array.from(room.players.entries()).find(
-        ([, p]) => !p.connected && p.clientIp === clientIp && p.name.toLowerCase() === cleanName.toLowerCase()
+        ([, p]) =>
+          !p.connected &&
+          p.clientIp === clientIp &&
+          p.name.toLowerCase() === cleanName.toLowerCase() &&
+          ((!p.deviceToken && !deviceToken) || p.deviceToken === deviceToken)
       );
     }
 
-    // 3. Fallback: match by player name if previously disconnected
-    if (!existingPlayerEntry && cleanName) {
+    // 3. Fallback: match by player name ONLY in LOBBY (prevents IN_GAME session/role hijack!)
+    if (!existingPlayerEntry && room.status === 'LOBBY' && cleanName) {
       existingPlayerEntry = Array.from(room.players.entries()).find(
         ([, p]) => !p.connected && p.name.toLowerCase() === cleanName.toLowerCase()
       );

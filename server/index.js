@@ -762,8 +762,8 @@ io.on('connection', (socket) => {
     const room = roomManager.getRoom(session.roomCode);
     if (!room || !room.currentGame || typeof room.currentGame.handlePlayerClue !== 'function') return;
 
-    room.currentGame.handlePlayerClue(socket.id, clue);
-    if (typeof callback === 'function') callback({ success: true });
+    const result = room.currentGame.handlePlayerClue(socket.id, clue);
+    if (typeof callback === 'function') callback(result || { success: true });
     syncRoomState(room.code);
   });
 
@@ -777,8 +777,8 @@ io.on('connection', (socket) => {
     const room = roomManager.getRoom(session.roomCode);
     if (!room || !room.currentGame || typeof room.currentGame.handlePlayerVote !== 'function') return;
 
-    room.currentGame.handlePlayerVote(socket.id, suspectId);
-    if (typeof callback === 'function') callback({ success: true });
+    const result = room.currentGame.handlePlayerVote(socket.id, suspectId);
+    if (typeof callback === 'function') callback(result || { success: true });
     syncRoomState(room.code);
   });
 
@@ -792,8 +792,8 @@ io.on('connection', (socket) => {
     const room = roomManager.getRoom(session.roomCode);
     if (!room || !room.currentGame || typeof room.currentGame.handleImpostorGuess !== 'function') return;
 
-    room.currentGame.handleImpostorGuess(socket.id, guess);
-    if (typeof callback === 'function') callback({ success: true });
+    const result = room.currentGame.handleImpostorGuess(socket.id, guess);
+    if (typeof callback === 'function') callback(result || { success: true });
     syncRoomState(room.code);
   });
 
@@ -807,8 +807,8 @@ io.on('connection', (socket) => {
     const room = roomManager.getRoom(session.roomCode);
     if (!room || !room.currentGame || typeof room.currentGame.handlePlayerChoice !== 'function') return;
 
-    room.currentGame.handlePlayerChoice(socket.id, choice, prediction);
-    if (typeof callback === 'function') callback({ success: true });
+    const result = room.currentGame.handlePlayerChoice(socket.id, choice, prediction);
+    if (typeof callback === 'function') callback(result || { success: true });
     syncRoomState(room.code);
   });
 

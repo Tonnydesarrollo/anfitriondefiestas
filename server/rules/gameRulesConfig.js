@@ -30,7 +30,7 @@ export const TUTORIALS_CONFIG = {
     gameId: 'duelo-ocurrencias',
     title: 'Duelo de Ocurrencias',
     tagline: '¡Batalla de ingenio, votos traicioneros y juicio implacable de la IA!',
-    durationSeconds: 14,
+    durationSeconds: 9,
     objective: 'Escribe las ocurrencias más graciosas o absurdas para ganar los votos de tus amigos y el visto bueno del Anfitrión IA.',
     goldenRules: [
       {
@@ -70,7 +70,7 @@ export const TUTORIALS_CONFIG = {
     gameId: 'impostor-silicio',
     title: 'El Impostor de Silicio',
     tagline: '¡Deducción social, pistas crípticas, acusaciones ardientes y fuga cibernética!',
-    durationSeconds: 15,
+    durationSeconds: 10,
     objective: 'Los humanos deben cazar al impostor sin revelar la palabra secreta. El impostor debe fingir que sabe todo o adivinar la palabra para escapar.',
     goldenRules: [
       {
@@ -111,7 +111,7 @@ export const TUTORIALS_CONFIG = {
     gameId: 'dilemas-extremos',
     title: 'Dilemas Extremos',
     tagline: '¡Consenso social, decisiones imposibles y análisis psicológico de la IA!',
-    durationSeconds: 14,
+    durationSeconds: 9,
     objective: 'Enfrenta preguntas polarizantes, vota lo que harías tú y adivina qué elegirá la mayoría del salón para sumar puntos.',
     goldenRules: [
       {
@@ -151,7 +151,7 @@ export const TUTORIALS_CONFIG = {
     gameId: 'bomba-palabras',
     title: 'Bomba de Palabras',
     tagline: '¡Contrarreloj explosivo de vocabulario bajo presión!',
-    durationSeconds: 12,
+    durationSeconds: 8,
     objective: 'Escribe rápidamente una palabra que contenga la sílaba secreta antes de que estalle la mecha en tu turno.',
     goldenRules: [
       { number: 1, title: 'Sílaba Obligatoria', description: 'Tu palabra debe incluir exactamente la combinación de letras que parpadea en pantalla.', icon: '💣' },
@@ -165,7 +165,7 @@ export const TUTORIALS_CONFIG = {
     gameId: 'falso-sabio',
     title: 'Falso Sabio',
     tagline: '¡Inventa mentiras tan creíbles que engañen a todo el salón!',
-    durationSeconds: 13,
+    durationSeconds: 9,
     objective: 'Lee el dato histórico o absurdo incompleto, redacta una mentira convincente y detecta la verdad entre los engaños.',
     goldenRules: [
       { number: 1, title: 'Redacta tu Mentira', description: 'Completa la frase misteriosa en tu celular como si fueras enciclopedia viviente.', icon: '🥸' },
@@ -179,7 +179,7 @@ export const TUTORIALS_CONFIG = {
     gameId: 'trivia-caotica',
     title: 'Trivia Caótica',
     tagline: '¡Cultura pop macabra, velocidad relámpago y robos de último segundo!',
-    durationSeconds: 12,
+    durationSeconds: 8,
     objective: 'Responde más rápido que nadie entre 4 opciones bizarras y sobrevive a la ronda final de puntos dobles.',
     goldenRules: [
       { number: 1, title: 'Cuatro Opciones, Un Destino', description: 'Lee la pregunta en la TV y presiona la respuesta correcta lo más rápido posible en tu móvil.', icon: '⚡' },
@@ -193,7 +193,7 @@ export const TUTORIALS_CONFIG = {
     gameId: 'telepatia-fiesta',
     title: 'Telepatía de Fiesta',
     tagline: '¡El Psíquico ve el objetivo secreto, lanza 1 señal y todos calibran el dial!',
-    durationSeconds: 12,
+    durationSeconds: 9,
     objective: 'En cada ronda, un jugador es el Psíquico Emisor y conoce el porcentaje secreto. Envía una pista para que tus amigos calibren su dial lo más cerca posible.',
     goldenRules: [
       { number: 1, title: 'Objetivo Secreto del Psíquico', description: 'Un jugador ve un número secreto del 0% al 100% en su móvil y envía 1 palabra o frase guía.', icon: '🔮' },
@@ -207,11 +207,11 @@ export const TUTORIALS_CONFIG = {
     gameId: 'trazo-expres',
     title: 'Trazo Exprés',
     tagline: '¡Dibuja en vivo desde tu teléfono y haz que adivinen antes que el reloj!',
-    durationSeconds: 12,
+    durationSeconds: 8,
     objective: 'En cada ronda un Artista traza el concepto secreto en vivo hacia la TV mientras su equipo o todo el salón compiten por descifrarlo.',
     goldenRules: [
       { number: 1, title: 'Trazo en Directo', description: 'El Artista dibuja en la pantalla de su móvil; cada trazo aparece al instante en la TV.', icon: '🎨' },
-      { number: 2, title: 'Sin Letras ni Números', description: 'Dibuja objetos y escenas puras. Tienes 26 segundos antes de pasar a la fase de respuesta.', icon: '✏️' },
+      { number: 2, title: 'Sin Letras ni Números', description: 'Dibuja objetos y escenas puras antes de pasar a la fase de respuesta.', icon: '✏️' },
       { number: 3, title: 'Adivina Más Rápido', description: 'Quien acierte primero gana bono de velocidad (+200 PTS) y premia al dibujante.', icon: '⚡' }
     ],
     hostNarration: '¡Preparen los dedos en Trazo Exprés! Alguien dibujará en vivo en la pantalla del salón mientras los demás intentan adivinar qué diablos es ese garabato!'
@@ -221,21 +221,21 @@ export const TUTORIALS_CONFIG = {
     gameId: 'pacto-traicion',
     title: 'Pacto y Traición',
     tagline: '¡Pacta en paz, blinda con escudo o traiciona antes de que te atrapen!',
-    durationSeconds: 14,
-    objective: 'Tres cartas piedra-papel-tijera sin jugada gratis: Pactar gana contra Pacto o Escudo; Blindar caza al Traidor pero cuesta puntos si nadie ataca; Traicionar roba al ingenuo.',
+    durationSeconds: 9,
+    objective: 'Tres cartas simétricas piedra-papel-tijera (fondo inicial 500 PTS): Pactar vence al Escudo; Blindar caza al Traidor; Traicionar roba al que Pactó.',
     goldenRules: [
-      { number: 1, title: '🤝 Pactar Gana al Escudo', description: 'Ganas +62% mutuo (o +50% si el rival se Blindó por miedo), pero quedas en 0 si te Traicionan.', icon: '🤝' },
-      { number: 2, title: '🛡️ Blindar Tiene Costo', description: 'Caza al Traidor (+80% y él pierde puntos), pero si nadie traiciona pagas -20% por paranoia.', icon: '🛡️' },
-      { number: 3, title: '🗡️ Traicionar Es Alto Riesgo', description: 'Robas el 100% si el rival Pactó, pero pierdes fuerte contra Escudo o doble traición.', icon: '🗡️' }
+      { number: 1, title: '🤝 Pactar Gana al Escudo', description: 'Si ambos Pactan ganan +60%. Si el rival se Blindó por miedo, tú ganas +50% y él paga -12.5%.', icon: '🤝' },
+      { number: 2, title: '🛡️ Blindar Caza al Traidor', description: 'Si te Traicionan ganas +87.5% y el Traidor pierde -87.5%. ¡Pero blindarte ante quien Pacta te cuesta puntos!', icon: '🛡️' },
+      { number: 3, title: '🗡️ Traicionar Es Alto Riesgo', description: 'Robas +87.5% si el rival Pactó, pero pierdes -87.5% contra Escudo o -50% en doble traición.', icon: '🗡️' }
     ],
-    hostNarration: '¡Bienvenidos a Pacto y Traición! Pactar paga oro si confían, Traicionar roba al ingenuo, pero ¡cuidado! Quien elija Blindar cazará al traidor y le hará perder puntos!'
+    hostNarration: '¡Bienvenidos a Pacto y Traición! Empiezan con 500 puntos de bóveda. Pactar paga oro si confían, Traicionar roba al ingenuo, pero ¡cuidado! Quien elija Blindar cazará al traidor!'
   },
 
   'subasta-caotica': {
     gameId: 'subasta-caotica',
     title: 'Subasta Trampa',
     tagline: 'Pujas secretas, espías infiltrados y dinamita escondida en cada lote.',
-    durationSeconds: 12,
+    durationSeconds: 9,
     objective: 'Administra tus 1,000 monedas para ganar cofres valiosos y engañar a tus rivales para que paguen por una trampa.',
     goldenRules: [
       { number: 1, title: 'Un Espía Sabe la Verdad', description: 'En cada lote un jugador recibe una pista privada sobre si el cofre es tesoro o trampa.', icon: '🕵️' },

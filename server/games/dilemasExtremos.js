@@ -30,7 +30,7 @@ export class DilemasExtremos extends BasePartyGame {
     this.currentRound = 1;
     this.usedDilemmaKeys.clear();
     this.resetAllScores();
-    this.startHowToPlayPhase(() => this.startRound(), 13);
+    this.startHowToPlayPhase(() => this.startRound(), 9);
   }
 
   startRound() {
@@ -60,21 +60,21 @@ export class DilemasExtremos extends BasePartyGame {
     }
 
     this.phase = 'INTRO';
-    this.timer = 6;
+    this.timer = 4;
     this.notifyStateChange();
     this.startCountdown(this.timer, () => this.startChoicePhase());
   }
 
   startChoicePhase() {
     this.phase = 'CHOICE';
-    this.timer = 24;
+    this.timer = 20;
     this.notifyStateChange();
     this.startCountdown(this.timer, () => this.resolveDilemma());
   }
 
   handlePlayerChoice(socketId, choice, prediction) {
-    if (this.phase !== 'CHOICE') return;
-    if (choice !== 'A' && choice !== 'B') return;
+    if (this.phase !== 'CHOICE') return { success: false, error: 'Fuera de tiempo.' };
+    if (choice !== 'A' && choice !== 'B') return { success: false, error: 'Elige A o B.' };
 
     this.playerChoices.set(socketId, choice);
     if (prediction === 'A' || prediction === 'B') {
@@ -82,24 +82,18 @@ export class DilemasExtremos extends BasePartyGame {
     }
 
     const activePlayers = this.getConnectedPlayers();
-    if (this.playerChoices.size >= activePlayers.length) {
+    if (activePlayers.length > 0 && activePlayers.every(p => this.playerChoices.has(p.id))) {
       this.clearCountdown();
       this.resolveDilemma();
     } else {
       this.notifyStateChange();
     }
+    return { success: true };
   }
 
   async resolveDilemma() {
     this.clearCountdown();
-    this.phase = 'REVEAL';
     const token = this.matchToken;
-
-    const activePlayers = this.getConnectedPlayers();
-    for (const p of activePlayers) {
-      if (!this.playerChoices.has(p.id)) this.playerChoices.set(p.id, Math.random() < 0.5 ? 'A' : 'B');
-      if (!this.playerPredictions.has(p.id)) this.playerPredictions.set(p.id, Math.random() < 0.5 ? 'A' : 'B');
-    }
 
     let votesA = 0;
     let votesB = 0;
@@ -118,29 +112,43 @@ export class DilemasExtremos extends BasePartyGame {
       this.majorityChoice = 'TIE';
     }
 
-    const personality = this.room.hostPersonality || 'FIESTA_PICANTE';
-    try {
-      // Corrected 6-argument judgeDuel signature!
-      const aiVerdict = await judgeDuel(
-        `Dilema del grupo: "${this.currentDilemma.question}"`,
-        `${this.currentDilemma.optionA} (${votesA} votos)`,
-        'Bando A',
-        `${this.currentDilemma.optionB} (${votesB} votos)`,
-        'Bando B',
-        personality
-      );
-      if (this.destroyed || token !== this.matchToken) return;
-      this.aiPreferredChoice = aiVerdict?.winner === 'B' ? 'B' : 'A';
-      this.aiCommentary = aiVerdict?.commentary || `El salón se partió ${votesA} a ${votesB}. ¡Vaya prioridades!`;
-    } catch (_) {
-      if (this.destroyed || token !== this.matchToken) return;
-      this.aiPreferredChoice = votesA >= votesB ? 'A' : 'B';
-      this.aiCommentary = `El grupo ha hablado: ${votesA} contra ${votesB}. ¡Sus almas están en juego!`;
-    }
-
-    this.timer = 10;
+    this.phase = 'REVEAL';
+    this.timer = 6;
+    this.aiPreferredChoice = votesA >= votesB ? 'A' : 'B';
+    this.aiCommentary = `El grupo ha hablado: ${votesA} contra ${votesB}. ¡Sus almas están en juego!`;
     this.notifyStateChange();
     this.startCountdown(this.timer, () => this.applyScoringAndShowResults(votesA, votesB));
+
+    const personality = this.room.hostPersonality || 'FIESTA_PICANTE';
+    judgeDuel(
+      `Dilema del grupo: "${this.currentDilemma.question}"`,
+      `${this.currentDilemma.optionA} (${votesA} votos)`,
+      'Bando A',
+      `${this.currentDilemma.optionB} (${votesB} votos)`,
+      'Bando B',
+      personality
+    ).then((aiVerdict) => {
+      if (this.destroyed || token !== this.matchToken || this.phase !== 'REVEAL') return;
+      if (aiVerdict?.winner === 'A' || aiVerdict?.winner === 'B') {
+        this.aiPreferredChoice = aiVerdict.winner;
+      }
+      if (aiVerdict?.commentary) {
+        this.aiCommentary = aiVerdict.commentary;
+      }
+      this.notifyStateChange();
+    }).catch(() => {});
+  }
+
+  migratePlayerMaps(oldId, newId) {
+    if (this.hotSeatPlayerId === oldId) this.hotSeatPlayerId = newId;
+    if (this.playerChoices.has(oldId)) {
+      this.playerChoices.set(newId, this.playerChoices.get(oldId));
+      this.playerChoices.delete(oldId);
+    }
+    if (this.playerPredictions.has(oldId)) {
+      this.playerPredictions.set(newId, this.playerPredictions.get(oldId));
+      this.playerPredictions.delete(oldId);
+    }
   }
 
   applyScoringAndShowResults(votesA, votesB) {
@@ -184,7 +192,7 @@ export class DilemasExtremos extends BasePartyGame {
       player.lastRoundGain = roundGain;
     }
 
-    this.timer = 8;
+    this.timer = 6;
     this.notifyStateChange();
     this.startCountdown(this.timer, () => {
       if (this.currentRound < this.totalRounds) {

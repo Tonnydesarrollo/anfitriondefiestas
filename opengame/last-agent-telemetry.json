@@ -1,0 +1,658 @@
+{
+  "timestamp": "2026-11-30T01:13:12.871Z",
+  "uxMetrics": {
+    "duelo-ocurrencias": {
+      "phases": [
+        {
+          "step": 0,
+          "firstLine": "CÓMO JUGAR",
+          "timer": 9,
+          "interactivePhones": 0,
+          "idlePhones": 4,
+          "phoneTitle": "Reglas de Duelo de Ocurrencias"
+        },
+        {
+          "step": 1,
+          "firstLine": "FASE DE CREACIÓN",
+          "timer": 45,
+          "interactivePhones": 4,
+          "idlePhones": 0,
+          "phoneTitle": ""
+        },
+        {
+          "step": 2,
+          "firstLine": "DUELO 1 DE 2",
+          "timer": 15,
+          "interactivePhones": 2,
+          "idlePhones": 2,
+          "phoneTitle": "🥊 ¡Tu duelo está en vivo!"
+        },
+        {
+          "step": 3,
+          "firstLine": "DUELO 1 DE 2",
+          "timer": 14,
+          "interactivePhones": 2,
+          "idlePhones": 2,
+          "phoneTitle": "🥊 ¡Tu duelo está en vivo!"
+        },
+        {
+          "step": 4,
+          "firstLine": "DUELO 1 DE 2",
+          "timer": 14,
+          "interactivePhones": 2,
+          "idlePhones": 2,
+          "phoneTitle": "🥊 ¡Tu duelo está en vivo!"
+        },
+        {
+          "step": 5,
+          "firstLine": "DUELO 1 DE 2",
+          "timer": 14,
+          "interactivePhones": 2,
+          "idlePhones": 2,
+          "phoneTitle": "🥊 ¡Tu duelo está en vivo!"
+        }
+      ],
+      "totalNominalSeconds": 111,
+      "passiveWaitSeconds": 9,
+      "activeActionSeconds": 102,
+      "phoneOverflows": [],
+      "smallButtons": [],
+      "excessiveWordCards": [],
+      "boredomDeadTimePct": 8
+    },
+    "impostor-silicio": {
+      "phases": [
+        {
+          "step": 0,
+          "firstLine": "CÓMO JUGAR",
+          "timer": 10,
+          "interactivePhones": 0,
+          "idlePhones": 4,
+          "phoneTitle": "Reglas de El Impostor de Silicio"
+        },
+        {
+          "step": 1,
+          "firstLine": "EXPEDIENTE CLASIFICADO • RONDA 1/4",
+          "timer": 5,
+          "interactivePhones": 4,
+          "idlePhones": 0,
+          "phoneTitle": "Categoría: Mascotas y Animales"
+        },
+        {
+          "step": 2,
+          "firstLine": "✍️ RONDA DE PISTAS 1 (Mascotas y Animales)",
+          "timer": 20,
+          "interactivePhones": 4,
+          "idlePhones": 0,
+          "phoneTitle": "Escribe 1 pista corta (Mascotas y Animal"
+        },
+        {
+          "step": 3,
+          "firstLine": "📌 PRIMER VISTAZO AL TABLERO (Mascotas y Animales)",
+          "timer": 6,
+          "interactivePhones": 0,
+          "idlePhones": 4,
+          "phoneTitle": "👀 Observa el tablero de pistas"
+        },
+        {
+          "step": 4,
+          "firstLine": "✍️ RONDA DE PISTAS 2 — ¡PROFUNDIZA O DISIMULA!",
+          "timer": 18,
+          "interactivePhones": 4,
+          "idlePhones": 0,
+          "phoneTitle": "Escribe 1 pista corta (Mascotas y Animal"
+        },
+        {
+          "step": 5,
+          "firstLine": "🗣️ ¡DEBATE EN EL SALÓN! ¿QUIÉN ESTÁ FINGIENDO?",
+          "timer": 18,
+          "interactivePhones": 0,
+          "idlePhones": 4,
+          "phoneTitle": "👀 Observa el tablero de pistas"
+        }
+      ],
+      "totalNominalSeconds": 77,
+      "passiveWaitSeconds": 34,
+      "activeActionSeconds": 43,
+      "phoneOverflows": [],
+      "smallButtons": [],
+      "excessiveWordCards": [],
+      "boredomDeadTimePct": 44
+    },
+    "dilemas-extremos": {
+      "phases": [
+        {
+          "step": 0,
+          "firstLine": "CÓMO JUGAR",
+          "timer": 9,
+          "interactivePhones": 0,
+          "idlePhones": 4,
+          "phoneTitle": "Reglas de Dilemas Extremos"
+        },
+        {
+          "step": 1,
+          "firstLine": "⚖️ ESCUCHA EL DILEMA EN LA TV",
+          "timer": 4,
+          "interactivePhones": 0,
+          "idlePhones": 4,
+          "phoneTitle": "Escucha el Dilema"
+        },
+        {
+          "step": 2,
+          "firstLine": "⚖️ DILEMA IMPOSIBLE — DECIDE EN TU TELÉFONO",
+          "timer": 20,
+          "interactivePhones": 4,
+          "idlePhones": 0,
+          "phoneTitle": "¿Cuál de estos castigos gastronómicos so"
+        },
+        {
+          "step": 3,
+          "firstLine": "📊 ¡VEREDICTO DEL VOTÓMETRO!",
+          "timer": 6,
+          "interactivePhones": 0,
+          "idlePhones": 4,
+          "phoneTitle": "📊 ¡Mira el Votómetro!"
+        },
+        {
+          "step": 4,
+          "firstLine": "TABLA DE POSICIONES — RONDA 1/5",
+          "timer": 6,
+          "interactivePhones": 0,
+          "idlePhones": 4,
+          "phoneTitle": "🏆 Puntos: 0"
+        },
+        {
+          "step": 5,
+          "firstLine": "⚖️ ESCUCHA EL DILEMA EN LA TV",
+          "timer": 4,
+          "interactivePhones": 0,
+          "idlePhones": 4,
+          "phoneTitle": "Escucha el Dilema"
+        }
+      ],
+      "totalNominalSeconds": 49,
+      "passiveWaitSeconds": 29,
+      "activeActionSeconds": 20,
+      "phoneOverflows": [],
+      "smallButtons": [],
+      "excessiveWordCards": [],
+      "boredomDeadTimePct": 59
+    },
+    "bomba-palabras": {
+      "phases": [
+        {
+          "step": 0,
+          "firstLine": "CÓMO JUGAR",
+          "timer": 8,
+          "interactivePhones": 0,
+          "idlePhones": 4,
+          "phoneTitle": "Reglas de Bomba de Palabras"
+        },
+        {
+          "step": 1,
+          "firstLine": "💣 PREPARADOS — ARRANCA LA MECHA",
+          "timer": 4,
+          "interactivePhones": 0,
+          "idlePhones": 4,
+          "phoneTitle": "💣 ¡Prepárate!"
+        },
+        {
+          "step": 2,
+          "firstLine": "💣 PASES: 0 • CONTRARRELOJ",
+          "timer": 10,
+          "interactivePhones": 1,
+          "idlePhones": 3,
+          "phoneTitle": "💣 Diego está contra el reloj"
+        },
+        {
+          "step": 3,
+          "firstLine": "💥 ¡KABOOOOOM! ESTALLÓ LA BOMBA",
+          "timer": 4,
+          "interactivePhones": 0,
+          "idlePhones": 4,
+          "phoneTitle": "💥 ¡KABOOM!"
+        },
+        {
+          "step": 4,
+          "firstLine": "TABLA DE POSICIONES — RONDA 1/4",
+          "timer": 5,
+          "interactivePhones": 0,
+          "idlePhones": 4,
+          "phoneTitle": "Resumen de la ronda"
+        },
+        {
+          "step": 5,
+          "firstLine": "💣 PREPARADOS — ARRANCA LA MECHA",
+          "timer": 4,
+          "interactivePhones": 0,
+          "idlePhones": 4,
+          "phoneTitle": "💣 ¡Prepárate!"
+        }
+      ],
+      "totalNominalSeconds": 35,
+      "passiveWaitSeconds": 25,
+      "activeActionSeconds": 10,
+      "phoneOverflows": [],
+      "smallButtons": [],
+      "excessiveWordCards": [],
+      "boredomDeadTimePct": 71
+    },
+    "falso-sabio": {
+      "phases": [
+        {
+          "step": 0,
+          "firstLine": "CÓMO JUGAR",
+          "timer": 9,
+          "interactivePhones": 0,
+          "idlePhones": 4,
+          "phoneTitle": "Reglas de Falso Sabio"
+        },
+        {
+          "step": 1,
+          "firstLine": "🥸 INVENTA UNA MENTIRA CONVINCENTE",
+          "timer": 22,
+          "interactivePhones": 4,
+          "idlePhones": 0,
+          "phoneTitle": "Antes del papel higiénico moderno en 185"
+        },
+        {
+          "step": 2,
+          "firstLine": "🕵️ ¿CUÁL DE ESTAS ES LA VERDAD REAL?",
+          "timer": 17,
+          "interactivePhones": 4,
+          "idlePhones": 0,
+          "phoneTitle": "Antes del papel higiénico moderno en 185"
+        },
+        {
+          "step": 3,
+          "firstLine": "🔍 ¡REVELACIÓN DE LA VERDAD Y LOS FAROLES!",
+          "timer": 8,
+          "interactivePhones": 0,
+          "idlePhones": 4,
+          "phoneTitle": "🔍 ¡Verdad revelada!"
+        },
+        {
+          "step": 4,
+          "firstLine": "TABLA DE POSICIONES — RONDA 1/4",
+          "timer": 5,
+          "interactivePhones": 0,
+          "idlePhones": 4,
+          "phoneTitle": "🏆 Puntos: 0"
+        },
+        {
+          "step": 5,
+          "firstLine": "🥸 INVENTA UNA MENTIRA CONVINCENTE",
+          "timer": 22,
+          "interactivePhones": 4,
+          "idlePhones": 0,
+          "phoneTitle": "En 2012, una mujer en Suecia chocó un tr"
+        }
+      ],
+      "totalNominalSeconds": 83,
+      "passiveWaitSeconds": 22,
+      "activeActionSeconds": 61,
+      "phoneOverflows": [],
+      "smallButtons": [],
+      "excessiveWordCards": [],
+      "boredomDeadTimePct": 27
+    },
+    "trivia-caotica": {
+      "phases": [
+        {
+          "step": 0,
+          "firstLine": "CÓMO JUGAR",
+          "timer": 8,
+          "interactivePhones": 0,
+          "idlePhones": 4,
+          "phoneTitle": "Reglas de Trivia Caótica"
+        },
+        {
+          "step": 1,
+          "firstLine": "💀 Inventos Locos • PREPÁRATE",
+          "timer": 4,
+          "interactivePhones": 0,
+          "idlePhones": 4,
+          "phoneTitle": "Categoría: Inventos Locos"
+        },
+        {
+          "step": 2,
+          "firstLine": "💀 Inventos Locos • ⚡ RESPONDE YA",
+          "timer": 16,
+          "interactivePhones": 4,
+          "idlePhones": 0,
+          "phoneTitle": "¿Qué alimento fue inventado por accident"
+        },
+        {
+          "step": 3,
+          "firstLine": "💀 Inventos Locos",
+          "timer": 8,
+          "interactivePhones": 0,
+          "idlePhones": 4,
+          "phoneTitle": "💀 ¡FALLASTE!"
+        },
+        {
+          "step": 4,
+          "firstLine": "TABLA DE POSICIONES — RONDA 1/5",
+          "timer": 5,
+          "interactivePhones": 0,
+          "idlePhones": 4,
+          "phoneTitle": "🏆 Puntos: 0"
+        },
+        {
+          "step": 5,
+          "firstLine": "💀 Cultura Pop • PREPÁRATE",
+          "timer": 4,
+          "interactivePhones": 0,
+          "idlePhones": 4,
+          "phoneTitle": "Categoría: Cultura Pop"
+        }
+      ],
+      "totalNominalSeconds": 45,
+      "passiveWaitSeconds": 29,
+      "activeActionSeconds": 16,
+      "phoneOverflows": [],
+      "smallButtons": [],
+      "excessiveWordCards": [],
+      "boredomDeadTimePct": 64
+    },
+    "telepatia-fiesta": {
+      "phases": [
+        {
+          "step": 0,
+          "firstLine": "CÓMO JUGAR",
+          "timer": 9,
+          "interactivePhones": 0,
+          "idlePhones": 4,
+          "phoneTitle": "Reglas de Telepatía de Fiesta"
+        },
+        {
+          "step": 1,
+          "firstLine": "📡 PSÍQUICO EMISOR: SOFIA",
+          "timer": 4,
+          "interactivePhones": 0,
+          "idlePhones": 4,
+          "phoneTitle": "🔮 ¡ERES EL PSÍQUICO DE ESTA RONDA!"
+        },
+        {
+          "step": 2,
+          "firstLine": "📡 PSÍQUICO EMISOR: SOFIA",
+          "timer": 14,
+          "interactivePhones": 1,
+          "idlePhones": 3,
+          "phoneTitle": "¿Qué tan sabrosa es la pizza con piña en"
+        },
+        {
+          "step": 3,
+          "firstLine": "📡 PSÍQUICO EMISOR: SOFIA",
+          "timer": 18,
+          "interactivePhones": 3,
+          "idlePhones": 1,
+          "phoneTitle": "Tu señal: “Sin señal psíquica (intuición"
+        },
+        {
+          "step": 4,
+          "firstLine": "📡 PSÍQUICO EMISOR: SOFIA",
+          "timer": 8,
+          "interactivePhones": 0,
+          "idlePhones": 4,
+          "phoneTitle": "🎯 Objetivo era 65%"
+        },
+        {
+          "step": 5,
+          "firstLine": "TABLA DE POSICIONES — RONDA 1/4",
+          "timer": 5,
+          "interactivePhones": 0,
+          "idlePhones": 4,
+          "phoneTitle": "🏆 Puntos: 0"
+        }
+      ],
+      "totalNominalSeconds": 58,
+      "passiveWaitSeconds": 26,
+      "activeActionSeconds": 32,
+      "phoneOverflows": [],
+      "smallButtons": [],
+      "excessiveWordCards": [],
+      "boredomDeadTimePct": 45
+    },
+    "trazo-expres": {
+      "phases": [
+        {
+          "step": 0,
+          "firstLine": "CÓMO JUGAR",
+          "timer": 8,
+          "interactivePhones": 0,
+          "idlePhones": 4,
+          "phoneTitle": "Reglas de Trazo Exprés"
+        },
+        {
+          "step": 1,
+          "firstLine": "🎨 Animales • ARTISTA: Sofia",
+          "timer": 4,
+          "interactivePhones": 0,
+          "idlePhones": 4,
+          "phoneTitle": "🎨 ¡Eres el Artista!"
+        },
+        {
+          "step": 2,
+          "firstLine": "🎨 Animales • Sofia ESTÁ DIBUJANDO...",
+          "timer": 20,
+          "interactivePhones": 1,
+          "idlePhones": 3,
+          "phoneTitle": "Gato con sombrero"
+        },
+        {
+          "step": 3,
+          "firstLine": "🎨 Animales • ¡ADIVINEN EL GARABATO!",
+          "timer": 15,
+          "interactivePhones": 3,
+          "idlePhones": 1,
+          "phoneTitle": "🎨 ¡Obra terminada!"
+        },
+        {
+          "step": 4,
+          "firstLine": "🎨 Animales • ¡OBRA REVELADA!",
+          "timer": 7,
+          "interactivePhones": 0,
+          "idlePhones": 4,
+          "phoneTitle": "🖼️ ¡Obra revelada!"
+        },
+        {
+          "step": 5,
+          "firstLine": "TABLA DE POSICIONES — RONDA 1/4",
+          "timer": 5,
+          "interactivePhones": 0,
+          "idlePhones": 4,
+          "phoneTitle": "🏆 Marcador en TV"
+        }
+      ],
+      "totalNominalSeconds": 59,
+      "passiveWaitSeconds": 24,
+      "activeActionSeconds": 35,
+      "phoneOverflows": [],
+      "smallButtons": [],
+      "excessiveWordCards": [],
+      "boredomDeadTimePct": 41
+    },
+    "pacto-traicion": {
+      "phases": [
+        {
+          "step": 0,
+          "firstLine": "CÓMO JUGAR",
+          "timer": 9,
+          "interactivePhones": 0,
+          "idlePhones": 4,
+          "phoneTitle": "Reglas de Pacto y Traición"
+        },
+        {
+          "step": 1,
+          "firstLine": "🗡️ Caja Chica del Camerino • BOTE: 800 PTS",
+          "timer": 8,
+          "interactivePhones": 4,
+          "idlePhones": 0,
+          "phoneTitle": "🤝 Manda una señal (o farol)"
+        },
+        {
+          "step": 2,
+          "firstLine": "🗡️ Caja Chica del Camerino • BOTE: 800 PTS",
+          "timer": 18,
+          "interactivePhones": 4,
+          "idlePhones": 0,
+          "phoneTitle": "⚖️ Elige carta"
+        },
+        {
+          "step": 3,
+          "firstLine": "🗡️ Caja Chica del Camerino • BOTE: 800 PTS",
+          "timer": 9,
+          "interactivePhones": 0,
+          "idlePhones": 4,
+          "phoneTitle": "💤 Un jugador quedó AFK y fue penalizado "
+        },
+        {
+          "step": 4,
+          "firstLine": "TABLA DE POSICIONES — RONDA 1/4",
+          "timer": 8,
+          "interactivePhones": 0,
+          "idlePhones": 4,
+          "phoneTitle": "🏆 Marcador actualizado"
+        },
+        {
+          "step": 5,
+          "firstLine": "🗡️ Maletín VIP en Efectivo • BOTE: 1,200 PTS",
+          "timer": 8,
+          "interactivePhones": 4,
+          "idlePhones": 0,
+          "phoneTitle": "🤝 Manda una señal (o farol)"
+        }
+      ],
+      "totalNominalSeconds": 60,
+      "passiveWaitSeconds": 26,
+      "activeActionSeconds": 34,
+      "phoneOverflows": [],
+      "smallButtons": [],
+      "excessiveWordCards": [],
+      "boredomDeadTimePct": 43
+    },
+    "subasta-caotica": {
+      "phases": [
+        {
+          "step": 0,
+          "firstLine": "CÓMO JUGAR",
+          "timer": 9,
+          "interactivePhones": 0,
+          "idlePhones": 4,
+          "phoneTitle": "Reglas de Subasta Trampa"
+        },
+        {
+          "step": 1,
+          "firstLine": "🔨 LOTE 1/4 • 🕵️ ESPÍA SECRETO INFILTRADO",
+          "timer": 5,
+          "interactivePhones": 0,
+          "idlePhones": 4,
+          "phoneTitle": "🔒 Estuche Real del Anfitrión"
+        },
+        {
+          "step": 2,
+          "firstLine": "🔨 LOTE 1/4 • 🕵️ ESPÍA SECRETO INFILTRADO",
+          "timer": 15,
+          "interactivePhones": 4,
+          "idlePhones": 0,
+          "phoneTitle": "Estuche Real del Anfitrión"
+        },
+        {
+          "step": 3,
+          "firstLine": "🔨 LOTE 1/4 • 🕵️ EL ESPÍA ERA: Sofia",
+          "timer": 8,
+          "interactivePhones": 0,
+          "idlePhones": 4,
+          "phoneTitle": "👀 Lote adjudicado"
+        },
+        {
+          "step": 4,
+          "firstLine": "TABLA DE POSICIONES — RONDA 1/4",
+          "timer": 5,
+          "interactivePhones": 0,
+          "idlePhones": 4,
+          "phoneTitle": "🏆 Marcador de Subasta"
+        },
+        {
+          "step": 5,
+          "firstLine": "🔨 LOTE 2/4 • 🕵️ ESPÍA SECRETO INFILTRADO",
+          "timer": 5,
+          "interactivePhones": 0,
+          "idlePhones": 4,
+          "phoneTitle": "🎫 Boleto Dorado Sellado"
+        }
+      ],
+      "totalNominalSeconds": 47,
+      "passiveWaitSeconds": 32,
+      "activeActionSeconds": 15,
+      "phoneOverflows": [],
+      "smallButtons": [],
+      "excessiveWordCards": [],
+      "boredomDeadTimePct": 68
+    }
+  },
+  "exploitProbes": {
+    "dilemas_afk_exploit": {
+      "afkEarnedPointsWithoutClicking": 0
+    },
+    "telepatia_numeric_cheat_clue": {
+      "acceptedNumericCheat": false,
+      "testedClue": "Ponle exactamente 72%"
+    },
+    "bomba_vowel_gibberish": {
+      "word": "AEIMENTEO",
+      "acceptedByServer": false
+    },
+    "impostor_copycat_clue": {
+      "exactDuplicateClueAllowed": false,
+      "cluesCountOnBoard": 3,
+      "player1HasDuplicateClue": false
+    },
+    "pacto_afk_exploit": {
+      "afkEarnedPointsWithoutClicking": 380
+    },
+    "trazo_blank_submit": {
+      "allowedDoneWithZeroStrokes": false,
+      "phase": "DRAWING"
+    },
+    "teams_mode_trivia": {
+      "hasTeamStandings": true,
+      "hasSpecialTeamMechanic": true,
+      "note": "Trivia otorga +150*mult Team Sweep, Bomba pasa al equipo rival, Telepatía/Trazo rotan Rojo vs Azul."
+    },
+    "in_game_name_hijack_blocked": {
+      "blocked": true
+    },
+    "pacto_300_match_tournament": {
+      "Solo_PACTAR_vs_Mixed_300": {
+        "wins": 157,
+        "losses": 137,
+        "ties": 6,
+        "winRatePct": 52.3,
+        "avgPureScore": 3038,
+        "avgMixedScore": 2924
+      },
+      "Solo_BLINDAR_vs_Mixed_300": {
+        "wins": 128,
+        "losses": 155,
+        "ties": 17,
+        "winRatePct": 42.7,
+        "avgPureScore": 849,
+        "avgMixedScore": 1131
+      },
+      "Solo_TRAICIONAR_vs_Mixed_300": {
+        "wins": 122,
+        "losses": 141,
+        "ties": 37,
+        "winRatePct": 40.7,
+        "avgPureScore": 1200,
+        "avgMixedScore": 1159
+      }
+    },
+    "subasta_turtle_zero_bid_probe": {
+      "turtleBidsZeroEveryRoundScore": 0,
+      "activeScore": 3250
+    }
+  }
+}

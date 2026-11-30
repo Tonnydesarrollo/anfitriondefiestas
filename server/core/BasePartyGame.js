@@ -44,14 +44,20 @@ export class BasePartyGame {
   getTeamStandings() {
     if (this.getPlayMode() !== 'TEAMS') return null;
     const teams = {
-      red: { id: 'red', name: 'Equipo Rojo', emoji: '🔴', color: '#E63946', score: 0, roundDelta: 0, members: [] },
-      blue: { id: 'blue', name: 'Equipo Azul', emoji: '🔵', color: '#2563EB', score: 0, roundDelta: 0, members: [] }
+      red: { id: 'red', name: 'Equipo Rojo', emoji: '🔴', color: '#E63946', rawScore: 0, score: 0, roundDelta: 0, members: [] },
+      blue: { id: 'blue', name: 'Equipo Azul', emoji: '🔵', color: '#2563EB', rawScore: 0, score: 0, roundDelta: 0, members: [] }
     };
     for (const p of this.room.players.values()) {
       const tid = p.team === 'blue' ? 'blue' : 'red';
-      teams[tid].score += (p.score || 0);
+      teams[tid].rawScore += (p.score || 0);
       teams[tid].roundDelta += (p.lastRoundGain || 0);
       teams[tid].members.push({ id: p.id, name: p.name, avatar: p.avatar, score: p.score || 0, connected: p.connected });
+    }
+    // Average per member prevents raw-sum bias in uneven teams (e.g. 3 vs 2)!
+    for (const t of [teams.red, teams.blue]) {
+      const cnt = Math.max(1, t.members.length);
+      t.score = Math.round(t.rawScore / cnt);
+      t.roundDelta = Math.round(t.roundDelta / cnt);
     }
     return [teams.red, teams.blue].sort((a, b) => b.score - a.score);
   }
@@ -178,18 +184,19 @@ export class BasePartyGame {
   computeRankMeta(socketId) {
     const player = this.room.players.get(socketId) || {};
     const sorted = Array.from(this.room.players.values()).sort((a, b) => (b.score || 0) - (a.score || 0));
-    const myRank = sorted.findIndex(p => p.id === socketId) + 1;
+    const myScore = player.score || 0;
     const topScore = sorted[0]?.score || 0;
-    const isTieForFirst = sorted.length > 1 && sorted[0].score === sorted[1].score && topScore > 0;
-    const isCoChampion = isTieForFirst && (player.score || 0) === topScore;
+    const myRank = sorted.findIndex(p => (p.score || 0) === myScore) + 1;
+    const isTieForFirst = sorted.length > 1 && sorted[0].score === sorted[1].score;
+    const isCoChampion = isTieForFirst && myScore === topScore;
     return {
       team: player.team || 'red',
       playMode: this.getPlayMode(),
       teamStandings: this.getTeamStandings(),
-      totalScore: player.score || 0,
+      totalScore: myScore,
       roundDelta: player.lastRoundGain || 0,
       rank: isCoChampion ? 1 : myRank,
-      isWinner: myRank === 1 && !isTieForFirst,
+      isWinner: myRank === 1 && !isTieForFirst && topScore > 0,
       isCoChampion,
       isTie: isTieForFirst
     };

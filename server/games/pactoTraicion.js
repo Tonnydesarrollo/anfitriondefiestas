@@ -13,23 +13,33 @@ import { BasePartyGame } from '../core/BasePartyGame.js';
 import { loadContent } from '../core/contentLoader.js';
 import { getTutorial, getMobileCTA } from '../rules/gameRulesConfig.js';
 
-function resolvePairwiseScore(myChoice, oppChoice, pot, trapPenalty) {
-  const shieldCost = Math.round(pot * 0.2); // Upkeep fee if nobody attacked!
-  const betrayFailPenalty = Math.max(trapPenalty, Math.round(pot * 0.35));
-  const mutualPenalty = Math.max(200, Math.round(pot * 0.3));
+function resolvePairwiseScore(myChoice, oppChoice, pot) {
+  // Exact zero-bias symmetric relative differential (±0.875 * pot = ±700 on 800 pot!)
+  const pactWin = Math.round(pot * 0.625);   // +500 on 800
+  const shieldCost = Math.round(pot * 0.25); // -200 on 800
+  const shieldWin = Math.round(pot * 0.5625);// +450 on 800
+  const betrayFail = Math.round(pot * 0.3125); // -250 on 800
+  const betraySteal = Math.round(pot * 0.875); // +700 on 800
+  const mutualBetray = Math.round(pot * 0.375); // -300 on 800
 
-  if (myChoice === 'PACTAR' && oppChoice === 'PACTAR') return Math.round(pot * 0.625);
-  if (myChoice === 'PACTAR' && oppChoice === 'BLINDAR') return Math.round(pot * 0.5);
+  if (myChoice === 'AFK') return -Math.round(pot * 0.15);
+  if (oppChoice === 'AFK') {
+    if (myChoice === 'PACTAR') return Math.round(pot * 0.5);
+    if (myChoice === 'TRAICIONAR') return betraySteal;
+    return 0; // Refund shield against AFK ghost
+  }
+
+  if (myChoice === 'PACTAR' && oppChoice === 'PACTAR') return pactWin;
+  if (myChoice === 'PACTAR' && oppChoice === 'BLINDAR') return pactWin;
   if (myChoice === 'PACTAR' && oppChoice === 'TRAICIONAR') return 0;
 
-  // BLINDAR catches TRAICIONAR for massive reward, but LOSES shieldCost if nobody betrayed!
-  if (myChoice === 'BLINDAR' && oppChoice === 'TRAICIONAR') return Math.round(pot * 0.8);
+  if (myChoice === 'BLINDAR' && oppChoice === 'TRAICIONAR') return shieldWin;
   if (myChoice === 'BLINDAR' && oppChoice === 'PACTAR') return -shieldCost;
   if (myChoice === 'BLINDAR' && oppChoice === 'BLINDAR') return -shieldCost;
 
-  if (myChoice === 'TRAICIONAR' && oppChoice === 'PACTAR') return pot;
-  if (myChoice === 'TRAICIONAR' && oppChoice === 'BLINDAR') return -betrayFailPenalty;
-  if (myChoice === 'TRAICIONAR' && oppChoice === 'TRAICIONAR') return -mutualPenalty;
+  if (myChoice === 'TRAICIONAR' && oppChoice === 'PACTAR') return betraySteal;
+  if (myChoice === 'TRAICIONAR' && oppChoice === 'BLINDAR') return -betrayFail;
+  if (myChoice === 'TRAICIONAR' && oppChoice === 'TRAICIONAR') return -mutualBetray;
   return 0;
 }
 
@@ -55,10 +65,12 @@ export class PactoTraicionGame extends BasePartyGame {
     this.currentRound = 1;
     this.karmaStats.clear();
     this.resetAllScores();
+    // Starting vault fund prevents Round-1 zero-floor shielding from absorbing Blindar costs
     for (const p of this.room.players.values()) {
+      p.score = 500;
       this.karmaStats.set(p.id, { pact: 0, shield: 0, betray: 0 });
     }
-    this.startHowToPlayPhase(() => this.startRound(), 14);
+    this.startHowToPlayPhase(() => this.startRound(), 9);
   }
 
   buildPairings(players) {
@@ -125,7 +137,7 @@ export class PactoTraicionGame extends BasePartyGame {
     this.pairs = this.buildPairings(players);
 
     this.phase = 'NEGOTIATION';
-    this.timer = 10;
+    this.timer = 8;
     this.notifyStateChange();
     this.startCountdown(this.timer, () => this.startDecisionPhase());
   }
@@ -177,20 +189,19 @@ export class PactoTraicionGame extends BasePartyGame {
   resolveDecisions() {
     this.clearCountdown();
     this.phase = 'REVEAL';
-    this.timer = 12;
+    this.timer = 9;
 
-    const trapPenalty = this.vault?.trapPenalty || 250;
     let totalBetrayals = 0;
     let totalTrapsSprung = 0;
 
     for (const pair of this.pairs) {
       for (const id of pair.memberIds) {
-        if (!pair.choices.has(id)) pair.choices.set(id, 'PACTAR');
+        if (!pair.choices.has(id)) pair.choices.set(id, 'AFK');
         const c = pair.choices.get(id);
         const k = this.karmaStats.get(id) || { pact: 0, shield: 0, betray: 0 };
         if (c === 'PACTAR') k.pact++;
         else if (c === 'BLINDAR') k.shield++;
-        else { k.betray++; totalBetrayals++; }
+        else if (c === 'TRAICIONAR') { k.betray++; totalBetrayals++; }
         this.karmaStats.set(id, k);
       }
 
@@ -201,7 +212,7 @@ export class PactoTraicionGame extends BasePartyGame {
         for (const oId of opps) {
           const oppChoice = pair.choices.get(oId);
           if (myChoice === 'BLINDAR' && oppChoice === 'TRAICIONAR') totalTrapsSprung++;
-          sumDelta += resolvePairwiseScore(myChoice, oppChoice, pair.pot, trapPenalty);
+          sumDelta += resolvePairwiseScore(myChoice, oppChoice, pair.pot);
         }
         const avgDelta = opps.length > 0 ? Math.round(sumDelta / opps.length) : 0;
         pair.deltas.set(id, avgDelta);
@@ -214,19 +225,21 @@ export class PactoTraicionGame extends BasePartyGame {
       }
 
       const choicesArr = pair.memberIds.map(id => pair.choices.get(id));
-      const shieldFee = Math.round(pair.pot * 0.2);
-      if (choicesArr.every(c => c === 'PACTAR')) {
+      const shieldFee = Math.round(pair.pot * 0.25);
+      if (choicesArr.includes('AFK')) {
+        pair.outcomeText = '💤 Un jugador quedó AFK y fue penalizado sin robar el pacto.';
+      } else if (choicesArr.every(c => c === 'PACTAR')) {
         pair.outcomeText = `🤝 ¡PACTO DORADO! Confianza mutua: +${Math.round(pair.pot * 0.625)} PTS cada uno.`;
       } else if (choicesArr.every(c => c === 'TRAICIONAR')) {
-        pair.outcomeText = `💥 ¡TRAICIÓN MUTUA! Nadie cobró y perdieron -${Math.max(200, Math.round(pair.pot * 0.3))} PTS.`;
+        pair.outcomeText = `💥 ¡TRAICIÓN MUTUA! Nadie cobró y perdieron -${Math.round(pair.pot * 0.375)} PTS.`;
       } else if (choicesArr.every(c => c === 'BLINDAR')) {
         pair.outcomeText = `🛡️ ¡PARANOIA TOTAL! Nadie atacó y pagaron -${shieldFee} PTS por el escudo.`;
       } else if (choicesArr.includes('BLINDAR') && choicesArr.includes('TRAICIONAR')) {
-        pair.outcomeText = `🛡️ ¡TRAIDOR CAZADO! El Escudo atrapó el puñal y dejó al ladrón en negativo.`;
+        pair.outcomeText = `🛡️ ¡TRAIDOR CAZADO! El Escudo cobró +${Math.round(pair.pot * 0.5625)} y multó al ladrón.`;
       } else if (choicesArr.includes('TRAICIONAR')) {
-        pair.outcomeText = `🗡️ ¡PUÑALADA EXITOSA! El traidor se llevó el bote completo (+${pair.pot} PTS).`;
+        pair.outcomeText = `🗡️ ¡PUÑALADA EXITOSA! El traidor robó +${Math.round(pair.pot * 0.875)} PTS.`;
       } else {
-        pair.outcomeText = `🤝 ¡PACTO LIMPIO VS ESCUDO! El confiado cobró +${Math.round(pair.pot * 0.5)} y el escudo pagó -${shieldFee} PTS.`;
+        pair.outcomeText = `🤝 ¡PACTO VS ESCUDO! El confiado ganó +${Math.round(pair.pot * 0.625)} y el escudo pagó -${shieldFee} PTS.`;
       }
     }
 
@@ -287,6 +300,10 @@ export class PactoTraicionGame extends BasePartyGame {
       if (pair.choices.has(oldId)) {
         pair.choices.set(newId, pair.choices.get(oldId));
         pair.choices.delete(oldId);
+      }
+      if (pair.deltas.has(oldId)) {
+        pair.deltas.set(newId, pair.deltas.get(oldId));
+        pair.deltas.delete(oldId);
       }
     }
   }

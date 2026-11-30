@@ -178,7 +178,15 @@ async function testAll7Games() {
     const activePlayer = players.find(p => p.socket._lastState?.game?.isMyTurn);
     if (!activePlayer) throw new Error('FAIL: Nadie tiene el turno de la bomba!');
 
-    const testWord = hs?.game?.filter ? `SUPER${hs.game.filter}TEST` : 'FIESTALOCA';
+    const promptTxt = (hs?.game?.prompt || '').toLowerCase();
+    const flt = hs?.game?.filter || '';
+    const testWord = !flt
+      ? 'FIESTALOCA'
+      : promptTxt.includes('terminen con')
+        ? `RAPIDA${flt}`
+        : promptTxt.includes('empiecen con')
+          ? `${flt}TEST`
+          : `SUPER${flt}TEST`;
     const wordRes = await new Promise(res => {
       activePlayer.socket.emit('player:submit_bomba_word', { word: testWord }, res);
     });

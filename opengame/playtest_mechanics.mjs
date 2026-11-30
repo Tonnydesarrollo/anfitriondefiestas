@@ -225,7 +225,7 @@ async function runPlaytest() {
     await sleep(100);
     sim.host.emit('host:skip_timer'); // -> DECISION
     await sleep(150);
-    // Round 1: Ana picks BLINDAR vs Beto TRAICIONAR -> Shield wins +640, Thief -280 (score floor 0)
+    // Round 1: Ana picks BLINDAR vs Beto TRAICIONAR -> Ana starts 500 + 450 = 950, Beto 500 - 250 = 250!
     sim.players[0].socket.emit('player:submit_pacto_choice', { choice: 'BLINDAR' });
     sim.players[1].socket.emit('player:submit_pacto_choice', { choice: 'TRAICIONAR' });
     await sleep(600);
@@ -249,7 +249,7 @@ async function runPlaytest() {
 
     findings.push({
       game: 'pacto-traicion (zero-dominance RPS matrix)',
-      passed: st1?.phase === 'REVEAL' && (ana1?.score || 0) >= 600 && (beto1?.score || 0) === 0 && anaR2Delta > 0 && betoR2Delta < 0,
+      passed: st1?.phase === 'REVEAL' && (ana1?.score || 0) === 950 && (beto1?.score || 0) === 250 && anaR2Delta > 0 && betoR2Delta < 0,
       r1ShieldScore: ana1?.score,
       r1ThiefScore: beto1?.score,
       r2PactDeltaVsShield: anaR2Delta,

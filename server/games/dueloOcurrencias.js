@@ -6,6 +6,7 @@
 
 import { BasePartyGame } from '../core/BasePartyGame.js';
 import { loadContent, drawUnusedItems } from '../core/contentLoader.js';
+import { spanishSimilarity } from '../core/contracts.js';
 import { judgeDuel } from '../aiHost.js';
 import { DUELO_OCURRENCIAS_CONFIG, getMobileCTA } from '../rules/gameRulesConfig.js';
 
@@ -33,7 +34,7 @@ export class DueloOcurrencias extends BasePartyGame {
     this.currentRound = 1;
     this.usedPromptKeys.clear();
     this.resetAllScores();
-    this.startHowToPlayPhase(() => this.startAnsweringPhase(), DUELO_OCURRENCIAS_CONFIG.timers.howToPlay);
+    this.startHowToPlayPhase(() => this.startAnsweringPhase(), 9);
   }
 
   getFreshPrompts(count) {
@@ -62,25 +63,53 @@ export class DueloOcurrencias extends BasePartyGame {
     const promptTexts = this.getFreshPrompts(Math.max(3, n));
     this.duels = [];
 
-    // Authentic 3+ human circular pairing (each player writes for 2 prompts and votes on others)
-    for (let i = 0; i < n; i++) {
-      const player1 = players[i];
-      const player2 = players[(i + 1) % n];
-      this.duels.push({
-        id: `duel_${this.currentRound}_${i}`,
-        promptText: promptTexts[i % promptTexts.length],
-        player1Id: player1.id,
-        player1Name: player1.name,
-        player2Id: player2.id,
-        player2Name: player2.name,
-        answer1: '',
-        answer2: '',
-        displayA: null,
-        displayB: null,
-        votes: new Map(),
-        fastVoters: [],
-        aiJudgement: null
-      });
+    if (this.getPlayMode() === 'TEAMS') {
+      const reds = players.filter(p => (p.team || 'red') === 'red');
+      const blues = players.filter(p => p.team === 'blue');
+      if (reds.length > 0 && blues.length > 0) {
+        const count = Math.max(reds.length, blues.length);
+        for (let i = 0; i < count; i++) {
+          const player1 = reds[i % reds.length];
+          const player2 = blues[i % blues.length];
+          this.duels.push({
+            id: `duel_${this.currentRound}_${i}`,
+            promptText: promptTexts[i % promptTexts.length],
+            player1Id: player1.id,
+            player1Name: player1.name,
+            player2Id: player2.id,
+            player2Name: player2.name,
+            answer1: '',
+            answer2: '',
+            displayA: null,
+            displayB: null,
+            votes: new Map(),
+            fastVoters: [],
+            aiJudgement: null
+          });
+        }
+      }
+    }
+
+    if (this.duels.length === 0) {
+      for (let i = 0; i < n; i++) {
+        const player1 = players[i];
+        const player2 = players[(i + 1) % n];
+        this.duels.push({
+          id: `duel_${this.currentRound}_${i}`,
+          promptText: promptTexts[i % promptTexts.length],
+          player1Id: player1.id,
+          player1Name: player1.name,
+          player2Id: player2.id,
+          player2Name: player2.name,
+          answer1: '',
+          answer2: '',
+          displayA: null,
+          displayB: null,
+          votes: new Map(),
+          fastVoters: [],
+          aiJudgement: null
+        });
+      }
     }
 
     this.roundScoreDeltas.clear();
@@ -99,15 +128,29 @@ export class DueloOcurrencias extends BasePartyGame {
 
     if (this.answeredPlayers.has(socketId)) return { success: true, message: 'Respuestas ya recibidas.' };
 
-    for (const duel of this.duels) {
-      if (answers[duel.id]) {
-        const text = String(answers[duel.id]).trim().slice(0, 120);
+    const myDuels = this.duels.filter(d => d.player1Id === socketId || d.player2Id === socketId);
+    const seenMine = [];
+    for (const duel of myDuels) {
+      if (Object.prototype.hasOwnProperty.call(answers, duel.id)) {
+        const text = String(answers[duel.id] ?? '').trim().slice(0, 120);
+        if (text.length < 2 || !/[A-ZÁÉÍÓÚÜÑ]/i.test(text)) {
+          return { success: false, error: 'Cada respuesta debe tener texto real (mínimo 2 letras).' };
+        }
+        if (seenMine.some(prev => spanishSimilarity(prev, text) >= 0.90)) {
+          return { success: false, error: '¡No repitas exactamente la misma respuesta en ambos duelos!' };
+        }
+        seenMine.push(text);
         if (duel.player1Id === socketId) duel.answer1 = text;
         else if (duel.player2Id === socketId) duel.answer2 = text;
       }
     }
 
-    this.answeredPlayers.add(socketId);
+    const allMyDuelsAnswered = myDuels.length > 0 && myDuels.every(d =>
+      (d.player1Id === socketId ? Boolean(d.answer1) : Boolean(d.answer2))
+    );
+    if (allMyDuelsAnswered) {
+      this.answeredPlayers.add(socketId);
+    }
     this.notifyStateChange();
 
     if (this.haveAllPlayersAnswered()) {
@@ -159,7 +202,13 @@ export class DueloOcurrencias extends BasePartyGame {
     this.timer = this.votingTimeSeconds;
     this.notifyStateChange();
 
-    this.startCountdown(this.timer, () => this.finishVotingForCurrentDuel());
+    if (this.haveAllEligibleVoted(duel)) {
+      this.scheduleTimeout(900, () => {
+        if (this.phase === 'VOTING') this.finishVotingForCurrentDuel();
+      });
+    } else {
+      this.startCountdown(this.timer, () => this.finishVotingForCurrentDuel());
+    }
   }
 
   submitVote(voterSocketId, duelId, choice) {
@@ -174,10 +223,10 @@ export class DueloOcurrencias extends BasePartyGame {
 
     duel.votes.set(voterSocketId, choice);
 
-    // Fast Vote Bonus (+50 pts scaled by round)
+    // Fast Vote Bonus requires minimum human reading window (>= 1s) to stop blind clicking!
     const elapsed = Date.now() - this.votingStartTime;
     const mult = this.getRoundMultiplier();
-    if (elapsed <= DUELO_OCURRENCIAS_CONFIG.scoring.fastVoteThresholdMs) {
+    if (elapsed >= 1000 && elapsed <= 4500) {
       const voter = this.room.players.get(voterSocketId);
       if (voter) {
         const fastPts = Math.round(DUELO_OCURRENCIAS_CONFIG.scoring.fastVoteBonus * mult);
@@ -212,7 +261,6 @@ export class DueloOcurrencias extends BasePartyGame {
 
   async finishVotingForCurrentDuel() {
     this.clearCountdown();
-    this.phase = 'AI_JUDGING';
     const token = this.matchToken;
 
     const duel = this.duels[this.currentDuelIndex];
@@ -261,17 +309,19 @@ export class DueloOcurrencias extends BasePartyGame {
 
     awardAuthor(duel.displayA.authorId, ptsA);
     awardAuthor(duel.displayB.authorId, ptsB);
-    this.notifyStateChange();
 
     try {
-      const aiVerdict = await judgeDuel(
-        duel.promptText,
-        duel.displayA.text,
-        duel.displayA.authorName,
-        duel.displayB.text,
-        duel.displayB.authorName,
-        this.room?.hostPersonality || 'FIESTA_PICANTE'
-      );
+      const aiVerdict = await Promise.race([
+        judgeDuel(
+          duel.promptText,
+          duel.displayA.text,
+          duel.displayA.authorName,
+          duel.displayB.text,
+          duel.displayB.authorName,
+          this.room?.hostPersonality || 'FIESTA_PICANTE'
+        ),
+        new Promise((_, rej) => this.scheduleTimeout(2200, () => rej(new Error('ai_fast_cap'))))
+      ]);
       if (this.destroyed || token !== this.matchToken) return;
 
       const aiBonus = Math.round((aiVerdict.bonusPoints || DUELO_OCURRENCIAS_CONFIG.scoring.aiCriticBonus) * mult);
@@ -283,7 +333,7 @@ export class DueloOcurrencias extends BasePartyGame {
     } catch (_) {
       if (this.destroyed || token !== this.matchToken) return;
       const fallbackBonus = Math.round(DUELO_OCURRENCIAS_CONFIG.scoring.aiCriticBonus * mult);
-      const chosenWinner = countB > countA ? 'B' : 'A';
+      const chosenWinner = countA === countB ? (Math.random() < 0.5 ? 'A' : 'B') : (countB > countA ? 'B' : 'A');
       awardAuthor(chosenWinner === 'A' ? duel.displayA.authorId : duel.displayB.authorId, fallbackBonus);
       this.currentAiVerdict = {
         winner: chosenWinner,
@@ -298,8 +348,8 @@ export class DueloOcurrencias extends BasePartyGame {
       duel.aiJudgement = this.currentAiVerdict;
     }
 
-    if (this.phase !== 'AI_JUDGING' || token !== this.matchToken) return;
-    this.timer = this.aiJudgingTimeSeconds;
+    this.phase = 'AI_JUDGING';
+    this.timer = 6;
     this.notifyStateChange();
 
     this.startCountdown(this.timer, () => {
@@ -307,6 +357,27 @@ export class DueloOcurrencias extends BasePartyGame {
       if (this.currentDuelIndex < this.duels.length) this.startVotingForCurrentDuel();
       else this.startRoundResultsPhase();
     });
+  }
+
+  migratePlayerMaps(oldId, newId) {
+    if (this.answeredPlayers.has(oldId)) {
+      this.answeredPlayers.delete(oldId);
+      this.answeredPlayers.add(newId);
+    }
+    if (this.roundScoreDeltas.has(oldId)) {
+      this.roundScoreDeltas.set(newId, this.roundScoreDeltas.get(oldId));
+      this.roundScoreDeltas.delete(oldId);
+    }
+    for (const d of this.duels) {
+      if (d.player1Id === oldId) d.player1Id = newId;
+      if (d.player2Id === oldId) d.player2Id = newId;
+      if (d.displayA?.authorId === oldId) d.displayA.authorId = newId;
+      if (d.displayB?.authorId === oldId) d.displayB.authorId = newId;
+      if (d.votes.has(oldId)) {
+        d.votes.set(newId, d.votes.get(oldId));
+        d.votes.delete(oldId);
+      }
+    }
   }
 
   startRoundResultsPhase() {
@@ -343,27 +414,6 @@ export class DueloOcurrencias extends BasePartyGame {
         this.startAnsweringPhase();
       } else {
         this.showPodium();
-      }
-    }
-  }
-
-  migratePlayerMaps(oldId, newId) {
-    if (this.answeredPlayers.has(oldId)) {
-      this.answeredPlayers.delete(oldId);
-      this.answeredPlayers.add(newId);
-    }
-    if (this.roundScoreDeltas.has(oldId)) {
-      this.roundScoreDeltas.set(newId, this.roundScoreDeltas.get(oldId));
-      this.roundScoreDeltas.delete(oldId);
-    }
-    for (const d of this.duels) {
-      if (d.player1Id === oldId) d.player1Id = newId;
-      if (d.player2Id === oldId) d.player2Id = newId;
-      if (d.displayA?.authorId === oldId) d.displayA.authorId = newId;
-      if (d.displayB?.authorId === oldId) d.displayB.authorId = newId;
-      if (d.votes.has(oldId)) {
-        d.votes.set(newId, d.votes.get(oldId));
-        d.votes.delete(oldId);
       }
     }
   }

@@ -46,12 +46,12 @@ export function renderImpostorTv(g, { renderSharedPodiumOrResults }) {
               ? (item.clue1 ? '🔒 PISTA 1 LISTA' : 'Pensando...')
               : (g.phase === 'CLUES_REVEAL_1' ? (item.clue1 || '(Sin pista)') : item.clue);
             return `
-              <article class="jb-card" style="padding:14px;background:#f6efe2;transform:rotate(${rot}deg);display:flex;flex-direction:column;gap:8px;border-top:8px solid ${c.color};">
+              <article class="jb-card" style="padding:16px;min-height:118px;background:#f6efe2;transform:rotate(${rot}deg);display:flex;flex-direction:column;justify-content:space-between;gap:8px;border-top:8px solid ${c.color};">
                 <div style="display:flex;align-items:center;gap:10px;">
                   ${renderCastImg(c, 'score-row-avatar')}
                   <strong style="font-family:var(--font-display);font-size:1.15rem;">${escapeHtml(item.playerName)}</strong>
                 </div>
-                <div style="background:#fff;border:2.5px solid #12101d;border-radius:12px;padding:10px 12px;font-family:var(--font-display);font-size:1.1rem;text-align:center;">
+                <div style="background:#fff;border:2.5px solid #12101d;border-radius:12px;padding:12px;font-family:var(--font-display);font-size:1.12rem;text-align:center;">
                   ${escapeHtml(cText || '⏳ Escribiendo...')}
                 </div>
               </article>

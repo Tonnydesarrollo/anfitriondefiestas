@@ -28,7 +28,7 @@ export class TrazoExpresGame extends BasePartyGame {
     this.currentRound = 1;
     this.usedPromptKeys.clear();
     this.resetAllScores();
-    this.startHowToPlayPhase(() => this.startRound(), 12);
+    this.startHowToPlayPhase(() => this.startRound(), 8);
   }
 
   startRound() {
@@ -48,7 +48,13 @@ export class TrazoExpresGame extends BasePartyGame {
     this.currentPrompt = picked || { word: 'Gato con sombrero', category: 'Animales', decoys: ['Perro', 'Zorro', 'Ratón'] };
 
     const players = this.getConnectedPlayers();
-    const drawer = players[(this.currentRound - 1) % Math.max(1, players.length)];
+    let drawerPool = players;
+    if (this.getPlayMode() === 'TEAMS') {
+      const targetTeam = this.currentRound % 2 === 1 ? 'red' : 'blue';
+      const teamPlayers = players.filter(p => (p.team || 'red') === targetTeam);
+      if (teamPlayers.length > 0) drawerPool = teamPlayers;
+    }
+    const drawer = drawerPool[Math.floor((this.currentRound - 1) / (this.getPlayMode() === 'TEAMS' ? 2 : 1)) % Math.max(1, drawerPool.length)];
     this.drawerId = drawer?.id || null;
     this.drawerName = drawer?.name || 'Artista';
 
@@ -56,7 +62,7 @@ export class TrazoExpresGame extends BasePartyGame {
     this.guessChoices = [this.currentPrompt.word, ...decoys].sort(() => Math.random() - 0.5);
 
     this.phase = 'INTRO';
-    this.timer = 5;
+    this.timer = 4;
     this.notifyStateChange();
     this.startCountdown(this.timer, () => this.startDrawingPhase());
   }
@@ -64,7 +70,7 @@ export class TrazoExpresGame extends BasePartyGame {
   startDrawingPhase() {
     this.clearCountdown();
     this.phase = 'DRAWING';
-    this.timer = 26;
+    this.timer = 20;
     this.notifyStateChange();
     this.startCountdown(this.timer, () => this.startGuessingPhase());
   }
@@ -114,6 +120,13 @@ export class TrazoExpresGame extends BasePartyGame {
 
   finishDrawingEarly(socketId) {
     if (this.phase !== 'DRAWING' || socketId !== this.drawerId) return { success: false };
+    const allPts = this.strokes.flatMap(s => s.points || []);
+    const xs = allPts.map(p => p.x);
+    const ys = allPts.map(p => p.y);
+    const span = allPts.length > 0 ? Math.max(Math.max(...xs) - Math.min(...xs), Math.max(...ys) - Math.min(...ys)) : 0;
+    if (this.strokes.length === 0 || allPts.length < 2 || span < 0.03) {
+      return { success: false, error: '¡Dibuja al menos un trazo real en el lienzo antes de enviar!' };
+    }
     this.clearCountdown();
     this.startGuessingPhase();
     return { success: true };
@@ -123,7 +136,7 @@ export class TrazoExpresGame extends BasePartyGame {
     this.clearCountdown();
     this.phase = 'GUESSING';
     this.guessPhaseStart = Date.now();
-    this.timer = 18;
+    this.timer = 15;
     this.notifyStateChange();
     this.startCountdown(this.timer, () => this.finishGuessingPhase());
   }
@@ -163,7 +176,7 @@ export class TrazoExpresGame extends BasePartyGame {
   finishGuessingPhase() {
     this.clearCountdown();
     this.phase = 'REVEAL';
-    this.timer = 10;
+    this.timer = 7;
 
     const mult = this.currentRound === this.totalRounds ? 2 : 1;
     const correctEntries = Array.from(this.playerGuesses.entries())
@@ -197,7 +210,7 @@ export class TrazoExpresGame extends BasePartyGame {
   finishRound() {
     this.clearCountdown();
     this.phase = 'RESULTS';
-    this.timer = 8;
+    this.timer = 5;
     this.notifyStateChange();
     this.startCountdown(this.timer, () => {
       if (this.currentRound < this.totalRounds) {

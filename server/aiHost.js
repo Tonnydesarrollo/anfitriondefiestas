@@ -33,7 +33,12 @@ const FALLBACK_COMMENTARIES = [
  */
 function sanitize(text) {
   if (!text) return '';
-  return String(text).replace(/[\r\n\t]+/g, ' ').trim().slice(0, 150);
+  return String(text)
+    .replace(/<\|[^|>]*\|>/g, ' ')
+    .replace(/[\r\n\t]+/g, ' ')
+    .replace(/["`]/g, "'")
+    .trim()
+    .slice(0, 150);
 }
 
 /**

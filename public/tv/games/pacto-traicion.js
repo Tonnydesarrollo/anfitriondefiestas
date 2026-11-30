@@ -16,8 +16,11 @@ export function renderPactoTv(g, { renderSharedPodiumOrResults }) {
   const isRev = g.phase === 'REVEAL';
   const pairs = g.pairs || [];
   const pot = g.vault?.basePot || 800;
-  const shieldCost = Math.round(pot * 0.2);
-  const betrayPen = Math.max(g.vault?.trapPenalty || 250, Math.round(pot * 0.35));
+  const pactWin = Math.round(pot * 0.625);
+  const shieldWin = Math.round(pot * 0.5625);
+  const shieldCost = Math.round(pot * 0.25);
+  const betraySteal = Math.round(pot * 0.875);
+  const betrayFail = Math.round(pot * 0.3125);
 
   return `
     <div style="display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;gap:12px;">
@@ -28,9 +31,9 @@ export function renderPactoTv(g, { renderSharedPodiumOrResults }) {
       <article class="jb-card big-prompt-card" style="background:#fffdf7;padding:12px 22px;max-width:980px;">
         <h2>${isNeg ? '🤝 Negocien antes de elegir carta' : (isDec ? '⚖️ Elijan en secreto en su celular' : '💥 ¡Cartas sobre la mesa!')}</h2>
         <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:8px;">
-          <span class="jb-pill" style="background:#10b981;color:#fff;font-size:0.78rem;">🤝 Pacto: +${Math.round(pot * 0.625)} mutuo / +${Math.round(pot * 0.5)} vs Escudo</span>
-          <span class="jb-pill" style="background:#2563eb;color:#fff;font-size:0.78rem;">🛡️ Escudo: +${Math.round(pot * 0.8)} si caza ladrón (o -${shieldCost} si nadie ataca)</span>
-          <span class="jb-pill" style="background:#ef4444;color:#fff;font-size:0.78rem;">🗡️ Traición: +${pot} vs Pacto (o -${betrayPen} vs Escudo)</span>
+          <span class="jb-pill" style="background:#10b981;color:#fff;font-size:0.78rem;">🤝 Pacto: +${pactWin} vs Pacto/Escudo</span>
+          <span class="jb-pill" style="background:#2563eb;color:#fff;font-size:0.78rem;">🛡️ Escudo: +${shieldWin} caza ladrón / -${shieldCost} sin ataque</span>
+          <span class="jb-pill" style="background:#ef4444;color:#fff;font-size:0.78rem;">🗡️ Traición: +${betraySteal} vs Pacto / -${betrayFail} vs Escudo</span>
         </div>
       </article>
 

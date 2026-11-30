@@ -6,7 +6,7 @@
 
 import { BasePartyGame } from '../core/BasePartyGame.js';
 import { loadContent, drawUnusedItems } from '../core/contentLoader.js';
-import { isPlausibleSpanishWord, normalizeSpanish } from '../core/contracts.js';
+import { isPlausibleSpanishWord, normalizeSpanish, stemSpanishWord } from '../core/contracts.js';
 import { getMobileCTA, getTutorial } from '../rules/gameRulesConfig.js';
 
 export class BombaPalabras extends BasePartyGame {
@@ -16,6 +16,7 @@ export class BombaPalabras extends BasePartyGame {
     this.usedPromptKeys = new Set();
     this.currentPrompt = null;
     this.usedWords = new Set();
+    this.usedStems = new Set();
     this.activePlayerId = null;
     this.activePlayerName = '';
     this.bombTurnTimer = 10;
@@ -36,13 +37,14 @@ export class BombaPalabras extends BasePartyGame {
     this.currentRound = 1;
     this.usedPromptKeys.clear();
     this.resetAllScores();
-    this.startHowToPlayPhase(() => this.startRound(), 10);
+    this.startHowToPlayPhase(() => this.startRound(), 8);
   }
 
   startRound() {
     this.clearCountdown();
     this.phase = 'INTRO';
     this.usedWords.clear();
+    this.usedStems.clear();
     this.bombPassCount = 0;
     this.bombTurnTimer = 10;
     this.bombExplodedOnPlayerId = null;
@@ -86,12 +88,21 @@ export class BombaPalabras extends BasePartyGame {
     if (!check.valid) return { success: false, error: check.reason };
 
     const cleanWord = check.normalized;
-    if (this.usedWords.has(cleanWord)) return { success: false, error: 'Esa palabra ya se usó en esta ronda.' };
-    if (this.currentPrompt?.filter && !cleanWord.includes(normalizeSpanish(this.currentPrompt.filter))) {
-      return { success: false, error: `Debe contener "${this.currentPrompt.filter}".` };
+    const stem = stemSpanishWord(cleanWord);
+    if (this.usedWords.has(cleanWord) || this.usedStems.has(stem)) {
+      return { success: false, error: 'Esa palabra (o su plural) ya se usó en esta ronda.' };
+    }
+    if (this.currentPrompt?.filter) {
+      const f = normalizeSpanish(this.currentPrompt.filter);
+      const mt = this.currentPrompt.matchType || 'includes';
+      const matches = mt === 'endsWith' ? cleanWord.endsWith(f) : (mt === 'startsWith' ? cleanWord.startsWith(f) : cleanWord.includes(f));
+      if (!matches) {
+        return { success: false, error: mt === 'endsWith' ? `Debe terminar en "-${this.currentPrompt.filter}".` : `Debe contener "${this.currentPrompt.filter}".` };
+      }
     }
 
     this.usedWords.add(cleanWord);
+    this.usedStems.add(stem);
     this.bombPassCount++;
 
     const mult = this.currentRound === this.totalRounds ? 2 : 1;
@@ -109,7 +120,13 @@ export class BombaPalabras extends BasePartyGame {
     this.lastPassPoints = passPts;
     this.vetoVoters.clear();
 
-    const others = this.getConnectedPlayers().filter(p => p.id !== socketId);
+    const connected = this.getConnectedPlayers();
+    let others = connected.filter(p => p.id !== socketId);
+    // In TEAMS mode, strictly pass the bomb to the OPPOSITE team!
+    if (this.getPlayMode() === 'TEAMS' && activeP) {
+      const enemyTeam = others.filter(p => p.team !== activeP.team);
+      if (enemyTeam.length > 0) others = enemyTeam;
+    }
     const nextPlayer = others.length > 0 ? others[Math.floor(Math.random() * others.length)] : activeP;
     this.activePlayerId = nextPlayer?.id || socketId;
     this.activePlayerName = nextPlayer?.name || 'Jugador';
@@ -119,22 +136,25 @@ export class BombaPalabras extends BasePartyGame {
   }
 
   submitVeto(socketId) {
-    if (this.phase !== 'TICKING' || !this.lastAcceptedWord || socketId === this.lastAcceptedById) {
-      return { success: false, error: 'No hay palabra para vetar.' };
+    const connected = this.getConnectedPlayers();
+    // Veto is ONLY for open-category group rooms (3+ players; never 1v1 unilateral abuse!)
+    if (this.phase !== 'TICKING' || !this.lastAcceptedWord || socketId === this.lastAcceptedById || this.currentPrompt?.filter || connected.length < 3) {
+      return { success: false, error: 'El veto no está disponible aquí.' };
     }
     this.vetoVoters.add(socketId);
-    const eligible = Math.max(1, this.getConnectedPlayers().length - 1);
-    const needed = Math.ceil(eligible / 2);
+    const eligible = connected.length - 1;
+    const needed = Math.floor(eligible / 2) + 1; // Strict majority (e.g. 2 in 3P, 2 in 4P)
 
     if (this.vetoVoters.size >= needed) {
-      // Revert points + send bomb right back to culprit!
       const offender = this.room.players.get(this.lastAcceptedById);
       if (offender) {
         const penalty = this.lastPassPoints + 100;
         offender.score = Math.max(0, offender.score - penalty);
         this.playerRoundDeltas.set(offender.id, (this.playerRoundDeltas.get(offender.id) || 0) - penalty);
-        this.activePlayerId = offender.id;
-        this.activePlayerName = offender.name;
+        if (offender.connected) {
+          this.activePlayerId = offender.id;
+          this.activePlayerName = offender.name;
+        }
       }
       this.lastAcceptedWord = null;
       this.vetoVoters.clear();
@@ -161,8 +181,9 @@ export class BombaPalabras extends BasePartyGame {
       this.playerRoundDeltas.set(explodedPlayer.id, (this.playerRoundDeltas.get(explodedPlayer.id) || 0) - loss);
     }
 
+    const isTeams = this.getPlayMode() === 'TEAMS' && explodedPlayer;
     for (const p of this.getConnectedPlayers()) {
-      if (p.id !== this.activePlayerId) {
+      if (p.id !== this.activePlayerId && (!isTeams || p.team !== explodedPlayer.team)) {
         const bonus = 200 * mult;
         p.score += bonus;
         p.lastRoundGain = (p.lastRoundGain || 0) + bonus;
@@ -170,7 +191,7 @@ export class BombaPalabras extends BasePartyGame {
       }
     }
 
-    this.timer = 6;
+    this.timer = 4;
     this.notifyStateChange();
     this.startCountdown(this.timer, () => this.startRoundResults());
   }
@@ -178,7 +199,7 @@ export class BombaPalabras extends BasePartyGame {
   startRoundResults() {
     this.clearCountdown();
     this.phase = 'RESULTS';
-    this.timer = 7;
+    this.timer = 5;
     this.notifyStateChange();
     this.startCountdown(this.timer, () => {
       if (this.currentRound < this.totalRounds) {
@@ -188,6 +209,20 @@ export class BombaPalabras extends BasePartyGame {
         this.showPodium();
       }
     });
+  }
+
+  migratePlayerMaps(oldId, newId) {
+    if (this.activePlayerId === oldId) this.activePlayerId = newId;
+    if (this.lastAcceptedById === oldId) this.lastAcceptedById = newId;
+    if (this.bombExplodedOnPlayerId === oldId) this.bombExplodedOnPlayerId = newId;
+    if (this.vetoVoters.has(oldId)) {
+      this.vetoVoters.delete(oldId);
+      this.vetoVoters.add(newId);
+    }
+    if (this.playerRoundDeltas.has(oldId)) {
+      this.playerRoundDeltas.set(newId, this.playerRoundDeltas.get(oldId));
+      this.playerRoundDeltas.delete(oldId);
+    }
   }
 
   skipTimer() {
@@ -243,8 +278,9 @@ export class BombaPalabras extends BasePartyGame {
 
   getPrivateState(socketId) {
     const isMyTurn = socketId === this.activePlayerId;
+    const connectedCount = this.getConnectedPlayers().length;
     const canVeto = this.phase === 'TICKING' && !isMyTurn && Boolean(this.lastAcceptedWord) &&
-      socketId !== this.lastAcceptedById && !this.vetoVoters.has(socketId) && !this.currentPrompt?.filter;
+      socketId !== this.lastAcceptedById && !this.vetoVoters.has(socketId) && !this.currentPrompt?.filter && connectedCount >= 3;
 
     return {
       gameId: this.id,

@@ -42,21 +42,23 @@ export function renderFalsoTv(g, { renderSharedPodiumOrResults }) {
           <h2 style="font-size:1.55rem;">“${escapeHtml(g.fact || g.question || '')}”</h2>
         </article>
 
-        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;width:100%;max-width:960px;">
-          ${opts.map(o => {
+        <div style="display:grid;grid-template-columns:repeat(2,minmax(260px,1fr));gap:14px;width:100%;max-width:960px;">
+          ${opts.map((o, idx) => {
             const isTruth = Boolean(isReveal && o.isTruth);
             const voters = o.voters || [];
+            const letter = ['A', 'B', 'C', 'D', 'E', 'F'][idx] || '•';
             return `
               <article class="jb-card" style="padding:14px 16px;background:${isTruth ? '#bbf7d0' : '#fffdf7'};border-color:${isTruth ? '#059669' : '#12101d'};">
-                <div style="font-family:var(--font-display);font-size:1.25rem;line-height:1.18;">${escapeHtml(o.text)}</div>
+                <div style="font-family:var(--font-display);font-size:1.22rem;line-height:1.18;"><span class="jb-pill" style="background:#12101d;color:#fff;margin-right:6px;">${letter}</span>${escapeHtml(o.text)}</div>
                 ${isReveal ? `
                   <div style="margin-top:8px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
                     <span class="jb-pill" style="background:${isTruth ? '#059669' : '#d62828'};color:#fff;">
                       ${escapeHtml(o.authorName || '')}
                     </span>
-                    <div style="display:flex;gap:6px;align-items:center;">
+                    <div style="display:flex;gap:4px;align-items:center;flex-wrap:wrap;">
                       ${o.likesCount > 0 ? `<span class="jb-pill" style="background:var(--jb-gold);">👍 ${o.likesCount}</span>` : ''}
-                      <span style="font-weight:900;font-size:0.82rem;">${voters.length} votos</span>
+                      ${voters.map(v => `<span title="${escapeHtml(v.name || '')}" style="display:inline-flex;width:26px;height:26px;">${renderCastImg(resolveCast(v.avatar))}</span>`).join('')}
+                      <span style="font-weight:900;font-size:0.82rem;">${voters.length}</span>
                     </div>
                   </div>
                 ` : ''}

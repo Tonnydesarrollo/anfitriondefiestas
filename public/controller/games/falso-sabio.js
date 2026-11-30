@@ -61,12 +61,12 @@ export function renderFalsoController(g, { stage, socket, shouldSkipRedraw, rend
         <span class="pad-kicker">ELIGE LA VERDAD REAL (O DA 👍 AL CHISTE)</span>
         <h2 class="pad-prompt-title">${escapeHtml(g.fact || g.question || '')}</h2>
         <div class="pad-choice-stack">
-          ${opts.map(txt => `
+          ${opts.map((txt, idx) => `
             <div style="display:flex;gap:8px;align-items:stretch;">
-              <button type="button" class="jb-btn jb-btn-paper pad-choice-btn" style="flex:1;" data-truth="${escapeHtml(txt)}">
-                ${escapeHtml(txt)}
+              <button type="button" class="jb-btn jb-btn-paper pad-choice-btn" style="flex:1;min-height:54px;" data-truth="${escapeHtml(txt)}">
+                ${['A', 'B', 'C', 'D', 'E', 'F'][idx] || '•'}) ${escapeHtml(txt)}
               </button>
-              <button type="button" class="jb-btn ${g.myLike === txt ? 'jb-btn-primary' : 'jb-btn-paper'}" style="width:52px;padding:0;" title="Me dio risa (+50)" data-like="${escapeHtml(txt)}">👍</button>
+              <button type="button" class="jb-btn ${g.myLike === txt ? 'jb-btn-primary' : 'jb-btn-paper'}" style="width:52px;min-height:54px;padding:0;" title="Me dio risa (+50)" data-like="${escapeHtml(txt)}">👍</button>
             </div>
           `).join('')}
         </div>

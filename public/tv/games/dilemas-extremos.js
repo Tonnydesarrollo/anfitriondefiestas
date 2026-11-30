@@ -32,6 +32,17 @@ export function renderDilemasTv(g, { renderSharedPodiumOrResults }) {
             ${isReveal ? `<strong style="font-family:var(--font-display);font-size:1.85rem;color:#0369a1;">${pctA}%</strong>` : ''}
           </div>
           <p style="font-family:var(--font-display);font-size:1.45rem;margin-top:12px;line-height:1.2;">${escapeHtml(d.optionA || '')}</p>
+          ${isReveal ? `
+            <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:12px;">
+              ${(g.players || []).filter(p => p.choice === 'A').map(p => {
+                const c = resolveCast(p.avatar);
+                return `<span class="jb-pill" style="background:#fff;border-color:#0284c7;display:inline-flex;align-items:center;gap:5px;padding:3px 8px;">
+                  <span style="width:20px;height:20px;display:inline-flex;">${renderCastImg(c)}</span>
+                  ${escapeHtml(p.playerName || '')}
+                </span>`;
+              }).join('')}
+            </div>
+          ` : ''}
         </article>
 
         <article class="jb-card" style="padding:22px;background:#ffedd5;border-color:#ea580c;">
@@ -41,6 +52,17 @@ export function renderDilemasTv(g, { renderSharedPodiumOrResults }) {
             ${isReveal ? `<strong style="font-family:var(--font-display);font-size:1.85rem;color:#c2410c;">${pctB}%</strong>` : ''}
           </div>
           <p style="font-family:var(--font-display);font-size:1.45rem;margin-top:12px;line-height:1.2;">${escapeHtml(d.optionB || '')}</p>
+          ${isReveal ? `
+            <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:12px;">
+              ${(g.players || []).filter(p => p.choice === 'B').map(p => {
+                const c = resolveCast(p.avatar);
+                return `<span class="jb-pill" style="background:#fff;border-color:#ea580c;display:inline-flex;align-items:center;gap:5px;padding:3px 8px;">
+                  <span style="width:20px;height:20px;display:inline-flex;">${renderCastImg(c)}</span>
+                  ${escapeHtml(p.playerName || '')}
+                </span>`;
+              }).join('')}
+            </div>
+          ` : ''}
         </article>
       </div>
 

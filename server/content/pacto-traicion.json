@@ -1,15 +1,15 @@
 {
   "vaults": [
-    { "round": 1, "title": "Caja Chica del Camerino", "basePot": 800, "betrayBonus": 150, "mutualPenalty": 150, "flavor": "Primer apretón de manos. Si ambos cumplen, reparten limpio." },
-    { "round": 2, "title": "Maletín VIP en Efectivo", "basePot": 1200, "betrayBonus": 200, "mutualPenalty": 200, "flavor": "Sube la tentación: el primero en traicionar se lo queda todo." },
-    { "round": 3, "title": "Bóveda Blindada del Show", "basePot": 1600, "betrayBonus": 250, "mutualPenalty": 250, "flavor": "Aquí ya nadie cree en promesas bonitas." },
-    { "round": 4, "title": "El Gran Botín Final X2", "basePot": 2400, "betrayBonus": 400, "mutualPenalty": 350, "flavor": "¡Última bóveda! Una traición define al campeón de la noche." }
+    { "round": 1, "title": "Caja Chica del Camerino", "basePot": 800, "trapPenalty": 250, "flavor": "Pactar da +60% c/u. Blindar caza traidores (-250 al ladrón)." },
+    { "round": 2, "title": "Maletín VIP en Efectivo", "basePot": 1200, "trapPenalty": 300, "flavor": "Si ambos traicionan pierden puntos. ¿Te arriesgas o te blindas?" },
+    { "round": 3, "title": "Bóveda Blindada del Show", "basePot": 1600, "trapPenalty": 350, "flavor": "Un escudo bien puesto destruye la estrategia del ladrón." },
+    { "round": 4, "title": "El Gran Botín Final X2", "basePot": 2400, "trapPenalty": 450, "flavor": "¡Última bóveda! Pacto dorado, trampa o robo total." }
   ],
   "quickSignals": [
-    "🤝 Juro que hoy sí coopero",
-    "⚖️ 50/50 limpio y sin drama",
-    "😈 No te fíes ni de tu sombra",
-    "🧨 Si me traicionas caemos los dos",
-    "💎 Prometo palabra de honor"
+    "🤝 Hagamos Pacto Dorado (+60% c/u)",
+    "🛡️ Voy con Escudo por si acaso",
+    "🗡️ Hoy no perdono ni un punto",
+    "😇 Confía en mí esta ronda",
+    "💥 Si traicionas nos hundimos"
   ]
 }

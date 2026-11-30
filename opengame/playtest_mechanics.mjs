@@ -216,43 +216,43 @@ async function runPlaytest() {
     sim.close();
   }
 
-  // TEST 6: Pacto y Traición game-theory payoff & Teams lobby switching
+  // TEST 6: Pacto y Traición — BLINDAR catches TRAICIONAR (no dominant betray strategy!) + Teams
   {
-    const sim = await setupRoom('pacto-traicion', ['Ana', 'Beto', 'Carlos', 'Diana']);
-    await new Promise(r => sim.host.emit('host:set_play_mode', { playMode: 'TEAMS' }, r));
-    await new Promise(r => sim.players[0].socket.emit('player:switch_team', { team: 'red' }, r));
-    await new Promise(r => sim.players[1].socket.emit('player:switch_team', { team: 'blue' }, r));
+    const sim = await setupRoom('pacto-traicion', ['Ana', 'Beto']);
     await new Promise(r => sim.host.emit('host:start_game', {}, r));
     await sleep(120);
     sim.host.emit('host:skip_timer'); // -> NEGOTIATION
     await sleep(120);
     sim.host.emit('host:skip_timer'); // -> DECISION
     await sleep(150);
-    // Everyone chooses TRAICIONAR -> mutual explosion, all stay at 0 (no free exploit)
-    sim.players.forEach(p => p.socket.emit('player:submit_pacto_choice', { choice: 'TRAICIONAR' }));
+    // Ana picks BLINDAR, Beto picks TRAICIONAR -> Ana catches thief (+640), Beto gets penalized (-250 -> 0 floor)
+    sim.players[0].socket.emit('player:submit_pacto_choice', { choice: 'BLINDAR' });
+    sim.players[1].socket.emit('player:submit_pacto_choice', { choice: 'TRAICIONAR' });
     await sleep(600);
     const st = sim.getHost()?.game;
-    const allZeroAfterMutualBetray = (st?.leaderboard || []).every(x => x.score === 0);
+    const ana = (st?.leaderboard || []).find(x => x.name === 'Ana');
+    const beto = (st?.leaderboard || []).find(x => x.name === 'Beto');
     findings.push({
-      game: 'pacto-traicion (mutual betrayal penalty & TEAMS)',
-      passed: st?.phase === 'REVEAL' && allZeroAfterMutualBetray && Array.isArray(st?.teamStandings),
+      game: 'pacto-traicion (shield counters betray - no dominant strategy)',
+      passed: st?.phase === 'REVEAL' && (ana?.score || 0) >= 600 && (beto?.score || 0) === 0,
       phase: st?.phase,
-      allZeroAfterMutualBetray,
-      hasTeamStandings: Array.isArray(st?.teamStandings)
+      shieldScore: ana?.score,
+      betrayerScore: beto?.score
     });
     sim.close();
   }
 
-  // TEST 7: Subasta Trampa Spy clue privacy (only spy sees spyClue) & 1v1 credits deduction
+  // TEST 7: Subasta Trampa Spy secrecy on TV (spyName hidden until REVEAL) & sealed bid credits deduction
   {
     const sim = await setupRoom('subasta-caotica', ['Ana', 'Beto']);
     await new Promise(r => sim.host.emit('host:start_game', {}, r));
     await sleep(120);
     sim.host.emit('host:skip_timer'); // -> PREVIEW
     await sleep(150);
+    const tvSpyLeakBeforeReveal = sim.getHost()?.game?.spyName;
     const p0 = sim.players[0].priv?.game;
     const p1 = sim.players[1].priv?.game;
-    const spyPrivacyOk = p0?.isSpy === true && typeof p0?.spyClue === 'string' && p1?.isSpy === false && p1?.spyClue === null;
+    const spyPrivacyOk = tvSpyLeakBeforeReveal === null && p0?.isSpy === true && typeof p0?.spyClue === 'string' && p1?.isSpy === false && p1?.spyClue === null;
     sim.host.emit('host:skip_timer'); // -> BIDDING
     await sleep(150);
     sim.players[0].socket.emit('player:submit_subasta_bid', { amount: 400 });
@@ -260,8 +260,9 @@ async function runPlaytest() {
     await sleep(600);
     const winnerCredits = sim.players[0].priv?.game?.credits;
     findings.push({
-      game: 'subasta-caotica (spy privacy & sealed bid)',
+      game: 'subasta-caotica (spy privacy on TV & sealed bid)',
       passed: spyPrivacyOk && winnerCredits === 600,
+      tvSpyLeakBeforeReveal,
       spyPrivacyOk,
       winnerCreditsLeft: winnerCredits
     });

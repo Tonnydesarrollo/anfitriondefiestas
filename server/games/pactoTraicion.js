@@ -1,18 +1,47 @@
 /**
  * Game Module: Pacto y Traición (Anfitrión 3.0)
- * Split-or-Steal game theory showdown built natively for 1v1, Teams (Rojo vs Azul), and FFA.
+ * Balanced 3-card psychological matrix (PACTAR / BLINDAR / TRAICIONAR) with zero dominant strategy:
+ * - PACTAR vs PACTAR: +60% each (highest mutual payout)
+ * - TRAICIONAR vs PACTAR: Betrayer steals +100% of pot, Cooperator gets 0
+ * - BLINDAR vs TRAICIONAR: Shield catches thief (+80% pot to Shield, -trapPenalty to Thief!)
+ * - BLINDAR vs PACTAR: +25% Shield / +40% Cooperator
+ * - BLINDAR vs BLINDAR: +15% each
+ * - TRAICIONAR vs TRAICIONAR: Mutual explosion (-trapPenalty each)
  */
 
 import { BasePartyGame } from '../core/BasePartyGame.js';
 import { loadContent } from '../core/contentLoader.js';
 import { getTutorial, getMobileCTA } from '../rules/gameRulesConfig.js';
 
+function resolvePairwiseScore(myChoice, oppChoice, pot, trapPenalty) {
+  if (myChoice === 'PACTAR' && oppChoice === 'PACTAR') return Math.round(pot * 0.6);
+  if (myChoice === 'PACTAR' && oppChoice === 'BLINDAR') return Math.round(pot * 0.4);
+  if (myChoice === 'PACTAR' && oppChoice === 'TRAICIONAR') return 0;
+
+  if (myChoice === 'BLINDAR' && oppChoice === 'TRAICIONAR') return Math.round(pot * 0.8);
+  if (myChoice === 'BLINDAR' && oppChoice === 'PACTAR') return Math.round(pot * 0.25);
+  if (myChoice === 'BLINDAR' && oppChoice === 'BLINDAR') return Math.round(pot * 0.15);
+
+  if (myChoice === 'TRAICIONAR' && oppChoice === 'PACTAR') return pot;
+  if (myChoice === 'TRAICIONAR' && oppChoice === 'BLINDAR') return -trapPenalty;
+  if (myChoice === 'TRAICIONAR' && oppChoice === 'TRAICIONAR') return -trapPenalty;
+  return 0;
+}
+
+function normalizeChoice(raw) {
+  const clean = String(raw || '').toUpperCase().trim();
+  if (clean === 'COOPERAR' || clean === 'PACTAR') return 'PACTAR';
+  if (clean === 'BLINDAR' || clean === 'ESCUDO') return 'BLINDAR';
+  if (clean === 'TRAICIONAR') return 'TRAICIONAR';
+  return null;
+}
+
 export class PactoTraicionGame extends BasePartyGame {
   constructor(room, onStateChange = null, onTimerTick = null, customRounds = null) {
     super('pacto-traicion', 'Pacto y Traición', room, onStateChange, onTimerTick, customRounds || 4);
     this.vault = null;
-    this.pairs = []; // Array of { pairId, memberIds, pot, signals: Map, choices: Map, outcomeText, deltas: Map }
-    this.karmaStats = new Map(); // socketId -> { coop: 0, betray: 0 }
+    this.pairs = [];
+    this.karmaStats = new Map();
     this.aiCommentary = null;
   }
 
@@ -22,45 +51,46 @@ export class PactoTraicionGame extends BasePartyGame {
     this.karmaStats.clear();
     this.resetAllScores();
     for (const p of this.room.players.values()) {
-      this.karmaStats.set(p.id, { coop: 0, betray: 0 });
+      this.karmaStats.set(p.id, { pact: 0, shield: 0, betray: 0 });
     }
-    this.startHowToPlayPhase(() => this.startRound(), 12);
+    this.startHowToPlayPhase(() => this.startRound(), 14);
   }
 
   buildPairings(players) {
     const mode = this.getPlayMode();
-    const potBase = this.vault?.basePot || 1000;
-    const rawPairs = [];
+    const potBase = this.vault?.basePot || 800;
+    const rawGroups = [];
 
     if (mode === 'TEAMS') {
-      const reds = players.filter(p => (p.team || 'red') === 'red');
-      const blues = players.filter(p => p.team === 'blue');
+      const reds = players.filter(p => (p.team || 'red') === 'red').sort(() => Math.random() - 0.5);
+      const blues = players.filter(p => p.team === 'blue').sort(() => Math.random() - 0.5);
       if (reds.length > 0 && blues.length > 0) {
-        const count = Math.max(reds.length, blues.length);
-        for (let i = 0; i < count; i++) {
-          const r = reds[i % reds.length];
-          const b = blues[i % blues.length];
-          if (!rawPairs.some(pair => pair.includes(r.id) && pair.includes(b.id))) {
-            rawPairs.push([r.id, b.id]);
-          }
+        const minLen = Math.min(reds.length, blues.length);
+        for (let i = 0; i < minLen; i++) {
+          rawGroups.push([reds[i].id, blues[i].id]);
+        }
+        for (let j = minLen; j < reds.length; j++) {
+          rawGroups[j % rawGroups.length].push(reds[j].id);
+        }
+        for (let j = minLen; j < blues.length; j++) {
+          rawGroups[j % rawGroups.length].push(blues[j].id);
         }
       }
     }
 
-    if (rawPairs.length === 0) {
+    if (rawGroups.length === 0) {
       const shuffled = [...players].sort(() => Math.random() - 0.5);
       for (let i = 0; i < shuffled.length; i += 2) {
         if (i + 2 === shuffled.length - 1) {
-          // Odd player count: final table is a 3-way Pact Triangle so nobody sits out!
-          rawPairs.push([shuffled[i].id, shuffled[i + 1].id, shuffled[i + 2].id]);
+          rawGroups.push([shuffled[i].id, shuffled[i + 1].id, shuffled[i + 2].id]);
           break;
         } else if (shuffled[i + 1]) {
-          rawPairs.push([shuffled[i].id, shuffled[i + 1].id]);
+          rawGroups.push([shuffled[i].id, shuffled[i + 1].id]);
         }
       }
     }
 
-    return rawPairs.map((memberIds, idx) => ({
+    return rawGroups.map((memberIds, idx) => ({
       pairId: `mesa_${this.currentRound}_${idx}`,
       memberIds,
       pot: potBase,
@@ -82,9 +112,8 @@ export class PactoTraicionGame extends BasePartyGame {
       round: this.currentRound,
       title: `Bóveda Ronda ${this.currentRound}`,
       basePot: 800 + (this.currentRound - 1) * 400,
-      betrayBonus: 200,
-      mutualPenalty: 200,
-      flavor: '¿Reparten limpio o se traicionan?'
+      trapPenalty: 250 + (this.currentRound - 1) * 50,
+      flavor: 'Pactar da +60% c/u. Blindar caza al Traidor!'
     };
 
     const players = this.getConnectedPlayers();
@@ -112,16 +141,16 @@ export class PactoTraicionGame extends BasePartyGame {
   startDecisionPhase() {
     this.clearCountdown();
     this.phase = 'DECISION';
-    this.timer = 16;
+    this.timer = 18;
     this.notifyStateChange();
     this.startCountdown(this.timer, () => this.resolveDecisions());
   }
 
   submitChoice(socketId, choice) {
-    if (this.phase !== 'DECISION') return { success: false, error: 'Aún no es momento de votar pacto.' };
-    const clean = String(choice || '').toUpperCase();
-    if (clean !== 'COOPERAR' && clean !== 'TRAICIONAR') {
-      return { success: false, error: 'Elige COOPERAR o TRAICIONAR.' };
+    if (this.phase !== 'DECISION') return { success: false, error: 'Aún no es momento de elegir jugada.' };
+    const clean = normalizeChoice(choice);
+    if (!clean) {
+      return { success: false, error: 'Elige PACTAR, BLINDAR o TRAICIONAR.' };
     }
 
     for (const pair of this.pairs) {
@@ -143,66 +172,63 @@ export class PactoTraicionGame extends BasePartyGame {
   resolveDecisions() {
     this.clearCountdown();
     this.phase = 'REVEAL';
-    this.timer = 11;
+    this.timer = 12;
 
-    const betrayBonus = this.vault?.betrayBonus || 200;
-    const mutualPenalty = this.vault?.mutualPenalty || 200;
+    const trapPenalty = this.vault?.trapPenalty || 250;
     let totalBetrayals = 0;
+    let totalTrapsSprung = 0;
 
     for (const pair of this.pairs) {
       for (const id of pair.memberIds) {
-        if (!pair.choices.has(id)) pair.choices.set(id, 'COOPERAR');
-      }
-      const cooperators = pair.memberIds.filter(id => pair.choices.get(id) === 'COOPERAR');
-      const betrayers = pair.memberIds.filter(id => pair.choices.get(id) === 'TRAICIONAR');
-      totalBetrayals += betrayers.length;
-
-      for (const id of cooperators) {
-        const k = this.karmaStats.get(id) || { coop: 0, betray: 0 };
-        k.coop++;
-        this.karmaStats.set(id, k);
-      }
-      for (const id of betrayers) {
-        const k = this.karmaStats.get(id) || { coop: 0, betray: 0 };
-        k.betray++;
+        if (!pair.choices.has(id)) pair.choices.set(id, 'PACTAR');
+        const c = pair.choices.get(id);
+        const k = this.karmaStats.get(id) || { pact: 0, shield: 0, betray: 0 };
+        if (c === 'PACTAR') k.pact++;
+        else if (c === 'BLINDAR') k.shield++;
+        else { k.betray++; totalBetrayals++; }
         this.karmaStats.set(id, k);
       }
 
-      if (betrayers.length === 0) {
-        const share = Math.round(pair.pot / cooperators.length);
-        pair.outcomeText = `🤝 ¡PACTO CUMPLIDO! Reparten +${share} PTS cada uno.`;
-        for (const id of cooperators) {
-          pair.deltas.set(id, (pair.deltas.get(id) || 0) + share);
+      for (const id of pair.memberIds) {
+        const myChoice = pair.choices.get(id);
+        const opps = pair.memberIds.filter(oId => oId !== id);
+        let sumDelta = 0;
+        for (const oId of opps) {
+          const oppChoice = pair.choices.get(oId);
+          if (myChoice === 'BLINDAR' && oppChoice === 'TRAICIONAR') totalTrapsSprung++;
+          sumDelta += resolvePairwiseScore(myChoice, oppChoice, pair.pot, trapPenalty);
         }
-      } else if (cooperators.length === 0) {
-        pair.outcomeText = `💥 ¡TRAICIÓN MUTUA! Bóveda destruida (-${mutualPenalty} PTS).`;
-        for (const id of betrayers) {
-          pair.deltas.set(id, (pair.deltas.get(id) || 0) - mutualPenalty);
-        }
-      } else {
-        const stealEach = Math.round((pair.pot + betrayBonus) / betrayers.length);
-        pair.outcomeText = `🗡️ ¡PUÑALADA MAESTRA! Botín completo de +${stealEach} PTS.`;
-        for (const id of betrayers) {
-          pair.deltas.set(id, (pair.deltas.get(id) || 0) + stealEach);
-        }
-        for (const id of cooperators) {
-          pair.deltas.set(id, (pair.deltas.get(id) || 0) + 0);
-        }
-      }
+        const avgDelta = opps.length > 0 ? Math.round(sumDelta / opps.length) : 0;
+        pair.deltas.set(id, avgDelta);
 
-      // Apply per-pair delta once per player (in Teams mode if a player anchors 2 pairs, keep best or sum cleanly)
-      for (const [id, delta] of pair.deltas.entries()) {
         const p = this.room.players.get(id);
         if (p) {
-          p.score = Math.max(0, (p.score || 0) + delta);
-          p.lastRoundGain = (p.lastRoundGain || 0) + delta;
+          p.score = Math.max(0, (p.score || 0) + avgDelta);
+          p.lastRoundGain = avgDelta;
         }
+      }
+
+      const choicesArr = pair.memberIds.map(id => pair.choices.get(id));
+      if (choicesArr.every(c => c === 'PACTAR')) {
+        pair.outcomeText = `🤝 ¡PACTO DORADO! Confianza mutua: +${Math.round(pair.pot * 0.6)} PTS cada uno.`;
+      } else if (choicesArr.every(c => c === 'TRAICIONAR')) {
+        pair.outcomeText = `💥 ¡TRAICIÓN MUTUA! Nadie cobró y perdieron -${trapPenalty} PTS.`;
+      } else if (choicesArr.includes('BLINDAR') && choicesArr.includes('TRAICIONAR')) {
+        pair.outcomeText = `🛡️ ¡TRAIDOR CAZADO! El Escudo atrapó el puñal y dejó al ladrón en -${trapPenalty} PTS.`;
+      } else if (choicesArr.includes('TRAICIONAR')) {
+        pair.outcomeText = `🗡️ ¡PUÑALADA EXITOSA! El traidor se llevó el bote completo (+${pair.pot} PTS).`;
+      } else {
+        pair.outcomeText = `🛡️ ¡ESCUDO PRUDENTE! Hubo desconfianza, pero sin sangre.`;
       }
     }
 
-    this.aiCommentary = totalBetrayals === 0
-      ? '¡Qué sala tan decente! Todos cumplieron su palabra... por ahora.'
-      : `¡${totalBetrayals} puñaladas en vivo! La confianza ha muerto en este estudio.`;
+    if (totalTrapsSprung > 0) {
+      this.aiCommentary = '🛡️ ¡JUSTICIA EN VIVO! Un escudo cazó al traidor con las manos en la bóveda.';
+    } else if (totalBetrayals === 0) {
+      this.aiCommentary = '🤝 ¡Mesa limpia! La confianza mutua dejó ganancias máximas.';
+    } else {
+      this.aiCommentary = '🗡️ ¡Voló la traición por la sala! ¿Quién usará Escudo la próxima ronda?';
+    }
 
     this.notifyStateChange();
     this.startCountdown(this.timer, () => this.finishRound());
@@ -261,8 +287,8 @@ export class PactoTraicionGame extends BasePartyGame {
     const isReveal = ['REVEAL', 'RESULTS', 'PODIUM'].includes(this.phase);
     const db = loadContent('pacto-traicion');
     const leaderboard = this.buildLeaderboard(p => {
-      const k = this.karmaStats.get(p.id) || { coop: 0, betray: 0 };
-      return { coopCount: k.coop, betrayCount: k.betray };
+      const k = this.karmaStats.get(p.id) || { pact: 0, shield: 0, betray: 0 };
+      return { pactCount: k.pact, shieldCount: k.shield, betrayCount: k.betray };
     });
 
     const pairsPublic = this.pairs.map(pair => ({

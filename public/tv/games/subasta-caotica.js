@@ -14,7 +14,7 @@ export function renderSubastaTv(g, { renderSharedPodiumOrResults }) {
   return `
     <div style="display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;gap:14px;">
       <div class="game-banner-pill" style="background:#7c3aed;">
-        🔨 LOTE ${g.currentRound}/${g.totalRounds}${g.isDoublePoints ? ' • 🔥 DOBLE VALOR' : ''} • 🕵️ ESPÍA: ${escapeHtml(g.spyName || 'Alguien')}
+        🔨 LOTE ${g.currentRound}/${g.totalRounds}${g.isDoublePoints ? ' • 🔥 DOBLE VALOR' : ''} • ${isReveal && g.spyName ? `🕵️ EL ESPÍA ERA: ${escapeHtml(g.spyName)}` : '🕵️ ESPÍA SECRETO INFILTRADO'}
       </div>
 
       <article class="jb-card big-prompt-card" style="background:${isReveal && item.isTrap ? '#fee2e2' : '#fffdf7'};padding:26px 34px;text-align:center;max-width:760px;">

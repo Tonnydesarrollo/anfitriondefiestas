@@ -371,18 +371,17 @@ async function testAll7Games() {
     host.emit('host:skip_timer'); // NEGOTIATION -> DECISION
     await sleep(250);
 
-    // Players 0 & 2 cooperate; Players 1 & 3 betray (all pairs finish cleanly!)
-    players[0].socket.emit('player:submit_pacto_choice', { choice: 'COOPERAR' });
+    // Players 0 & 2 pick PACTAR; Players 1 & 3 pick TRAICIONAR (or BLINDAR counters TRAICIONAR!)
+    players[0].socket.emit('player:submit_pacto_choice', { choice: 'PACTAR' });
     players[1].socket.emit('player:submit_pacto_choice', { choice: 'TRAICIONAR' });
-    players[2].socket.emit('player:submit_pacto_choice', { choice: 'COOPERAR' });
+    players[2].socket.emit('player:submit_pacto_choice', { choice: 'BLINDAR' });
     players[3].socket.emit('player:submit_pacto_choice', { choice: 'TRAICIONAR' });
     await sleep(650);
 
     const hsRev = getHostState();
     if (hsRev?.game?.phase !== 'REVEAL') throw new Error(`FAIL: Pacto debió pasar a REVEAL, llegó ${hsRev?.game?.phase}`);
-    const totalBetrayersScore = (hsRev?.game?.leaderboard || []).filter(x => x.name === players[1].name || x.name === players[3].name).reduce((s, x) => s + x.score, 0);
-    const totalCoopScore = (hsRev?.game?.leaderboard || []).filter(x => x.name === players[0].name || x.name === players[2].name).reduce((s, x) => s + x.score, 0);
-    if (totalBetrayersScore <= totalCoopScore) throw new Error('FAIL: Traicionar a quien coopera debió robar todo el botín');
+    const p2Row = hsRev?.game?.leaderboard?.find(x => x.name === players[2].name);
+    if ((p2Row?.score || 0) <= 0) throw new Error('FAIL: Quien usó BLINDAR contra TRAICIONAR debió cazar al ladrón y sumar puntos');
     if (!hsRev?.game?.teamStandings || hsRev.game.teamStandings.length !== 2) throw new Error('FAIL: Pacto TEAMS debe emitir teamStandings');
 
     console.log('✅ Pacto y Traición (Equipos & Teoría de Juegos) verificado al 100%.');

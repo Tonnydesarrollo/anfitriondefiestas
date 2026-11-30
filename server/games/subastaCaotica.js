@@ -83,6 +83,7 @@ export class SubastaCaoticaGame extends BasePartyGame {
     const myCredits = this.credits.get(socketId) ?? 0;
     let amount = parseInt(rawAmount, 10);
     if (isNaN(amount)) amount = 0;
+    if (amount > 0 && myCredits >= 50 && amount < 50) amount = 50;
     amount = Math.max(0, Math.min(myCredits, amount));
 
     this.bids.set(socketId, { amount, timestamp: Date.now() });
@@ -121,11 +122,11 @@ export class SubastaCaoticaGame extends BasePartyGame {
         winner.lastRoundGain = ptsDelta;
       }
 
-      // Clever Spy bluff bonus: if Spy didn't buy a Trap and baited someone else into buying it!
+      // Clever Spy bluff bonus: ONLY awarded if Spy baited another rival into buying a Trap!
       if (this.currentItem?.isTrap && this.spySocketId && this.spySocketId !== winId) {
         const spy = this.room.players.get(this.spySocketId);
         if (spy) {
-          const spyBonus = 200 * mult;
+          const spyBonus = 250 * mult;
           spy.score = (spy.score || 0) + spyBonus;
           spy.lastRoundGain = spyBonus;
         }
@@ -135,14 +136,7 @@ export class SubastaCaoticaGame extends BasePartyGame {
         ? `¡BOOM! ${winner?.name || 'Alguien'} pagó $${winData.amount} por "${this.currentItem.name}" y perdió ${Math.abs(ptsDelta)} PTS.`
         : `¡Vendido a ${winner?.name || 'Alguien'} por $${winData.amount}! Se lleva ${ptsDelta} PTS limpios.`;
     } else {
-      if (this.currentItem?.isTrap && this.spySocketId) {
-        const spy = this.room.players.get(this.spySocketId);
-        if (spy) {
-          spy.score = (spy.score || 0) + 150;
-          spy.lastRoundGain = 150;
-        }
-      }
-      this.aiCommentary = `¡Nadie pujó! El lote "${this.currentItem?.name}" escondía ${this.currentItem?.value >= 0 ? `+${this.currentItem?.value}` : this.currentItem?.value} PTS.`;
+      this.aiCommentary = `¡Lote desierto! Nadie pujó por "${this.currentItem?.name}" (${this.currentItem?.value >= 0 ? `+${this.currentItem?.value}` : this.currentItem?.value} PTS).`;
     }
 
     // On Final Round, unspent coins convert into bonus vault points (25% rate)
@@ -228,7 +222,7 @@ export class SubastaCaoticaGame extends BasePartyGame {
       totalRounds: this.totalRounds,
       isDoublePoints: this.currentRound === this.totalRounds,
       timer: this.timer,
-      spyName: spyPlayer?.name || 'Espía',
+      spyName: isReveal ? (spyPlayer?.name || 'Espía') : null,
       item: {
         name: this.currentItem?.name,
         emoji: this.currentItem?.emoji || '💼',

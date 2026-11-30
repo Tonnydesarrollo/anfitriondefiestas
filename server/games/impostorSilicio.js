@@ -185,16 +185,21 @@ export class ImpostorSilicio extends BasePartyGame {
     }
 
     let topSuspectId = null;
-    let maxVotes = -1;
+    let maxVotes = 0;
+    let tieCount = 0;
     for (const [pId, count] of roundCounts.entries()) {
       if (count > maxVotes) {
         maxVotes = count;
         topSuspectId = pId;
+        tieCount = 1;
+      } else if (count === maxVotes && count > 0) {
+        tieCount++;
       }
     }
 
-    this.votedOutSocketId = topSuspectId;
-    const isImpostorCaught = topSuspectId === this.impostorSocketId;
+    // On a tied vote, nobody is randomly lynched: Impostor survives unless plurality convicts cleanly!
+    this.votedOutSocketId = tieCount === 1 ? topSuspectId : null;
+    const isImpostorCaught = Boolean(this.votedOutSocketId) && this.votedOutSocketId === this.impostorSocketId;
 
     this.phase = 'RESOLUTION';
     this.timer = 9;

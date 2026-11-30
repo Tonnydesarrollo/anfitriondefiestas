@@ -220,15 +220,15 @@ export const TUTORIALS_CONFIG = {
   'pacto-traicion': {
     gameId: 'pacto-traicion',
     title: 'Pacto y Traición',
-    tagline: '¿Divides el botín en paz o clavas el cuchillo por la espalda?',
-    durationSeconds: 12,
-    objective: 'Negocia en las mesas de pacto y elige en secreto: si ambos cooperan, reparten el bote. Si uno traiciona, se lo lleva todo.',
+    tagline: '¡Pacta en paz, blinda con escudo o traiciona antes de que te atrapen!',
+    durationSeconds: 14,
+    objective: 'Tres cartas sin jugada invencible: Pactar da premio dorado si ambos cumplen; Blindar atrapa y multa al traidor; Traicionar roba solo si el rival confió.',
     goldenRules: [
-      { number: 1, title: 'Negocia sin Piedad', description: 'Envía promesas (o amenazas) a tu rival antes de cerrar la bóveda.', icon: '🤝' },
-      { number: 2, title: 'Cooperar o Traicionar', description: 'Cooperar + Cooperar = 50/50. Traicionar a un confiado = ¡100% del botín más bono!', icon: '🗡️' },
-      { number: 3, title: 'Doble Traición = Ruina', description: 'Si ambos traicionan en la misma mesa, la bóveda explota y ambos pierden puntos.', icon: '💥' }
+      { number: 1, title: '🤝 Pactar = +60% Mutuo', description: 'Si ambos pactan ganan 60% del bote cada uno (el mejor premio limpio de la mesa).', icon: '🤝' },
+      { number: 2, title: '🛡️ Blindar Caza al Ladrón', description: 'Si tu rival traiciona y tú Blindas, le quitas el 80% del bote y él pierde puntos.', icon: '🛡️' },
+      { number: 3, title: '🗡️ Traicionar Es Alto Riesgo', description: 'Roba el 100% si el rival pactó, pero cae contra Escudo o doble traición.', icon: '🗡️' }
     ],
-    hostNarration: '¡Bienvenidos a Pacto y Traición! Aquí las promesas valen oro... hasta que alguien aprieta el botón de traicionar y se roba toda la bóveda.'
+    hostNarration: '¡Bienvenidos a Pacto y Traición! Pactar paga oro si confían, Traicionar roba al ingenuo, pero ¡cuidado! Quien elija Blindar cazará al traidor y le hará perder puntos!'
   },
 
   'subasta-caotica': {

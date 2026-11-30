@@ -1,15 +1,198 @@
 {
   "vaults": [
-    { "round": 1, "title": "Caja Chica del Camerino", "basePot": 800, "trapPenalty": 250, "flavor": "Pactar da +60% c/u. Blindar caza traidores (-250 al ladrón)." },
-    { "round": 2, "title": "Maletín VIP en Efectivo", "basePot": 1200, "trapPenalty": 300, "flavor": "Si ambos traicionan pierden puntos. ¿Te arriesgas o te blindas?" },
-    { "round": 3, "title": "Bóveda Blindada del Show", "basePot": 1600, "trapPenalty": 350, "flavor": "Un escudo bien puesto destruye la estrategia del ladrón." },
-    { "round": 4, "title": "El Gran Botín Final X2", "basePot": 2400, "trapPenalty": 450, "flavor": "¡Última bóveda! Pacto dorado, trampa o robo total." }
+    {
+      "round": 1,
+      "title": "Caja Chica del Camerino",
+      "basePot": 800,
+      "trapPenalty": 250,
+      "flavor": "Pactar da +500. Blindar caza ladrón (+450) o cuesta -200."
+    },
+    {
+      "round": 1,
+      "title": "Propina de la Mesa VIP",
+      "basePot": 800,
+      "trapPenalty": 250,
+      "flavor": "Primera bóveda de calentamiento: mide quién cumple su palabra."
+    },
+    {
+      "round": 1,
+      "title": "Fondo de Emergencia del Set",
+      "basePot": 800,
+      "trapPenalty": 250,
+      "flavor": "Traicionar roba +700 al confiado, pero cae -250 contra Escudo."
+    },
+    {
+      "round": 1,
+      "title": "Alcancia de Porcelana",
+      "basePot": 800,
+      "trapPenalty": 250,
+      "flavor": "¿Pacto honesto desde el arranque o puñalada temprana?"
+    },
+    {
+      "round": 1,
+      "title": "Sobres del Productor",
+      "basePot": 800,
+      "trapPenalty": 250,
+      "flavor": "Pacto vence al Escudo; Escudo vence al Traidor."
+    },
+    {
+      "round": 1,
+      "title": "Botín del Pasillo",
+      "basePot": 800,
+      "trapPenalty": 250,
+      "flavor": "Nadie tiene ventaja gratis: lee los ojos de tu mesa."
+    },
+    {
+      "round": 2,
+      "title": "Maletín VIP en Efectivo",
+      "basePot": 1200,
+      "trapPenalty": 375,
+      "flavor": "El bote sube a 1,200 PTS. Los rencores de ronda 1 pesan aquí."
+    },
+    {
+      "round": 2,
+      "title": "Bóveda del Casino Clandestino",
+      "basePot": 1200,
+      "trapPenalty": 375,
+      "flavor": "Doble traición hunde a ambos (-450). ¿Se atreven?"
+    },
+    {
+      "round": 2,
+      "title": "Caja de Seguridad Turquesa",
+      "basePot": 1200,
+      "trapPenalty": 375,
+      "flavor": "Si sospechas venganza por antes, el Escudo cobra +675."
+    },
+    {
+      "round": 2,
+      "title": "Maleta de Lingotes Ligeros",
+      "basePot": 1200,
+      "trapPenalty": 375,
+      "flavor": "Pactar suma +750 seguros frente a Pacto o Escudo."
+    },
+    {
+      "round": 2,
+      "title": "Estuche del Banquero",
+      "basePot": 1200,
+      "trapPenalty": 375,
+      "flavor": "Una señal falsa en negociación vale oro puro."
+    },
+    {
+      "round": 2,
+      "title": "Tesoro del Camerino 7",
+      "basePot": 1200,
+      "trapPenalty": 375,
+      "flavor": "Quien traiciona gana +1,050... si no choca con Escudo."
+    },
+    {
+      "round": 3,
+      "title": "Bóveda Blindada del Show",
+      "basePot": 1600,
+      "trapPenalty": 500,
+      "flavor": "1,600 PTS en juego: un Escudo bien puesto voltea la tabla."
+    },
+    {
+      "round": 3,
+      "title": "Cámara Subterránea Oro",
+      "basePot": 1600,
+      "trapPenalty": 500,
+      "flavor": "Traicionar roba +1,400 al ingenuo, pero cuesta -500 si te cazan."
+    },
+    {
+      "round": 3,
+      "title": "Reserva Federal del Salón",
+      "basePot": 1600,
+      "trapPenalty": 500,
+      "flavor": "El líder suele ser objetivo obvio: ¿pondrán Escudo o Pacto?"
+    },
+    {
+      "round": 3,
+      "title": "Cofre Imperial Sellado",
+      "basePot": 1600,
+      "trapPenalty": 500,
+      "flavor": "Pactar paga +1,000 limpios cuando hay calma."
+    },
+    {
+      "round": 3,
+      "title": "Caja Fuerte de Titanio",
+      "basePot": 1600,
+      "trapPenalty": 500,
+      "flavor": "Un paso en falso cuesta caro en recta previa a la final."
+    },
+    {
+      "round": 3,
+      "title": "Búnker de la Producción",
+      "basePot": 1600,
+      "trapPenalty": 500,
+      "flavor": "Las sonrisas de tu rival probablemente esconden una daga."
+    },
+    {
+      "round": 4,
+      "title": "El Gran Botín Final X2",
+      "basePot": 2400,
+      "trapPenalty": 750,
+      "flavor": "¡Última bóveda de 2,400 PTS! Un robo (+2,100) decide el podio."
+    },
+    {
+      "round": 4,
+      "title": "Mega Bóveda Suprema",
+      "basePot": 2400,
+      "trapPenalty": 750,
+      "flavor": "Todo se define aquí: +1,500 en Pacto o caza final con Escudo."
+    },
+    {
+      "round": 4,
+      "title": "El Banco Central de la Fiesta",
+      "basePot": 2400,
+      "trapPenalty": 750,
+      "flavor": "Nadie perdonará una traición en la última carta."
+    },
+    {
+      "round": 4,
+      "title": "La Corona del Anfitrión",
+      "basePot": 2400,
+      "trapPenalty": 750,
+      "flavor": "2,400 PTS en juego: la gloria espera al mejor psicólogo."
+    },
+    {
+      "round": 4,
+      "title": "Caja Madre Final",
+      "basePot": 2400,
+      "trapPenalty": 750,
+      "flavor": "¿Confianza ciega de despedida o guerra nuclear?"
+    },
+    {
+      "round": 4,
+      "title": "Último Tren al Podio",
+      "basePot": 2400,
+      "trapPenalty": 750,
+      "flavor": "Escudo paga +1,350 si cazas al ladrón desesperado."
+    }
   ],
   "quickSignals": [
-    "🤝 Hagamos Pacto Dorado (+60% c/u)",
+    "🤝 Hagamos Pacto (+62.5% cada uno)",
     "🛡️ Voy con Escudo por si acaso",
     "🗡️ Hoy no perdono ni un punto",
     "😇 Confía en mí esta ronda",
-    "💥 Si traicionas nos hundimos"
+    "💥 Si traicionas nos hundimos",
+    "👀 Te estoy leyendo la cara",
+    "🤝 Palabra de honor, cero cuchillos",
+    "🔥 Al que va ganando hay que tumbarlo",
+    "🧠 Sé exactamente qué carta vas a tirar",
+    "💸 Necesito puntos urgentes, pactemos",
+    "🥶 Tengo cara de póker invencible",
+    "🚨 Alerta de ladrón en la mesa",
+    "🤝 Vamos juntos hasta la final",
+    "😈 Esta es mi ronda de villano",
+    "🛡️ No pienso regalar mi bóveda",
+    "🎲 Que decida el caos absoluto",
+    "😂 Aunque me traiciones me da risa",
+    "🤫 No digas nada, solo pacta",
+    "🏆 Aquí vengo por el primer lugar",
+    "💀 Doble traición sería poesía pura",
+    "🤝 Firmemos paz por esta ronda",
+    "🗡️ Cuidado con lo que firmas",
+    "🕵️ Vi cómo dudaste al mirarme",
+    "⚖️ Equilibrio perfecto... o caos"
   ]
 }

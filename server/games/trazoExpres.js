@@ -44,7 +44,7 @@ export class TrazoExpresGame extends BasePartyGame {
     let pool = (content.prompts || []).filter(p => (p.audiences || []).includes(audience));
     if (pool.length === 0) pool = content.prompts || [];
 
-    const [picked] = drawUnusedItems(pool, this.usedPromptKeys, 1, p => p.word);
+    const [picked] = drawUnusedItems(pool, this.usedPromptKeys, 1, p => p.word, this.getRoomContentHistory(), this.id);
     this.currentPrompt = picked || { word: 'Gato con sombrero', category: 'Animales', decoys: ['Perro', 'Zorro', 'Ratón'] };
 
     const players = this.getConnectedPlayers();

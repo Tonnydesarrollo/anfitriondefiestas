@@ -51,7 +51,7 @@ export class SubastaCaoticaGame extends BasePartyGame {
     let pool = (db.items || []).filter(i => (i.audiences || []).includes(audience));
     if (pool.length === 0) pool = db.items || [];
 
-    const [picked] = drawUnusedItems(pool, this.usedItemKeys, 1, item => item.name);
+    const [picked] = drawUnusedItems(pool, this.usedItemKeys, 1, item => item.name, this.getRoomContentHistory(), this.id);
     this.currentItem = picked || {
       name: 'Cofre del Anfitrión',
       emoji: '💼',

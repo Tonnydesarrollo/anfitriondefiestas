@@ -10,7 +10,7 @@
  */
 
 import { BasePartyGame } from '../core/BasePartyGame.js';
-import { loadContent } from '../core/contentLoader.js';
+import { loadContent, drawUnusedItems } from '../core/contentLoader.js';
 import { getTutorial, getMobileCTA } from '../rules/gameRulesConfig.js';
 
 function resolvePairwiseScore(myChoice, oppChoice, pot) {
@@ -55,6 +55,9 @@ export class PactoTraicionGame extends BasePartyGame {
   constructor(room, onStateChange = null, onTimerTick = null, customRounds = null) {
     super('pacto-traicion', 'Pacto y Traición', room, onStateChange, onTimerTick, customRounds || 4);
     this.vault = null;
+    this.roundSignals = [];
+    this.usedVaultKeys = new Set();
+    this.usedSignalKeys = new Set();
     this.pairs = [];
     this.karmaStats = new Map();
     this.aiCommentary = null;
@@ -64,6 +67,8 @@ export class PactoTraicionGame extends BasePartyGame {
     this.room.status = 'IN_GAME';
     this.currentRound = 1;
     this.karmaStats.clear();
+    this.usedVaultKeys.clear();
+    this.usedSignalKeys.clear();
     this.resetAllScores();
     // Starting vault fund prevents Round-1 zero-floor shielding from absorbing Blindar costs
     for (const p of this.room.players.values()) {
@@ -124,14 +129,24 @@ export class PactoTraicionGame extends BasePartyGame {
     this.resetRoundGains();
 
     const db = loadContent('pacto-traicion');
-    const vaults = db.vaults || [];
-    this.vault = vaults[Math.min(this.currentRound - 1, Math.max(0, vaults.length - 1))] || {
+    const allVaults = db.vaults || [];
+    const tierVaults = allVaults.filter(v => v.round === Math.min(4, this.currentRound));
+    const [pickedVault] = drawUnusedItems(
+      tierVaults.length > 0 ? tierVaults : allVaults,
+      this.usedVaultKeys,
+      1,
+      v => v.title,
+      this.getRoomContentHistory(),
+      'pacto-traicion-vaults'
+    );
+    this.vault = pickedVault || {
       round: this.currentRound,
       title: `Bóveda Ronda ${this.currentRound}`,
       basePot: 800 + (this.currentRound - 1) * 400,
       trapPenalty: 250 + (this.currentRound - 1) * 50,
-      flavor: 'Pactar da +60% c/u. Blindar caza al Traidor!'
+      flavor: 'Pactar da +62.5%. Blindar caza al Traidor.'
     };
+    this.roundSignals = drawUnusedItems(db.quickSignals || [], this.usedSignalKeys, 5, s => s, null, 'pacto-traicion-signals');
 
     const players = this.getConnectedPlayers();
     this.pairs = this.buildPairings(players);
@@ -350,7 +365,7 @@ export class PactoTraicionGame extends BasePartyGame {
       isDoublePoints: this.currentRound === this.totalRounds,
       timer: this.timer,
       vault: this.vault,
-      quickSignals: db.quickSignals || [],
+      quickSignals: this.roundSignals,
       pairs: pairsPublic,
       aiCommentary: this.aiCommentary,
       leaderboard,
@@ -375,7 +390,7 @@ export class PactoTraicionGame extends BasePartyGame {
       totalRounds: this.totalRounds,
       timer: this.timer,
       vault: this.vault,
-      quickSignals: db.quickSignals || [],
+      quickSignals: this.roundSignals,
       opponents,
       mySignal: myPair?.signals.get(socketId) || null,
       hasDecided: Boolean(myChoice),

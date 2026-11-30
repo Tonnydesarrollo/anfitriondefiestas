@@ -55,7 +55,7 @@ export class TelepatiaFiestaGame extends BasePartyGame {
     let pool = (content.prompts || []).filter(q => q.audiences.includes(audience) || q.audiences.includes('familia'));
     if (pool.length === 0) pool = content.prompts || [];
 
-    const [randomItem] = drawUnusedItems(pool, this.usedPromptKeys, 1, q => q.topic);
+    const [randomItem] = drawUnusedItems(pool, this.usedPromptKeys, 1, q => q.topic, this.getRoomContentHistory(), this.id);
     this.currentPrompt = randomItem;
 
     const players = this.getConnectedPlayers();

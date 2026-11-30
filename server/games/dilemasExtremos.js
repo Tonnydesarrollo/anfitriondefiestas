@@ -45,7 +45,7 @@ export class DilemasExtremos extends BasePartyGame {
     const db = loadContent('dilemas-extremos');
     const audience = this.room.audience || 'familia';
     const pool = db[audience] || db.familia || [];
-    const [picked] = drawUnusedItems(pool, this.usedDilemmaKeys, 1, d => d.id || d.question);
+    const [picked] = drawUnusedItems(pool, this.usedDilemmaKeys, 1, d => d.id || d.question, this.getRoomContentHistory(), this.id);
     this.currentDilemma = picked;
 
     // Final Round triggers "Silla Caliente": predict what ONE spotlight player picks!

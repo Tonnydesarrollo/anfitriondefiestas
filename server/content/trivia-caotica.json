@@ -214,6 +214,1319 @@
         "cerebritos",
         "parejas"
       ]
+    },
+    {
+      "category": "Naturaleza Extraña",
+      "question": "¿De qué color es en realidad la piel de un oso polar debajo de su pelaje blanco?",
+      "options": [
+        "Negra",
+        "Rosada",
+        "Blanca pálida",
+        "Gris azulado"
+      ],
+      "correctIndex": 0,
+      "explanation": "Su piel es completamente negra para absorber mejor el calor solar, mientras sus pelos huecos reflejan la luz blanca.",
+      "audiences": [
+        "familia",
+        "cerebritos",
+        "amigos"
+      ]
+    },
+    {
+      "category": "Naturaleza Extraña",
+      "question": "¿Cuántos corazones tiene un pulpo común?",
+      "options": [
+        "Tres corazones",
+        "Un corazón gigante",
+        "Cinco corazones",
+        "Ninguno, bombea por branquias"
+      ],
+      "correctIndex": 0,
+      "explanation": "Dos corazones bombean sangre a las branquias y el tercero la impulsa al resto del cuerpo (y se detiene al nadar).",
+      "audiences": [
+        "familia",
+        "cerebritos"
+      ]
+    },
+    {
+      "category": "Naturaleza Extraña",
+      "question": "¿Qué animal duerme frecuentemente flotando en el agua mientras se toma de la mano con otro para no separarse?",
+      "options": [
+        "La nutria marina",
+        "El manatí",
+        "El castor canadiense",
+        "La foca leopardo"
+      ],
+      "correctIndex": 0,
+      "explanation": "Las nutrias marinas entrelazan sus patas delanteras al dormir para que la corriente no las separe.",
+      "audiences": [
+        "familia",
+        "parejas"
+      ]
+    },
+    {
+      "category": "Naturaleza Extraña",
+      "question": "¿Qué sonido NO pueden hacer los gatos entre sí de forma natural cuando son adultos?",
+      "options": [
+        "Maullar (lo reservan casi solo para humanos)",
+        "Ronronear",
+        "Bufar",
+        "Gruñir"
+      ],
+      "correctIndex": 0,
+      "explanation": "Los gatos adultos casi nunca se maúllan entre ellos; desarrollaron el maullido como lenguaje exclusivo para manipular humanos.",
+      "audiences": [
+        "familia",
+        "amigos",
+        "parejas"
+      ]
+    },
+    {
+      "category": "Naturaleza Extraña",
+      "question": "¿Cuál es el único mamífero capaz de mantener un vuelo sostenido verdadero?",
+      "options": [
+        "El murciélago",
+        "La ardilla voladora",
+        "El lémur volador",
+        "El petauro del azúcar"
+      ],
+      "correctIndex": 0,
+      "explanation": "Las ardillas voladoras y petauros solo planean; únicamente los murciélagos vuelan activamente.",
+      "audiences": [
+        "familia",
+        "cerebritos"
+      ]
+    },
+    {
+      "category": "Naturaleza Extraña",
+      "question": "¿Qué porcentaje aproximado del ADN comparte un ser humano con un plátano?",
+      "options": [
+        "Alrededor del 50% a 60%",
+        "Menos del 1%",
+        "El 12%",
+        "El 98%"
+      ],
+      "correctIndex": 0,
+      "explanation": "Gran parte de la maquinaria celular básica (replicación y metabolismo) es común a casi todos los eucariotas.",
+      "audiences": [
+        "cerebritos",
+        "amigos",
+        "familia"
+      ]
+    },
+    {
+      "category": "Naturaleza Extraña",
+      "question": "¿Con qué parte del cuerpo saborean principalmente las mariposas?",
+      "options": [
+        "Con las patas",
+        "Con las antenas",
+        "Con las alas",
+        "Con los ojos compuestos"
+      ],
+      "correctIndex": 0,
+      "explanation": "Tienen quimiorreceptores en sus patas que les indican al instante si una hoja o flor sirve para comer o poner huevos.",
+      "audiences": [
+        "familia",
+        "cerebritos"
+      ]
+    },
+    {
+      "category": "Naturaleza Extraña",
+      "question": "¿Cuál de estas frutas es botánicamente una baya verdadera, mientras la fresa NO lo es?",
+      "options": [
+        "El plátano",
+        "La frambuesa",
+        "La zarzamora",
+        "La manzana"
+      ],
+      "correctIndex": 0,
+      "explanation": "Botánicamente, el plátano, la sandía y el aguacate son bayas; la fresa es un fruto agregado.",
+      "audiences": [
+        "cerebritos",
+        "amigos"
+      ]
+    },
+    {
+      "category": "Historia Curiosa",
+      "question": "¿Qué famoso conquistador fue atacado y obligado a retirarse por una multitud de conejos domésticos?",
+      "options": [
+        "Napoleón Bonaparte",
+        "Julio César",
+        "Alejandro Magno",
+        "Hernán Cortés"
+      ],
+      "correctIndex": 0,
+      "explanation": "En 1807 su jefe de gabinete soltó cientos de conejos domesticados para una cacería; en vez de huir, corrieron hacia Napoleón buscando comida.",
+      "audiences": [
+        "familia",
+        "cerebritos",
+        "amigos"
+      ]
+    },
+    {
+      "category": "Historia Curiosa",
+      "question": "¿Qué alimento nunca se echa a perder si se guarda sellado y se ha hallado comestible en tumbas egipcias de 3,000 años?",
+      "options": [
+        "La miel natural",
+        "El arroz blanco",
+        "El aceite de oliva",
+        "La mantequilla clarificada"
+      ],
+      "correctIndex": 0,
+      "explanation": "Su baja humedad y pH ácido impiden que proliferen bacterias o hongos por milenios.",
+      "audiences": [
+        "familia",
+        "cerebritos"
+      ]
+    },
+    {
+      "category": "Historia Curiosa",
+      "question": "¿Quién fue nombrado cónsul honorario (o propuesto seriamente) de Roma por el emperador Calígula?",
+      "options": [
+        "Su caballo Incitatus",
+        "Su perro lebrel",
+        "Un gladiador mudo",
+        "Su barbero favorito"
+      ],
+      "correctIndex": 0,
+      "explanation": "Calígula le construyó establos de mármol a Incitatus y planeó nombrarlo cónsul para humillar al Senado romano.",
+      "audiences": [
+        "cerebritos",
+        "amigos"
+      ]
+    },
+    {
+      "category": "Historia Curiosa",
+      "question": "¿Qué bebida gaseosa nació originalmente como jarabe farmacéutico inventado por John Pemberton en 1886?",
+      "options": [
+        "Coca-Cola",
+        "Sprite",
+        "Fanta",
+        "7-Up"
+      ],
+      "correctIndex": 0,
+      "explanation": "Pemberton formuló Coca-Cola en Atlanta como tónico medicinal para el dolor de cabeza y el cansancio.",
+      "audiences": [
+        "familia",
+        "amigos",
+        "cerebritos"
+      ]
+    },
+    {
+      "category": "Historia Curiosa",
+      "question": "¿Qué civilización mesoamericana usaba granos de cacao literalmente como moneda de intercambio?",
+      "options": [
+        "Aztecas y Mayas",
+        "Incas",
+        "Olmecas únicamente",
+        "Mapuches"
+      ],
+      "correctIndex": 0,
+      "explanation": "Un conejo valía alrededor de 10 granos de cacao y existían incluso falsificadores que rellenaban cáscaras con barro.",
+      "audiences": [
+        "familia",
+        "cerebritos"
+      ]
+    },
+    {
+      "category": "Historia Curiosa",
+      "question": "¿Qué estructura famosa de París crece hasta 15 centímetros cada verano debido a la dilatación térmica?",
+      "options": [
+        "La Torre Eiffel",
+        "El Arco del Triunfo",
+        "La Catedral de Notre Dame",
+        "La Pirámide del Louvre"
+      ],
+      "correctIndex": 0,
+      "explanation": "El hierro forjado de la Torre Eiffel se expande con el calor del verano haciendo que su cima suba unos centímetros.",
+      "audiences": [
+        "familia",
+        "cerebritos",
+        "parejas"
+      ]
+    },
+    {
+      "category": "Inventos Ridículos",
+      "question": "¿Para qué fue inventado originalmente el plástico de burbujas (Bubble Wrap) en 1957?",
+      "options": [
+        "Como papel tapiz texturizado de pared",
+        "Para aislar naves espaciales",
+        "Como colchón inflable de camping",
+        "Para amortiguar huevos en granjas"
+      ],
+      "correctIndex": 0,
+      "explanation": "Alfred Fielding y Marc Chavannes intentaron venderlo como papel tapiz moderno lavable; tras fracasar lo vendieron como empaque protector.",
+      "audiences": [
+        "familia",
+        "amigos",
+        "cerebritos"
+      ]
+    },
+    {
+      "category": "Inventos Ridículos",
+      "question": "¿Qué empresa global de llantas otorga las famosas 'Estrellas Michelin' a los mejores restaurantes del mundo?",
+      "options": [
+        "La fabricante de neumáticos Michelin",
+        "Una editorial francesa de vinos",
+        "Un hotel suizo del siglo XIX",
+        "Una cadena de cafeterías"
+      ],
+      "correctIndex": 0,
+      "explanation": "En 1900 los hermanos Michelin publicaron una guía con restaurantes y hoteles para animar a los conductores a gastar más sus llantas viajando.",
+      "audiences": [
+        "familia",
+        "amigos",
+        "cerebritos"
+      ]
+    },
+    {
+      "category": "Inventos Ridículos",
+      "question": "¿Qué juguete clásico nació cuando el ingeniero Richard James notó caer de su escritorio un resorte de torsión?",
+      "options": [
+        "El resorte Slinky",
+        "El Yo-Yo",
+        "El Frisbee",
+        "La plastilina Play-Doh"
+      ],
+      "correctIndex": 0,
+      "explanation": "En 1943 diseñaba resortes estabilizadores para instrumentos navales cuando vio uno 'caminar' por unos libros.",
+      "audiences": [
+        "familia",
+        "cerebritos"
+      ]
+    },
+    {
+      "category": "Inventos Ridículos",
+      "question": "¿Para qué se vendía originalmente la plastilina Play-Doh en los años 1930?",
+      "options": [
+        "Para limpiar hollín de carbón del papel tapiz",
+        "Como masilla para reparar barcos",
+        "Como goma de mascar sin azúcar",
+        "Como cera para zapatos"
+      ],
+      "correctIndex": 0,
+      "explanation": "Cuando las casas dejaron el carbón por gas natural, la empresa estuvo a punto de quebrar hasta que una maestra la usó en clase con niños.",
+      "audiences": [
+        "familia",
+        "amigos",
+        "cerebritos"
+      ]
+    },
+    {
+      "category": "Inventos Locos",
+      "question": "¿Qué médico inventó el algodón de azúcar en 1897 junto a un fabricante de dulces?",
+      "options": [
+        "Un dentista (William Morrison)",
+        "Un cirujano plástico",
+        "Un veterinario",
+        "Un oftalmólogo"
+      ],
+      "correctIndex": 0,
+      "explanation": "Irónicamente, el dentista William Morrison patentó la máquina de algodón de azúcar junto a John C. Wharton.",
+      "audiences": [
+        "familia",
+        "amigos"
+      ]
+    },
+    {
+      "category": "Inventos Locos",
+      "question": "¿Qué prenda usaban originalmente los soldados y hombres aristócratas europeos antes de asociarse a la moda femenina?",
+      "options": [
+        "Zapatos de tacón alto",
+        "Minifaldas escocesas sin duda",
+        "Medias de nylon",
+        "Corsés modernos"
+      ],
+      "correctIndex": 0,
+      "explanation": "En el siglo XVI los jinetes persas usaban tacones para sujetarse mejor en los estribos al disparar arcos; Europa lo adoptó como símbolo de poder masculino.",
+      "audiences": [
+        "amigos",
+        "parejas",
+        "cerebritos"
+      ]
+    },
+    {
+      "category": "Cultura Pop",
+      "question": "¿De qué color era originalmente el vestido o traje de Santa Claus antes de popularizarse el rojo moderno?",
+      "options": [
+        "Verde o marrón en distintas ilustraciones antiguas",
+        "Amarillo neón",
+        "Negro azabache",
+        "Morado imperial"
+      ],
+      "correctIndex": 0,
+      "explanation": "Aunque el rojo ya existía en postales del siglo XIX, en varias tradiciones europeas vestía túnicas verdes o cafés antes de la estandarización publicitaria.",
+      "audiences": [
+        "familia",
+        "amigos"
+      ]
+    },
+    {
+      "category": "Cultura Pop",
+      "question": "¿Cuál es el videojuego más vendido de toda la historia con más de 300 millones de copias?",
+      "options": [
+        "Minecraft",
+        "Grand Theft Auto V",
+        "Tetris (móvil clásico aparte)",
+        "Super Mario Bros"
+      ],
+      "correctIndex": 0,
+      "explanation": "Minecraft superó los 300 millones de copias vendidas en todas las plataformas.",
+      "audiences": [
+        "familia",
+        "amigos",
+        "cerebritos"
+      ]
+    },
+    {
+      "category": "Cultura Pop",
+      "question": "¿Cuántos minutos dura en total la canción más exitosa que menos letra tiene en Billboard? Bueno: ¿qué palabra aparece más veces en los títulos de canciones #1?",
+      "options": [
+        "Love (Amor)",
+        "Baby",
+        "Night",
+        "Dance"
+      ],
+      "correctIndex": 0,
+      "explanation": "'Love' domina históricamente los títulos de éxitos #1 en listas globales.",
+      "audiences": [
+        "parejas",
+        "familia",
+        "amigos"
+      ]
+    },
+    {
+      "category": "Cultura Pop",
+      "question": "¿Por qué Mickey Mouse y muchos personajes de caricatura clásica usan guantes blancos?",
+      "options": [
+        "Para que se distinguieran sus manos sobre cuerpos negros en pantallas en blanco y negro",
+        "Porque Walt Disney tenía fobia a los dedos",
+        "Para ahorrar tinta roja",
+        "Por una ley sindical de animadores"
+      ],
+      "correctIndex": 0,
+      "explanation": "Sin guantes blancos, las manos negras de Mickey desaparecían al cruzar frente a su torso oscuro.",
+      "audiences": [
+        "familia",
+        "cerebritos"
+      ]
+    },
+    {
+      "category": "Cultura Pop",
+      "question": "¿Qué famoso monstruo del cine originalmente NO se llama 'Frankenstein' en la novela de Mary Shelley?",
+      "options": [
+        "El monstruo no tiene nombre; Frankenstein es su creador Víctor",
+        "Se llama Igor",
+        "Se llama Boris",
+        "Se llama Adam desde el título"
+      ],
+      "correctIndex": 0,
+      "explanation": "Víctor Frankenstein es el científico; su creación simplemente es referida como 'la criatura' o 'el monstruo'.",
+      "audiences": [
+        "familia",
+        "cerebritos",
+        "amigos"
+      ]
+    },
+    {
+      "category": "Ciencia Bizarra",
+      "question": "¿Por qué cambia la voz volviéndose aguda cuando respiras un poco de helio?",
+      "options": [
+        "El sonido viaja casi tres veces más rápido en el helio cambiando la resonancia",
+        "El helio encoge tus cuerdas vocales temporalmente",
+        "Congela la garganta por dentro",
+        "Engaña al oído del receptor por densidad"
+      ],
+      "correctIndex": 0,
+      "explanation": "Tus cuerdas vibran igual, pero la menor densidad del helio eleva la velocidad del sonido y resalta frecuencias altas en la cavidad vocal.",
+      "audiences": [
+        "cerebritos",
+        "familia",
+        "amigos"
+      ]
+    },
+    {
+      "category": "Ciencia Bizarra",
+      "question": "¿Qué porcentaje del universo observable está compuesto por materia ordinaria visible (átomos como tú y estrellas)?",
+      "options": [
+        "Apenas alrededor del 5%",
+        "Más del 85%",
+        "Exactamente el 50%",
+        "Un 35%"
+      ],
+      "correctIndex": 0,
+      "explanation": "El ~95% restante corresponde a energía oscura (~68%) y materia oscura (~27%).",
+      "audiences": [
+        "cerebritos"
+      ]
+    },
+    {
+      "category": "Ciencia Bizarra",
+      "question": "¿Qué objeto cotidiano tiene aproximadamente la misma temperatura superficial que la lava? Ninguno, ¿pero qué cae en lluvia en Neptuno y Urano según simulaciones?",
+      "options": [
+        "Diamantes líquidos o sólidos",
+        "Gotas de oro fundido",
+        "Lluvia de mercurio verde",
+        "Granizo de sal pura"
+      ],
+      "correctIndex": 0,
+      "explanation": "Las presiones extremas en los gigantes helados descomponen el metano formando lluvia de diamantes.",
+      "audiences": [
+        "cerebritos",
+        "familia"
+      ]
+    },
+    {
+      "category": "Ciencia Bizarra",
+      "question": "¿Cuánto tarda aproximadamente la luz del Sol en viajar desde su superficie hasta la Tierra?",
+      "options": [
+        "Unos 8 minutos y 20 segundos",
+        "Menos de 1 segundo",
+        "2 horas exactas",
+        "3 días terrestres"
+      ],
+      "correctIndex": 0,
+      "explanation": "A 300,000 km/s, la luz recorre los 150 millones de kilómetros en ~8 minutos y 20 segundos.",
+      "audiences": [
+        "familia",
+        "cerebritos"
+      ]
+    },
+    {
+      "category": "Ciencia Bizarra",
+      "question": "¿Cuál es la única letra del abecedario que NO aparece en ningún símbolo ni nombre oficial en inglés de la tabla periódica (y en español)? Bueno, ¿qué letra NO aparece en ningún símbolo químico oficial?",
+      "options": [
+        "La J (ningún símbolo químico actual tiene J)",
+        "La X",
+        "La K",
+        "La Q"
+      ],
+      "correctIndex": 0,
+      "explanation": "Ningún elemento químico oficial de la IUPAC tiene la letra J en su símbolo de 1 o 2 letras.",
+      "audiences": [
+        "cerebritos",
+        "amigos"
+      ]
+    },
+    {
+      "category": "Cuerpo Humano",
+      "question": "¿Cuál es el único órgano humano capaz de regenerar una gran parte de su tejido perdido de forma natural?",
+      "options": [
+        "El hígado",
+        "El estómago",
+        "El páncreas",
+        "El bazo"
+      ],
+      "correctIndex": 0,
+      "explanation": "El hígado puede volver a su tamaño completo incluso tras perder hasta el 70% de su masa.",
+      "audiences": [
+        "familia",
+        "cerebritos"
+      ]
+    },
+    {
+      "category": "Cuerpo Humano",
+      "question": "¿Qué parte de tu rostro nunca deja de crecer (en longitud percibida por gravedad y cartílago) a lo largo de tu vida adulta?",
+      "options": [
+        "Las orejas y la nariz",
+        "La lengua",
+        "La frente",
+        "Las cejas"
+      ],
+      "correctIndex": 0,
+      "explanation": "Aunque los huesos se detienen, el cartílago cede gradualmente ante la gravedad haciendo más largas orejas y nariz.",
+      "audiences": [
+        "familia",
+        "amigos",
+        "parejas"
+      ]
+    },
+    {
+      "category": "Cuerpo Humano",
+      "question": "¿A qué velocidad aproximada viaja el aire cuando estornudas fuerte?",
+      "options": [
+        "Entre 50 y 160 km/h (como ráfaga de tormenta)",
+        "Apenas 5 km/h",
+        "Más rápido que el sonido",
+        "1,000 km/h"
+      ],
+      "correctIndex": 0,
+      "explanation": "Aunque el mito dice 160 km/h, mediciones reales registran entre 50 y 100+ km/h en ráfagas cercanas.",
+      "audiences": [
+        "familia",
+        "cerebritos",
+        "amigos"
+      ]
+    },
+    {
+      "category": "Cuerpo Humano",
+      "question": "¿Cuántos huesos tiene aproximadamente un bebé recién nacido frente a los 206 de un adulto?",
+      "options": [
+        "Alrededor de 300 huesos que luego se fusionan",
+        "Exactamente 150",
+        "Los mismos 206",
+        "Solo 90"
+      ],
+      "correctIndex": 0,
+      "explanation": "Muchos huesos y cartílagos del cráneo y extremidades se sueldan al crecer hasta llegar a 206.",
+      "audiences": [
+        "familia",
+        "cerebritos"
+      ]
+    },
+    {
+      "category": "Cuerpo Humano",
+      "question": "¿Por qué el ácido del estómago no digiere al propio estómago humano?",
+      "options": [
+        "Una gruesa capa de moco protector y bicarbonato se renueva constantemente",
+        "Porque el ácido solo reacciona con comida sólida",
+        "Porque está revestido de grasa",
+        "Porque el estómago no tiene células vivas"
+      ],
+      "correctIndex": 0,
+      "explanation": "Las células gástricas secretan una barrera mucosa alcalina que neutraliza el ácido en la pared.",
+      "audiences": [
+        "cerebritos",
+        "familia"
+      ]
+    },
+    {
+      "category": "Tecnología Vintage",
+      "question": "¿Por qué se llaman 'bugs' (bichos) los errores informáticos en computación?",
+      "options": [
+        "En 1947 encontraron literalmente una polilla atrapada en un relé del ordenador Mark II",
+        "Lo inventó Steve Jobs por un mosquito",
+        "Viene del alemán 'büggen'",
+        "Por un virus llamado Bug99"
+      ],
+      "correctIndex": 0,
+      "explanation": "Grace Hopper documentó en su bitácora la famosa polilla real pegada con cinta como 'primer caso real de bug encontrado'.",
+      "audiences": [
+        "cerebritos",
+        "amigos",
+        "familia"
+      ]
+    },
+    {
+      "category": "Tecnología Vintage",
+      "question": "¿Qué mostraba la primera transmisión en vivo de la historia con una webcam en Cambridge en 1991?",
+      "options": [
+        "Una cafetera para ver sin levantarse si quedaba café",
+        "Un partido de ping-pong",
+        "Una pecera tropical",
+        "Un reloj atómico"
+      ],
+      "correctIndex": 0,
+      "explanation": "Investigadores de Cambridge apuntaron una cámara al café del pasillo de la sala Trojan para ahorrar caminatas inútiles.",
+      "audiences": [
+        "cerebritos",
+        "amigos"
+      ]
+    },
+    {
+      "category": "Tecnología Vintage",
+      "question": "¿Cuál fue el primer artículo jamás vendido por internet o qué dominio .com fue el primero registrado en 1985?",
+      "options": [
+        "Symbolics.com",
+        "Google.com",
+        "Amazon.com",
+        "Microsoft.com"
+      ],
+      "correctIndex": 0,
+      "explanation": "Symbolics.com fue registrado el 15 de marzo de 1985 por un fabricante de computadoras de Massachusetts.",
+      "audiences": [
+        "cerebritos"
+      ]
+    },
+    {
+      "category": "Tecnología Vintage",
+      "question": "¿Cuántos megabytes pesaba el primer disco duro comercial de IBM (1956), que tenía el tamaño de dos refrigeradores?",
+      "options": [
+        "Apenas 5 Megabytes (unas 2 canciones MP3 actuales)",
+        "500 Gigabytes",
+        "1 Gigabyte exacto",
+        "100 Megabytes"
+      ],
+      "correctIndex": 0,
+      "explanation": "El IBM 350 RAMAC pesaba cerca de una tonelada y almacenaba 5 MB de datos.",
+      "audiences": [
+        "cerebritos",
+        "familia",
+        "amigos"
+      ]
+    },
+    {
+      "category": "Psicología y Citas",
+      "question": "¿Cuánto tiempo suele tardar el cerebro en decidir si alguien le parece atractivo a primera vista según estudios cognitivos?",
+      "options": [
+        "Menos de un segundo (apenas décimas de segundo)",
+        "3 minutos de charla",
+        "Al menos 45 segundos",
+        "15 minutos exactos"
+      ],
+      "correctIndex": 0,
+      "explanation": "La corteza orbitofrontal evalúa señales faciales en milisegundos, aunque las primeras impresiones pueden cambiar al hablar.",
+      "audiences": [
+        "parejas",
+        "amigos",
+        "cerebritos"
+      ]
+    },
+    {
+      "category": "Psicología y Citas",
+      "question": "¿Cómo se llama el efecto psicológico por el cual alguien nos gusta más después de pedirnos un favor pequeño?",
+      "options": [
+        "Efecto Ben Franklin",
+        "Efecto Pavlov",
+        "Efecto Halo",
+        "Efecto Dunning-Kruger"
+      ],
+      "correctIndex": 0,
+      "explanation": "Al hacerle un favor a alguien, nuestro cerebro justifica el esfuerzo concluyendo que esa persona nos agrada.",
+      "audiences": [
+        "parejas",
+        "amigos",
+        "cerebritos"
+      ]
+    },
+    {
+      "category": "Psicología y Citas",
+      "question": "¿Qué actividad aumenta el ritmo cardíaco y suele potenciar la atracción percibida en una primera cita según el estudio clásico del puente colgante?",
+      "options": [
+        "Hacer algo emocionante o que genere adrenalina leve juntos",
+        "Sentarse en silencio en una biblioteca",
+        "Resolver impuestos en pareja",
+        "Comer sopa tibia"
+      ],
+      "correctIndex": 0,
+      "explanation": "El experimento de Dutton y Aron mostró que la excitación fisiológica de cruzar un puente alto se reatribuye como atracción romántica.",
+      "audiences": [
+        "parejas",
+        "cerebritos"
+      ]
+    },
+    {
+      "category": "Romance y Tradición",
+      "question": "¿Qué flor se regala tradicionalmente el Día de los Enamorados para simbolizar pasión y romance?",
+      "options": [
+        "La rosa roja",
+        "El diente de león",
+        "El crisantemo negro",
+        "El cactus"
+      ],
+      "correctIndex": 0,
+      "explanation": "La rosa roja se vincula históricamente con Afrodita y Venus como emblema universal de amor apasionado.",
+      "audiences": [
+        "parejas",
+        "familia"
+      ]
+    },
+    {
+      "category": "Romance y Tradición",
+      "question": "¿Por qué el anillo de matrimonio se coloca tradicionalmente en el cuarto dedo (anular) en muchas culturas occidentales?",
+      "options": [
+        "Los antiguos romanos creían que tenía una 'vena amoris' directa al corazón",
+        "Porque es el dedo más fuerte",
+        "Para que no estorbe al escribir",
+        "Por decreto de Enrique VIII"
+      ],
+      "correctIndex": 0,
+      "explanation": "Aunque anatómicamente no es única, la creencia romántica de la 'vena del amor' fijó la tradición del dedo anular.",
+      "audiences": [
+        "parejas",
+        "familia"
+      ]
+    },
+    {
+      "category": "Fiesta y Tragos",
+      "question": "¿De dónde viene el origen de chocar las copas al hacer un brindis según historiadores?",
+      "options": [
+        "Mezclar un poco de bebida o demostrar confianza en banquetes medievales/clásicos",
+        "Limpiar burbujas de cerveza",
+        "Afinar el cristal para espantar aves",
+        "Contar invitados rápidos"
+      ],
+      "correctIndex": 0,
+      "explanation": "Chocar fuerte jarras derramaba gotas entre sí mostrando que ninguna bebida llevaba veneno, además de sumar al oído a la fiesta.",
+      "audiences": [
+        "amigos",
+        "parejas"
+      ]
+    },
+    {
+      "category": "Fiesta y Tragos",
+      "question": "¿Qué fruta se coloca tradicionalmente en el cuello de una botella de cerveza mexicana en playas turísticas?",
+      "options": [
+        "Limón (lima verde)",
+        "Fresa",
+        "Kiwi",
+        "Mango"
+      ],
+      "correctIndex": 0,
+      "explanation": "Además del sabor refrescante, en puestos playeros ayudaba a limpiar el borde de la botella y ahuyentar insectos.",
+      "audiences": [
+        "amigos",
+        "familia",
+        "parejas"
+      ]
+    },
+    {
+      "category": "Fiesta y Tragos",
+      "question": "¿Cuál es el nombre oficial de la fobia o miedo irracional a quedarse con el vaso vacío o sin bebida?",
+      "options": [
+        "Cenosilicofobia",
+        "Agorafobia",
+        "Aracnofobia",
+        "Claustrofobia"
+      ],
+      "correctIndex": 0,
+      "explanation": "Acuñada humorísticamente en cultura anglosajona del griego kenos (vacío) y silikos (vaso), describe el pánico al vaso vacío.",
+      "audiences": [
+        "amigos",
+        "parejas"
+      ]
+    },
+    {
+      "category": "Gastronomía",
+      "question": "¿Qué país tiene más formas registradas de pasta tradicional (más de 300 variedades reconocidas)?",
+      "options": [
+        "Italia",
+        "Grecia",
+        "España",
+        "Argentina"
+      ],
+      "correctIndex": 0,
+      "explanation": "Cada región italiana cuenta con siluetas diseñadas específicamente para atrapar distintas salsas.",
+      "audiences": [
+        "familia",
+        "parejas"
+      ]
+    },
+    {
+      "category": "Gastronomía",
+      "question": "¿Qué ingrediente hace realmente que los chiles picantes 'quemen' la lengua?",
+      "options": [
+        "La capsaicina, que engaña a los receptores térmicos de calor",
+        "Ácido sulfúrico vegetal",
+        "Microagujas invisibles de fibra",
+        "Un hongo simbiótico"
+      ],
+      "correctIndex": 0,
+      "explanation": "La capsaicina activa los mismos receptores TRPV1 que detectan calor físico real y dolor.",
+      "audiences": [
+        "familia",
+        "amigos",
+        "cerebritos"
+      ]
+    },
+    {
+      "category": "Gastronomía",
+      "question": "¿De qué país es originario el croissant, pese a asociarse universalmente con los desayunos franceses?",
+      "options": [
+        "Austria (evolucionado del kipferl vienés)",
+        "Bélgica",
+        "Suiza",
+        "Inglaterra"
+      ],
+      "correctIndex": 0,
+      "explanation": "El predecesor en forma de media luna llegó a París desde Viena en el siglo XIX antes de adoptar el hojaldre francés.",
+      "audiences": [
+        "cerebritos",
+        "parejas",
+        "familia"
+      ]
+    },
+    {
+      "category": "Gastronomía",
+      "question": "¿Qué fruto seco NO es botánicamente un fruto seco ni una nuez de árbol, sino una legumbre subterránea?",
+      "options": [
+        "El cacahuate (maní)",
+        "La almendra",
+        "La avellana",
+        "El pistache"
+      ],
+      "correctIndex": 0,
+      "explanation": "El cacahuate crece bajo tierra en vainas y pertenece a la misma familia que los frijoles y lentejas.",
+      "audiences": [
+        "familia",
+        "cerebritos"
+      ]
+    },
+    {
+      "category": "Gastronomía",
+      "question": "¿Cuál era el sabor original del refresco Fanta cuando nació en Alemania durante la Segunda Guerra Mundial?",
+      "options": [
+        "Suero de leche y fibra de manzana (subproductos sobrantes)",
+        "Naranja roja de Sicilia",
+        "Uva morada",
+        "Limón ácido"
+      ],
+      "correctIndex": 0,
+      "explanation": "Ante la falta de jarabe importado de Coca-Cola, la planta alemana mezcló suero lácteo y pulpa de fruta disponible.",
+      "audiences": [
+        "cerebritos",
+        "amigos"
+      ]
+    },
+    {
+      "category": "Geografía Loca",
+      "question": "¿Qué país tiene más husos horarios contando todos sus territorios de ultramar alrededor del mundo?",
+      "options": [
+        "Francia (con 12 zonas horarias)",
+        "Rusia (con 11)",
+        "Estados Unidos",
+        "China"
+      ],
+      "correctIndex": 0,
+      "explanation": "Gracias a sus departamentos e islas en América, el Pacífico, Índico y Atlántico, Francia abarca 12 husos horarios.",
+      "audiences": [
+        "cerebritos",
+        "familia"
+      ]
+    },
+    {
+      "category": "Geografía Loca",
+      "question": "¿Cuántos husos horarios oficiales usa toda China continental por decreto gubernamental?",
+      "options": [
+        "Uno solo (la hora de Pekín)",
+        "Cinco zonas diferentes",
+        "Tres zonas",
+        "Ocho zonas"
+      ],
+      "correctIndex": 0,
+      "explanation": "Aunque geográficamente cruza cinco husos, desde 1949 todo el país comparte oficialmente un único reloj.",
+      "audiences": [
+        "cerebritos",
+        "amigos"
+      ]
+    },
+    {
+      "category": "Geografía Loca",
+      "question": "¿Qué ciudad famosa está ubicada simultáneamente en dos continentes distintos (Europa y Asia)?",
+      "options": [
+        "Estambul",
+        "El Cairo",
+        "Atenas",
+        "Jerusalén"
+      ],
+      "correctIndex": 0,
+      "explanation": "El estrecho del Bósforo divide Estambul entre su lado europeo y su lado anatolio en Asia.",
+      "audiences": [
+        "familia",
+        "cerebritos",
+        "parejas"
+      ]
+    },
+    {
+      "category": "Geografía Loca",
+      "question": "¿Cuál es el país con más lagos naturales en todo el planeta (más de la mitad de los lagos del mundo)?",
+      "options": [
+        "Canadá",
+        "Finlandia",
+        "Noruega",
+        "Brasil"
+      ],
+      "correctIndex": 0,
+      "explanation": "Canadá alberga más de 2 millones de lagos naturales formados por el retroceso de glaciares.",
+      "audiences": [
+        "familia",
+        "cerebritos"
+      ]
+    },
+    {
+      "category": "Geografía Loca",
+      "question": "¿Dónde queda en realidad el lugar más seco de la Tierra (no un desierto africano)?",
+      "options": [
+        "Los Valles Secos de la Antártida y el Desierto de Atacama en Chile",
+        "El centro del Sahara",
+        "El interior de Australia",
+        "Nevada"
+      ],
+      "correctIndex": 0,
+      "explanation": "Algunas zonas de los Valles Secos antárticos no reciben lluvia ni nieve significativa desde hace millones de años.",
+      "audiences": [
+        "cerebritos"
+      ]
+    },
+    {
+      "category": "Deportes Raros",
+      "question": "¿Por qué las pelotas de golf tienen cientos de hoyuelos pequeños en lugar de ser lisas?",
+      "options": [
+        "Reducen la resistencia aerodinámica y duplican la distancia del vuelo",
+        "Para que no rueden infinito en el pasto",
+        "Por estética tradicional de madera tallada",
+        "Para atrapar barro del campo"
+      ],
+      "correctIndex": 0,
+      "explanation": "Los hoyuelos generan una fina capa turbulenta de aire que reduce la estela de vacío detrás de la bola.",
+      "audiences": [
+        "familia",
+        "cerebritos",
+        "amigos"
+      ]
+    },
+    {
+      "category": "Deportes Raros",
+      "question": "¿De qué material estaban hechos originalmente los balones de baloncesto en 1891?",
+      "options": [
+        "Eran balones de fútbol de cuero cosido",
+        "De madera hueca",
+        "De caucho naranja vulcanizado",
+        "De tela rellena de paja"
+      ],
+      "correctIndex": 0,
+      "explanation": "James Naismith usó un balón de fútbol común y canastas de duraznos reales clavadas en un gimnasio.",
+      "audiences": [
+        "familia",
+        "amigos"
+      ]
+    },
+    {
+      "category": "Deportes Raros",
+      "question": "¿Qué deporte se jugó por primera y única vez fuera del planeta Tierra en la Luna en 1971?",
+      "options": [
+        "Golf (Alan Shepard lanzó dos bolas en la misión Apolo 14)",
+        "Tenis de mesa sin gravedad",
+        "Béisbol lunar",
+        "Fútbol sala"
+      ],
+      "correctIndex": 0,
+      "explanation": "El astronauta Alan Shepard improvisó un palo de golf sujeto al mango de herramientas geológicas lunares.",
+      "audiences": [
+        "familia",
+        "cerebritos",
+        "amigos"
+      ]
+    },
+    {
+      "category": "Deportes Raros",
+      "question": "¿Qué duración tuvo el partido profesional de tenis más largo de la historia (Isner vs Mahut en Wimbledon 2010)?",
+      "options": [
+        "11 horas y 5 minutos repartidos en 3 días",
+        "5 horas seguidas",
+        "7 horas exactas",
+        "24 horas completas"
+      ],
+      "correctIndex": 0,
+      "explanation": "El quinto set terminó 70-68 a favor de John Isner después de más de 11 horas de juego.",
+      "audiences": [
+        "amigos",
+        "cerebritos"
+      ]
+    },
+    {
+      "category": "Récords Mundiales",
+      "question": "¿Qué animal tiene la mordida medida más potente del reino animal actual?",
+      "options": [
+        "El cocodrilo marino",
+        "El león africano",
+        "El tigre de Bengala",
+        "El lobo gris"
+      ],
+      "correctIndex": 0,
+      "explanation": "Con más de 16,000 Newtons de fuerza, supera ampliamente a leones, hienas y osos.",
+      "audiences": [
+        "familia",
+        "amigos"
+      ]
+    },
+    {
+      "category": "Récords Mundiales",
+      "question": "¿Qué país tiene más pirámides antiguas en su territorio, superando incluso a Egipto?",
+      "options": [
+        "Sudán (las pirámides de Nubia)",
+        "México",
+        "Perú",
+        "Irak"
+      ],
+      "correctIndex": 0,
+      "explanation": "Sudán cuenta con más de 200 pirámides nubias, casi el doble que las registradas en Egipto.",
+      "audiences": [
+        "cerebritos",
+        "familia"
+      ]
+    },
+    {
+      "category": "Récords Mundiales",
+      "question": "¿Cuál fue el primer ser vivo mamífero en orbitar alrededor de la Tierra?",
+      "options": [
+        "La perrita Laika en 1957",
+        "El chimpancé Ham",
+        "La gata Félicette",
+        "Dos ratones blancos"
+      ],
+      "correctIndex": 0,
+      "explanation": "Laika viajó en el Sputnik 2 en noviembre de 1957 marcando la historia espacial.",
+      "audiences": [
+        "familia",
+        "cerebritos"
+      ]
+    },
+    {
+      "category": "Récords Mundiales",
+      "question": "¿Cuál es la montaña más alta del planeta si se mide desde su base en el fondo del mar hasta la cima?",
+      "options": [
+        "El volcán Mauna Kea en Hawái (~10,200 m totales)",
+        "El Monte Everest",
+        "El Kilimanjaro",
+        "El Aconcagua"
+      ],
+      "correctIndex": 0,
+      "explanation": "Aunque el Everest alcanza mayor altitud sobre el nivel del mar, Mauna Kea es más alto de base a cumbre.",
+      "audiences": [
+        "cerebritos",
+        "familia"
+      ]
+    },
+    {
+      "category": "Insólito & Cringe",
+      "question": "¿En qué país existen cafeterías donde pagas por acariciar erizos, búhos o cerditos miniatura mientras tomas té?",
+      "options": [
+        "Japón (como los famosos cafés de animales en Tokio)",
+        "Suiza",
+        "Canadá",
+        "Dinamarca"
+      ],
+      "correctIndex": 0,
+      "explanation": "Tokio popularizó decenas de cafés temáticos desde gatos y erizos hasta nutrias y mini cerdos.",
+      "audiences": [
+        "amigos",
+        "parejas",
+        "familia"
+      ]
+    },
+    {
+      "category": "Insólito & Cringe",
+      "question": "¿Qué ciudad famosa multaba antiguamente (y aún prohíbe por ordenanza en ciertas zonas céntricas) comer o sentarse en escaleras monumentales con snacks?",
+      "options": [
+        "Roma (protegiendo monumentos como la Plaza de España)",
+        "Ámsterdam",
+        "Cancún",
+        "Nueva York"
+      ],
+      "correctIndex": 0,
+      "explanation": "Roma aplica multas estrictas a quienes comen bocadillos o se sientan sobre monumentos históricos protegidos.",
+      "audiences": [
+        "parejas",
+        "amigos",
+        "cerebritos"
+      ]
+    },
+    {
+      "category": "Insólito & Cringe",
+      "question": "¿Qué objeto cotidiano olvidamos lavar más seguido según encuestas de higiene doméstica y alberga más bacterias que un asiento de baño limpio?",
+      "options": [
+        "El celular o el teclado y esponja de cocina",
+        "Las llaves del auto",
+        "Los lentes de sol",
+        "La taza favorita"
+      ],
+      "correctIndex": 0,
+      "explanation": "La esponja húmeda de cocina y las pantallas táctiles acumulan altísimas cargas bacterianas si no se desinfectan.",
+      "audiences": [
+        "amigos",
+        "familia",
+        "parejas"
+      ]
+    },
+    {
+      "category": "Espacio",
+      "question": "¿En qué planeta del Sistema Solar el sol sale por el oeste y se pone por el este debido a su rotación retrógrada?",
+      "options": [
+        "Venus (y Urano inclinado)",
+        "Marte",
+        "Júpiter",
+        "Mercurio"
+      ],
+      "correctIndex": 0,
+      "explanation": "Venus gira en sentido contrario al de la mayoría de los planetas alrededor del Sol.",
+      "audiences": [
+        "cerebritos",
+        "familia"
+      ]
+    },
+    {
+      "category": "Espacio",
+      "question": "¿Por qué las huellas de los astronautas del Apolo en la Luna pueden durar millones de años?",
+      "options": [
+        "No hay viento ni agua que erosione el polvo lunar",
+        "El suelo lunar es pegajoso como cemento",
+        "Usaron botas térmicas fundentes",
+        "Hay gravedad cero"
+      ],
+      "correctIndex": 0,
+      "explanation": "Sin atmósfera, lluvia ni aire en movimiento, solo los micrometeoritos alteran muy lentamente la superficie.",
+      "audiences": [
+        "familia",
+        "cerebritos"
+      ]
+    },
+    {
+      "category": "Espacio",
+      "question": "¿De qué están hechos principalmente los espectaculares anillos visibles de Saturno?",
+      "options": [
+        "Miles de millones de fragmentos de hielo de agua y roca",
+        "Gas neón brillante",
+        "Polvo de oro espacial",
+        "Vapores volcánicos congelados"
+      ],
+      "correctIndex": 0,
+      "explanation": "Su composición de hasta 99% hielo puro refleja fuertemente la luz solar.",
+      "audiences": [
+        "familia",
+        "cerebritos"
+      ]
+    },
+    {
+      "category": "Idiomas y Palabras",
+      "question": "¿Qué palabra inglesa que significa 'robot' proviene de una obra de teatro checa de 1920 con el significado de 'trabajo forzado'?",
+      "options": [
+        "Robot (de Karel Čapek, raíz robota)",
+        "Cyborg",
+        "Autómata",
+        "Androide"
+      ],
+      "correctIndex": 0,
+      "explanation": "Karel Čapek y su hermano Josef acuñaron el término en la obra R.U.R. en 1920.",
+      "audiences": [
+        "cerebritos",
+        "amigos"
+      ]
+    },
+    {
+      "category": "Idiomas y Palabras",
+      "question": "¿Cuál de estas palabras en español tiene exactamente las 5 vocales sin repetir ninguna?",
+      "options": [
+        "Murciélago",
+        "Hipopótamo",
+        "Elefante",
+        "Relámpago"
+      ],
+      "correctIndex": 0,
+      "explanation": "M-U-R-C-I-É-L-A-G-O contiene u, i, e, a, o (igual que eucalipto o centrifugado).",
+      "audiences": [
+        "familia",
+        "amigos"
+      ]
+    },
+    {
+      "category": "Idiomas y Palabras",
+      "question": "¿Cómo se llama a las palabras o frases que se leen exactamente igual de izquierda a derecha y al revés, como 'Reconocer'?",
+      "options": [
+        "Palíndromo",
+        "Acróstico",
+        "Oxímoron",
+        "Anacoluto"
+      ],
+      "correctIndex": 0,
+      "explanation": "Reconocer, Anilina o 'Anita lava la tina' son palíndromos clásicos en español.",
+      "audiences": [
+        "familia",
+        "cerebritos",
+        "amigos"
+      ]
+    },
+    {
+      "category": "Cine y Música",
+      "question": "¿Cuál fue el primer largometraje animado completo hecho totalmente por computadora de la historia (1995)?",
+      "options": [
+        "Toy Story",
+        "Shrek",
+        "Bichos",
+        "Monsters Inc."
+      ],
+      "correctIndex": 0,
+      "explanation": "Pixar revolucionó la industria en noviembre de 1995 con Toy Story.",
+      "audiences": [
+        "familia",
+        "amigos",
+        "parejas"
+      ]
+    },
+    {
+      "category": "Cine y Música",
+      "question": "¿Qué famosa saga cinematográfica usó un sonido procesado de morsa o elefante + motor para crear ruidos de naves o monstruos?",
+      "options": [
+        "Star Wars (diseño sonoro analógico de Ben Burtt)",
+        "El Padrino",
+        "Titanic",
+        "Forrest Gump"
+      ],
+      "correctIndex": 0,
+      "explanation": "Ben Burtt mezcló rugidos reales de animales, cables tensados y proyectores antiguos para los icónicos efectos de Star Wars.",
+      "audiences": [
+        "cerebritos",
+        "amigos",
+        "familia"
+      ]
+    },
+    {
+      "category": "Cine y Música",
+      "question": "¿Qué instrumento musical tiene 88 teclas estándar entre blancas y negras?",
+      "options": [
+        "El piano acústico moderno",
+        "El acordeón clásico",
+        "El clavecín barroco antiguo",
+        "La marimba de concierto"
+      ],
+      "correctIndex": 0,
+      "explanation": "Desde finales del siglo XIX Steinway estandarizó los 88 tonos (52 blancas y 36 negras).",
+      "audiences": [
+        "familia",
+        "cerebritos"
+      ]
+    },
+    {
+      "category": "Vida Diaria",
+      "question": "¿Qué fruta madura mucho más rápido si la guardas dentro de una bolsa de papel junto a un plátano maduro?",
+      "options": [
+        "El aguacate o mango (por el gas etileno)",
+        "La sandía ya cortada",
+        "Las uvas verdes",
+        "Las fresas frescas"
+      ],
+      "correctIndex": 0,
+      "explanation": "Los plátanos liberan gas etileno, una hormona vegetal que acelera la maduración de frutas climatéricas.",
+      "audiences": [
+        "familia",
+        "parejas",
+        "amigos"
+      ]
+    },
+    {
+      "category": "Vida Diaria",
+      "question": "¿Por qué bostezamos frecuentemente cuando vemos bostezar a alguien más frente a nosotros?",
+      "options": [
+        "Por contagio empático y neuronas espejo que sincronizan la alerta del grupo",
+        "Porque falta oxígeno en todo el cuarto",
+        "Es una infección viral leve",
+        "Por reflejo estomacal"
+      ],
+      "correctIndex": 0,
+      "explanation": "Es un fenómeno social empático presente incluso entre humanos y perros domésticos.",
+      "audiences": [
+        "familia",
+        "parejas",
+        "amigos",
+        "cerebritos"
+      ]
+    },
+    {
+      "category": "Vida Diaria",
+      "question": "¿Qué parte del huevo contiene prácticamente casi toda su grasa y colesterol, además de la vitamina D?",
+      "options": [
+        "La yema",
+        "La clara transparente",
+        "La membrana interna",
+        "La cáscara porosa"
+      ],
+      "correctIndex": 0,
+      "explanation": "La clara es mayormente agua y proteína pura (albúmina), mientras los lípidos y micronutrientes concentran en la yema.",
+      "audiences": [
+        "familia",
+        "amigos",
+        "parejas"
+      ]
     }
   ]
 }

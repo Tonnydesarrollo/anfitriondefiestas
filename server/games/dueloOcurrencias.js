@@ -44,7 +44,7 @@ export class DueloOcurrencias extends BasePartyGame {
     if (pool.length < count) {
       pool = content.prompts || [];
     }
-    return drawUnusedItems(pool, this.usedPromptKeys, count, p => p.text).map(p => p.text);
+    return drawUnusedItems(pool, this.usedPromptKeys, count, p => p.text, this.getRoomContentHistory(), this.id).map(p => p.text);
   }
 
   getHouseAiAnswer() {

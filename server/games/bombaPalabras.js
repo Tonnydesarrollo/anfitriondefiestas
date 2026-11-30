@@ -57,7 +57,10 @@ export class BombaPalabras extends BasePartyGame {
     for (const p of this.room.players.values()) this.playerRoundDeltas.set(p.id, 0);
 
     const content = loadContent('bomba-palabras');
-    const [picked] = drawUnusedItems(content.prompts || [], this.usedPromptKeys, 1, p => p.id || p.prompt);
+    const audience = this.room.audience || 'familia';
+    let pool = (content.prompts || []).filter(p => !p.audiences || p.audiences.includes(audience));
+    if (pool.length < 12) pool = content.prompts || [];
+    const [picked] = drawUnusedItems(pool, this.usedPromptKeys, 1, p => p.id || p.prompt, this.getRoomContentHistory(), this.id);
     this.currentPrompt = picked;
 
     const activePlayers = this.getConnectedPlayers();

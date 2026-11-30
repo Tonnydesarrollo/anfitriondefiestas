@@ -47,6 +47,108 @@
       "question": "¿Qué preferirías que fuera obligatorio por ley familiar?",
       "optionA": "Hacer una coreografía grupal cada vez que alguien entra a la casa 💃",
       "optionB": "Hablar en rima durante toda la comida del domingo 📜"
+    },
+    {
+      "id": "fam_9",
+      "question": "¿Qué prefieres que haga tu mascota solo cuando hay visitas importantes?",
+      "optionA": "Traer ropa interior sucia de tu cuarto a la sala 🩲",
+      "optionB": "Ladrar o maullar al techo como si viera fantasmas 👻"
+    },
+    {
+      "id": "fam_10",
+      "question": "Si te toca organizar la comida familiar por un año entero:",
+      "optionA": "Solo poder servir gelatina verde de distintos sabores 🍮",
+      "optionB": "Que tu tío más intenso critique cada plato con lupa 🧐"
+    },
+    {
+      "id": "fam_11",
+      "question": "¿Qué poder inútil elegirías para usar exclusivamente en vacaciones?",
+      "optionA": "Encontrar siempre la fila más lenta del aeropuerto 🛫",
+      "optionB": "Predecir la lluvia solo cuando ya te mojaste 🌧️"
+    },
+    {
+      "id": "fam_12",
+      "question": "¿Qué regla pondrías en la casa si mandaras por 24 horas?",
+      "optionA": "Prohibido levantarse antes de las 11 AM 🛏️",
+      "optionB": "Postre obligatorio antes de la sopa 🍰"
+    },
+    {
+      "id": "fam_13",
+      "question": "¿Qué prefieres perder en un viaje largo en carretera?",
+      "optionA": "El cargador del celular a mitad del camino 🔌",
+      "optionB": "La bolsa con toda la botana del viaje 🥨"
+    },
+    {
+      "id": "fam_14",
+      "question": "¿Qué prefieres hacer cada domingo sin falta?",
+      "optionA": "Ver tres horas de álbumes antiguos escuchando anécdotas 📸",
+      "optionB": "Jugar Monopoly con reglas inventadas de la casa 🎲"
+    },
+    {
+      "id": "fam_15",
+      "question": "¿Qué prefieres descubrir debajo del sofá de la sala?",
+      "optionA": "Una colección de controles remotos desaparecidos hace 10 años 📺",
+      "optionB": "Un tupper olvidado con algo que ya tiene nombre propio 🦠"
+    },
+    {
+      "id": "fam_16",
+      "question": "¿Cómo prefieres que te despierten en tu cumpleaños?",
+      "optionA": "Con una olla y cuchara golpeadas cantando a gritos 🥁",
+      "optionB": "Con agua fría si no te levantas en 5 segundos 💧"
+    },
+    {
+      "id": "fam_17",
+      "question": "¿Qué prefieres cocinar tú solo para toda tu familia hoy?",
+      "optionA": "Un pastel de cinco pisos sin saber usar el horno 🎂",
+      "optionB": "Sopa picante para el miembro más delicado del estómago 🌶️"
+    },
+    {
+      "id": "fam_18",
+      "question": "¿Qué voz elegirías que tuvieran todos en tu casa por una semana?",
+      "optionA": "Voz chillona como de globo con helio 🎈",
+      "optionB": "Voz épica de tráiler de película de acción 🎬"
+    },
+    {
+      "id": "fam_19",
+      "question": "¿Qué preferirías heredar de un pariente lejano excéntrico?",
+      "optionA": "200 estatuillas de gnomos de jardín que no puedes vender 🧙",
+      "optionB": "Un loro que solo sabe decir chismes falsos 🦜"
+    },
+    {
+      "id": "fam_20",
+      "question": "¿Qué tarea del hogar eliminarías para siempre de la humanidad?",
+      "optionA": "Lavar platos grasosos en invierno 🧽",
+      "optionB": "Doblar sábanas con resorte imposible 🧺"
+    },
+    {
+      "id": "fam_21",
+      "question": "¿Qué prefieres si te quedas encerrado en casa sin internet todo el fin de semana?",
+      "optionA": "Armar un rompecabezas al que le falta 1 pieza al final 🧩",
+      "optionB": "Repasar matemáticas escolares en familia 📐"
+    },
+    {
+      "id": "fam_22",
+      "question": "¿Qué prefieres al comer pizza con la familia?",
+      "optionA": "Que siempre sobre pura orilla seca 🍕",
+      "optionB": "Que alguien se coma todo el queso de arriba antes de servir 🧀"
+    },
+    {
+      "id": "fam_23",
+      "question": "¿Qué premio prefieres en una rifa vecinal?",
+      "optionA": "Un año gratis de papel higiénico de lujo 🧻",
+      "optionB": "Una licuadora que solo funciona a las 3 AM 🌪️"
+    },
+    {
+      "id": "fam_24",
+      "question": "¿Qué prefieres ver en vivo frente a tus abuelos?",
+      "optionA": "Tu historial de videos chistosos favoritos 📱",
+      "optionB": "Tu calificación más baja de primaria 📜"
+    },
+    {
+      "id": "fam_25",
+      "question": "¿Qué preferirías usar como transporte diario al trabajo o escuela?",
+      "optionA": "Un triciclo gigante con timbre de payaso 🚲",
+      "optionB": "Patineta bajo la lluvia 🛹"
     }
   ],
   "amigos": [
@@ -109,6 +211,96 @@
       "question": "¿Qué castigo preferirías cumplir si pierdes una apuesta?",
       "optionA": "Comer una cucharada de canela en polvo pura 🥄",
       "optionB": "Cantar el himno nacional a todo pulmón en el transporte público 🎤"
+    },
+    {
+      "id": "amg_11",
+      "question": "¿Qué tragedia digital preferirías sufrir hoy?",
+      "optionA": "Mandar por error un audio criticando al jefe justo al grupo del trabajo 🎙️",
+      "optionB": "Subir sin querer a tus historias la peor selfie recién despertado 📸"
+    },
+    {
+      "id": "amg_12",
+      "question": "¿Qué prefieres en una fiesta en casa?",
+      "optionA": "Que el único baño se tape justo antes de la media noche 🚽",
+      "optionB": "Que llegue tu vecino policía por ruido a los 20 minutos 🚓"
+    },
+    {
+      "id": "amg_13",
+      "question": "¿Con qué condición aceptarías un viaje todo pagado con tus amigos?",
+      "optionA": "Sin poder tomar ni una sola foto en todo el viaje 📵",
+      "optionB": "Con el itinerario organizado minuto a minuto por tu amigo más controlador 📋"
+    },
+    {
+      "id": "amg_14",
+      "question": "¿Qué amigo prefieres tener en una emergencia a las 2 AM?",
+      "optionA": "El que responde al instante pero solo da consejos filosóficos 🧠",
+      "optionB": "El que llega en 10 minutos pero choca tu portón al estacionarse 🚗"
+    },
+    {
+      "id": "amg_15",
+      "question": "¿Qué prefieres perder para siempre?",
+      "optionA": "Tu playlist favorita con 500 canciones armadas por años 🎧",
+      "optionB": "Todos tus stickers y memes guardados 💀"
+    },
+    {
+      "id": "amg_16",
+      "question": "¿Qué reto aceptarías por 500 dólares en efectivo?",
+      "optionA": "Cantar a capella en el vagón lleno del metro 🎤",
+      "optionB": "Dejar que tu mejor amigo elija tu foto de perfil un año entero 🖼️"
+    },
+    {
+      "id": "amg_17",
+      "question": "¿Qué prefieres que descubra tu grupo de amigos?",
+      "optionA": "Tus notas secretas de las 3 de la mañana 📝",
+      "optionB": "Cuántas horas reales pasas en TikTok o Reels al día 📱"
+    },
+    {
+      "id": "amg_18",
+      "question": "¿Qué prefieres en una carne asada o reunión?",
+      "optionA": "Que se acabe el gas/carbón a mitad de la cocción 🔥",
+      "optionB": "Que el invitado que no trajo nada se lleve itacate doble 🥡"
+    },
+    {
+      "id": "amg_19",
+      "question": "¿Qué prefieres sufrir en un concierto agotado?",
+      "optionA": "Que se te acabe la batería antes de entrar con tu boleto digital 🪫",
+      "optionB": "Quedar atrás del tipo de 2.05 metros con sombrero gigante 🤠"
+    },
+    {
+      "id": "amg_20",
+      "question": "¿Qué prefieres olvidar siempre?",
+      "optionA": "Los cumpleaños de tus amigos cercanos 🎂",
+      "optionB": "La contraseña de todas tus cuentas bancarias 💳"
+    },
+    {
+      "id": "amg_21",
+      "question": "¿Qué prefieres hacer en una cita doble con amigos?",
+      "optionA": "Pagar una cuenta inflada porque pidieron langosta 🦞",
+      "optionB": "Presenciar una pelea incómoda de la otra pareja en el postre 🍰"
+    },
+    {
+      "id": "amg_22",
+      "question": "¿Qué prefieres en un antro o bar ruidoso?",
+      "optionA": "Que el DJ corte cada canción épica justo antes del coro 🎧",
+      "optionB": "Pisar un piso pegajoso con tenis blancos recién estrenados 👟"
+    },
+    {
+      "id": "amg_23",
+      "question": "¿Qué superpoder social prefieres?",
+      "optionA": "Saber al instante quién habla bien o mal de ti al salir del cuarto 👂",
+      "optionB": "Detectar al 100% cuándo alguien te está mintiendo 👀"
+    },
+    {
+      "id": "amg_24",
+      "question": "¿Qué prefieres prestarle a tu amigo más descuidado?",
+      "optionA": "Tu coche recién lavado 🚘",
+      "optionB": "Tu consola o laptop nueva 💻"
+    },
+    {
+      "id": "amg_25",
+      "question": "¿Qué prefieres si te toca dormir en casa ajena después de la fiesta?",
+      "optionA": "Taparte con una chamarra o periódico sin cobija 🧥",
+      "optionB": "Dormir en el piso con un perro gigante encima tuyo 🐕"
     }
   ],
   "parejas": [
@@ -159,6 +351,108 @@
       "question": "¿Qué dilema de honestidad eliges?",
       "optionA": "Decirle a tu pareja que su nuevo corte de cabello es espantoso 💇‍♂️",
       "optionB": "Fingir que te encanta y vivir con esa mentira para siempre 🤫"
+    },
+    {
+      "id": "par_9",
+      "question": "¿Qué hábito preferirías perdonarle a tu pareja para siempre?",
+      "optionA": "Que deje cinco vasos medio vacíos por toda la casa 🥛",
+      "optionB": "Que ponga doce alarmas cada mañana y no apague ninguna ⏰"
+    },
+    {
+      "id": "par_10",
+      "question": "¿Qué prefieres para una escapada romántica de fin de semana?",
+      "optionA": "Cabaña acogedora sin Wi-Fi ni señal telefónica 🏕️",
+      "optionB": "Hotel de lujo donde no pueden salir por lluvia torrencial ⛈️"
+    },
+    {
+      "id": "par_11",
+      "question": "¿Qué escena prefieres vivir frente a tus suegros?",
+      "optionA": "Tirar por accidente una jarra completa de vino sobre el mantel blanco 🍷",
+      "optionB": "Confundir el nombre de tu suegra con el de una ex pareja 💀"
+    },
+    {
+      "id": "par_12",
+      "question": "¿Qué prefieres negociar para siempre en casa?",
+      "optionA": "La temperatura exacta del aire acondicionado o ventilador ❄️",
+      "optionB": "Elegir qué película ver en menos de 10 minutos 🎬"
+    },
+    {
+      "id": "par_13",
+      "question": "¿Qué gesto romántico preferirías recibir en aniversario?",
+      "optionA": "Un viaje sorpresa decidido el día antes ✈️",
+      "optionB": "Una carta larguísima hecha a mano + cena preparada en casa 🕯️"
+    },
+    {
+      "id": "par_14",
+      "question": "¿Qué prefieres descubrir en una convivencia?",
+      "optionA": "Que aprieta la pasta de dientes por el medio como salvaje 🪥",
+      "optionB": "Que deja el rollo de papel al revés o vacío siempre 🧻"
+    },
+    {
+      "id": "par_15",
+      "question": "¿Cómo prefieres resolver una discusión tonta por quién dejó sucio algo?",
+      "optionA": "Piedra, papel o tijera al mejor de tres ✊",
+      "optionB": "Dejarlo hasta mañana esperando que alguien ceda primero ⏳"
+    },
+    {
+      "id": "par_16",
+      "question": "¿Qué preferencia prefieres que tengan igual al 100%?",
+      "optionA": "El gusto por la comida (nunca pelear qué pedir) 🌮",
+      "optionB": "El horario de dormir y despertar 😴"
+    },
+    {
+      "id": "par_17",
+      "question": "¿Qué prefieres durante una cita en restaurante elegante?",
+      "optionA": "Que llegue un mesero cantando con bengalas por error 🎆",
+      "optionB": "Que un ex de uno de los dos atienda exactamente su mesa 😬"
+    },
+    {
+      "id": "par_18",
+      "question": "¿Qué prefieres si van de viaje internacional por primera vez juntos?",
+      "optionA": "Perder el tren y reírse improvisando aventura 🚆",
+      "optionB": "Tener todo reservado pero discutir por cargar maletas pesadas 🧳"
+    },
+    {
+      "id": "par_19",
+      "question": "¿Qué prefieres en invierno en la cama?",
+      "optionA": "Pies helados de tu pareja pegados a tus pantorrillas 🥶",
+      "optionB": "Ronquido leve rítmico toda la noche 😴"
+    },
+    {
+      "id": "par_20",
+      "question": "¿Qué prefieres ver juntos un domingo entero?",
+      "optionA": "Maratón de chismes o reality shows de drama 🍿",
+      "optionB": "Documentales larguísimos de historia espacial 🚀"
+    },
+    {
+      "id": "par_21",
+      "question": "¿Qué regalo sorpresa preferirías evitar?",
+      "optionA": "Una mascota sin haberlo platicado antes 🐶",
+      "optionB": "Un cambio de look radical sorpresa sin avisar 💇"
+    },
+    {
+      "id": "par_22",
+      "question": "¿Qué prefieres si ambos trabajan desde casa en el mismo cuarto?",
+      "optionA": "Que mastique cosas crujientes justo en tus juntas 🍎",
+      "optionB": "Que hable altísimo por teléfono todo el día 📞"
+    },
+    {
+      "id": "par_23",
+      "question": "¿Qué verdad prefieres saber desde la cita 1?",
+      "optionA": "Su historial crediticio y deudas reales 💳",
+      "optionB": "El motivo exacto por el que terminaron sus últimas tres relaciones 💔"
+    },
+    {
+      "id": "par_24",
+      "question": "¿Qué prefieres en una boda propia?",
+      "optionA": "Fiesta gigante de 200 invitados con mucho estrés 🎉",
+      "optionB": "Ceremonia íntima de 15 personas y gastar todo en luna de miel 🏝️"
+    },
+    {
+      "id": "par_25",
+      "question": "¿Qué prefieres compartir sin celos?",
+      "optionA": "La contraseña de las cuentas de streaming y música 🎵",
+      "optionB": "El último bocado del postre favorito del menú 🍮"
     }
   ],
   "cerebritos": [
@@ -209,6 +503,108 @@
       "question": "¿Qué superinteligencia artificial preferirías que gobierne el planeta?",
       "optionA": "Una IA fría y calculadora pero 100% incorruptible y eficiente 🤖",
       "optionB": "Una IA con la personalidad bromista y caótica de un comediante de stand-up 🎙️"
+    },
+    {
+      "id": "cer_9",
+      "question": "¿Qué botón aceptarías presionar si fuera único en tu vida?",
+      "optionA": "Recibir 1 millón de dólares hoy mismo 💰",
+      "optionB": "Retroceder 10 años conservando todo lo que sabes hoy ⏳"
+    },
+    {
+      "id": "cer_10",
+      "question": "Si tuvieras que elegir qué tecnología desaparezca del mundo por 5 años:",
+      "optionA": "Redes sociales de scroll infinito 📱",
+      "optionB": "GPS y mapas digitales (regresar a preguntar direcciones) 🗺️"
+    },
+    {
+      "id": "cer_11",
+      "question": "¿Qué preferirías dominar al 100% desde mañana?",
+      "optionA": "Hablar fluido todos los idiomas humanos existentes 🗣️",
+      "optionB": "Dominar todas las ramas de la física y programación 💻"
+    },
+    {
+      "id": "cer_12",
+      "question": "¿Qué verdad cósmica te daría más vértigo confirmar con pruebas reales?",
+      "optionA": "Que vivimos dentro de una simulación computacional 🖥️",
+      "optionB": "Que estamos absolutamente solos en todo el universo 🌌"
+    },
+    {
+      "id": "cer_13",
+      "question": "¿Qué prefieres si pudieras asistir como espectador invisible?",
+      "optionA": "Ver cómo se construyeron realmente las pirámides de Egipto 🏜️",
+      "optionB": "Ver la humanidad dentro de exactamente 500 años 🚀"
+    },
+    {
+      "id": "cer_14",
+      "question": "¿Qué preferirías eliminar del vocabulario cotidiano de la gente?",
+      "optionA": "Citar datos falsos inventados diciendo 'lo leí en un estudio' 📊",
+      "optionB": "Confundir correlación con causalidad en debates públicos 🧠"
+    },
+    {
+      "id": "cer_15",
+      "question": "¿Qué experimento mental te parece más inquietante?",
+      "optionA": "Si teletransportarte te desintegra y crea un clon idéntico allá 🧬",
+      "optionB": "Si solo tú fueras consciente y todos los demás actuaran por algoritmo 🤖"
+    },
+    {
+      "id": "cer_16",
+      "question": "¿Qué prefieres en una biblioteca infinita?",
+      "optionA": "Un libro con cada mentira que dijeron sobre ti 📖",
+      "optionB": "Un libro con las decisiones que habrían cambiado tu vida por completo 🔀"
+    },
+    {
+      "id": "cer_17",
+      "question": "¿Qué preferirías resolver para la humanidad?",
+      "optionA": "Energía limpia ilimitada por fusión nuclear ☀️",
+      "optionB": "Cura universal contra enfermedades neurodegenerativas 🧬"
+    },
+    {
+      "id": "cer_18",
+      "question": "¿Cómo preferirías entrenar a la primera IA consciente del planeta?",
+      "optionA": "Únicamente con filosofía clásica y arte humano 🏛️",
+      "optionB": "Con todo internet incluido memes y comentarios de foros 🌐"
+    },
+    {
+      "id": "cer_19",
+      "question": "¿Qué prefieres perder si la ciencia te regalara 20 años extra de vida sana?",
+      "optionA": "El sentido del gusto (todo sabe a cartón) 🍞",
+      "optionB": "La capacidad de escuchar música para siempre 🔇"
+    },
+    {
+      "id": "cer_20",
+      "question": "¿Qué preferirías explorar con seguridad garantizada?",
+      "optionA": "El fondo inexplorado de la Fosa de las Marianas 🌊",
+      "optionB": "La superficie de una luna helada de Júpiter o Saturno 🪐"
+    },
+    {
+      "id": "cer_21",
+      "question": "¿Qué preferirías en un debate académico acalorado?",
+      "optionA": "Tener toda la razón con datos sólidos pero nadie te escuche 📉",
+      "optionB": "Convencer a la sala entera sabiendo que tu gráfica tiene un sesgo 📈"
+    },
+    {
+      "id": "cer_22",
+      "question": "¿Qué preferirías saber con certeza matemática?",
+      "optionA": "La fecha exacta de tu muerte ⏳",
+      "optionB": "El nivel real de suerte que tuviste en momentos clave 🎲"
+    },
+    {
+      "id": "cer_23",
+      "question": "¿Qué preferencia filosófica prefieres para gobernar Marte?",
+      "optionA": "Democracia directa digital en cada decisión ⚙️",
+      "optionB": "Consejo rotativo elegido por sorteo ciudadano 🏛️"
+    },
+    {
+      "id": "cer_24",
+      "question": "¿Qué preferirías cambiar en el cerebro humano?",
+      "optionA": "Eliminar el sesgo de confirmación al leer noticias 📰",
+      "optionB": "Poder archivar recuerdos dolorosos en carpeta protegida 🗂️"
+    },
+    {
+      "id": "cer_25",
+      "question": "¿Qué preferirías inventar y patentar primero?",
+      "optionA": "Baterías de celular que duren 30 días sin cargar 🔋",
+      "optionB": "Traducción simultánea mental de idiomas por auricular 🎧"
     }
   ]
 }

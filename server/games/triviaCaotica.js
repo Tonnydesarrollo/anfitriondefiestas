@@ -43,7 +43,7 @@ export class TriviaCaoticaGame extends BasePartyGame {
     let pool = (content.questions || []).filter(q => q.audiences.includes(audience) || q.audiences.includes('familia'));
     if (pool.length === 0) pool = content.questions || [];
 
-    const [randomItem] = drawUnusedItems(pool, this.usedQuestionKeys, 1, q => q.question);
+    const [randomItem] = drawUnusedItems(pool, this.usedQuestionKeys, 1, q => q.question, this.getRoomContentHistory(), this.id);
     this.currentQuestion = randomItem;
 
     const optsWithMeta = randomItem.options.map((text, i) => ({

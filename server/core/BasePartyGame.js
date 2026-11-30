@@ -41,6 +41,15 @@ export class BasePartyGame {
     return this.getConnectedPlayers().filter(p => (p.team || 'red') === teamId);
   }
 
+  getRoomContentHistory() {
+    if (!this.room) return null;
+    if (!this.room._usedContentHistory) this.room._usedContentHistory = new Map();
+    if (!this.room._usedContentHistory.has(this.id)) {
+      this.room._usedContentHistory.set(this.id, new Set());
+    }
+    return this.room._usedContentHistory.get(this.id);
+  }
+
   getTeamStandings() {
     if (this.getPlayMode() !== 'TEAMS') return null;
     const teams = {

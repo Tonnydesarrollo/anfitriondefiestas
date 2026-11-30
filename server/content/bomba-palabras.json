@@ -102,6 +102,619 @@
       "prompt": "Objetos indispensables en una fiesta épica",
       "category": "fiesta",
       "type": "open"
+    },
+    {
+      "id": "bar",
+      "type": "syllable",
+      "prompt": "Palabras que contengan: BAR",
+      "filter": "BAR",
+      "audiences": [
+        "familia",
+        "amigos",
+        "cerebritos"
+      ]
+    },
+    {
+      "id": "sol",
+      "type": "syllable",
+      "prompt": "Palabras que contengan: SOL",
+      "filter": "SOL",
+      "audiences": [
+        "familia",
+        "amigos",
+        "parejas"
+      ]
+    },
+    {
+      "id": "mar",
+      "type": "syllable",
+      "prompt": "Palabras que contengan: MAR",
+      "filter": "MAR",
+      "audiences": [
+        "familia",
+        "amigos",
+        "parejas"
+      ]
+    },
+    {
+      "id": "tor",
+      "type": "syllable",
+      "prompt": "Palabras que contengan: TOR",
+      "filter": "TOR",
+      "audiences": [
+        "familia",
+        "amigos",
+        "cerebritos"
+      ]
+    },
+    {
+      "id": "cal",
+      "type": "syllable",
+      "prompt": "Palabras que contengan: CAL",
+      "filter": "CAL",
+      "audiences": [
+        "familia",
+        "amigos"
+      ]
+    },
+    {
+      "id": "ver",
+      "type": "syllable",
+      "prompt": "Palabras que contengan: VER",
+      "filter": "VER",
+      "audiences": [
+        "familia",
+        "cerebritos"
+      ]
+    },
+    {
+      "id": "por",
+      "type": "syllable",
+      "prompt": "Palabras que contengan: POR",
+      "filter": "POR",
+      "audiences": [
+        "familia",
+        "amigos"
+      ]
+    },
+    {
+      "id": "tra",
+      "type": "syllable",
+      "prompt": "Palabras que contengan: TRA",
+      "filter": "TRA",
+      "audiences": [
+        "familia",
+        "amigos",
+        "cerebritos"
+      ]
+    },
+    {
+      "id": "pla",
+      "type": "syllable",
+      "prompt": "Palabras que contengan: PLA",
+      "filter": "PLA",
+      "audiences": [
+        "familia",
+        "parejas"
+      ]
+    },
+    {
+      "id": "gra",
+      "type": "syllable",
+      "prompt": "Palabras que contengan: GRA",
+      "filter": "GRA",
+      "audiences": [
+        "familia",
+        "cerebritos"
+      ]
+    },
+    {
+      "id": "mor",
+      "type": "syllable",
+      "prompt": "Palabras que contengan: MOR",
+      "filter": "MOR",
+      "audiences": [
+        "parejas",
+        "amigos",
+        "familia"
+      ]
+    },
+    {
+      "id": "dor",
+      "type": "syllable",
+      "prompt": "Palabras que contengan: DOR",
+      "filter": "DOR",
+      "audiences": [
+        "familia",
+        "amigos"
+      ]
+    },
+    {
+      "id": "pas",
+      "type": "syllable",
+      "prompt": "Palabras que contengan: PAS",
+      "filter": "PAS",
+      "audiences": [
+        "familia",
+        "parejas"
+      ]
+    },
+    {
+      "id": "cam",
+      "type": "syllable",
+      "prompt": "Palabras que contengan: CAM",
+      "filter": "CAM",
+      "audiences": [
+        "familia",
+        "amigos"
+      ]
+    },
+    {
+      "id": "sal",
+      "type": "syllable",
+      "prompt": "Palabras que contengan: SAL",
+      "filter": "SAL",
+      "audiences": [
+        "familia",
+        "amigos"
+      ]
+    },
+    {
+      "id": "pan",
+      "type": "syllable",
+      "prompt": "Palabras que contengan: PAN",
+      "filter": "PAN",
+      "audiences": [
+        "familia",
+        "amigos"
+      ]
+    },
+    {
+      "id": "can",
+      "type": "syllable",
+      "prompt": "Palabras que contengan: CAN",
+      "filter": "CAN",
+      "audiences": [
+        "familia",
+        "amigos",
+        "parejas"
+      ]
+    },
+    {
+      "id": "ten",
+      "type": "syllable",
+      "prompt": "Palabras que contengan: TEN",
+      "filter": "TEN",
+      "audiences": [
+        "familia",
+        "cerebritos"
+      ]
+    },
+    {
+      "id": "ven",
+      "type": "syllable",
+      "prompt": "Palabras que contengan: VEN",
+      "filter": "VEN",
+      "audiences": [
+        "familia",
+        "amigos"
+      ]
+    },
+    {
+      "id": "gen",
+      "type": "syllable",
+      "prompt": "Palabras que contengan: GEN",
+      "filter": "GEN",
+      "audiences": [
+        "cerebritos",
+        "familia"
+      ]
+    },
+    {
+      "id": "lin",
+      "type": "syllable",
+      "prompt": "Palabras que contengan: LIN",
+      "filter": "LIN",
+      "audiences": [
+        "familia",
+        "parejas"
+      ]
+    },
+    {
+      "id": "cor",
+      "type": "syllable",
+      "prompt": "Palabras que contengan: COR",
+      "filter": "COR",
+      "audiences": [
+        "familia",
+        "parejas"
+      ]
+    },
+    {
+      "id": "mon",
+      "type": "syllable",
+      "prompt": "Palabras que contengan: MON",
+      "filter": "MON",
+      "audiences": [
+        "familia",
+        "amigos"
+      ]
+    },
+    {
+      "id": "ros",
+      "type": "syllable",
+      "prompt": "Palabras que contengan: ROS",
+      "filter": "ROS",
+      "audiences": [
+        "familia",
+        "parejas"
+      ]
+    },
+    {
+      "id": "bal",
+      "type": "syllable",
+      "prompt": "Palabras que contengan: BAL",
+      "filter": "BAL",
+      "audiences": [
+        "familia",
+        "amigos"
+      ]
+    },
+    {
+      "id": "pel",
+      "type": "syllable",
+      "prompt": "Palabras que contengan: PEL",
+      "filter": "PEL",
+      "audiences": [
+        "familia",
+        "amigos"
+      ]
+    },
+    {
+      "id": "man",
+      "type": "syllable",
+      "prompt": "Palabras que contengan: MAN",
+      "filter": "MAN",
+      "audiences": [
+        "familia",
+        "parejas"
+      ]
+    },
+    {
+      "id": "luz",
+      "type": "syllable",
+      "prompt": "Palabras que contengan: LUZ o LUC",
+      "filter": "LU",
+      "audiences": [
+        "familia",
+        "parejas",
+        "cerebritos"
+      ]
+    },
+    {
+      "id": "sub_pre",
+      "type": "syllable",
+      "prompt": "Empiecen con: SUB-",
+      "filter": "SUB",
+      "matchType": "startsWith",
+      "audiences": [
+        "cerebritos",
+        "amigos",
+        "familia"
+      ]
+    },
+    {
+      "id": "super_pre",
+      "type": "syllable",
+      "prompt": "Empiecen con: SUPER-",
+      "filter": "SUPER",
+      "matchType": "startsWith",
+      "audiences": [
+        "familia",
+        "amigos"
+      ]
+    },
+    {
+      "id": "auto_pre",
+      "type": "syllable",
+      "prompt": "Empiecen con: AUTO-",
+      "filter": "AUTO",
+      "matchType": "startsWith",
+      "audiences": [
+        "familia",
+        "cerebritos"
+      ]
+    },
+    {
+      "id": "tele_pre",
+      "type": "syllable",
+      "prompt": "Empiecen con: TELE-",
+      "filter": "TELE",
+      "matchType": "startsWith",
+      "audiences": [
+        "familia",
+        "cerebritos"
+      ]
+    },
+    {
+      "id": "bio_pre",
+      "type": "syllable",
+      "prompt": "Empiecen con: BIO-",
+      "filter": "BIO",
+      "matchType": "startsWith",
+      "audiences": [
+        "cerebritos",
+        "familia"
+      ]
+    },
+    {
+      "id": "multi_pre",
+      "type": "syllable",
+      "prompt": "Empiecen con: MULTI-",
+      "filter": "MULTI",
+      "matchType": "startsWith",
+      "audiences": [
+        "cerebritos",
+        "amigos"
+      ]
+    },
+    {
+      "id": "anti_pre",
+      "type": "syllable",
+      "prompt": "Empiecen con: ANTI-",
+      "filter": "ANTI",
+      "matchType": "startsWith",
+      "audiences": [
+        "amigos",
+        "cerebritos",
+        "familia"
+      ]
+    },
+    {
+      "id": "micro_pre",
+      "type": "syllable",
+      "prompt": "Empiecen con: MICRO-",
+      "filter": "MICRO",
+      "matchType": "startsWith",
+      "audiences": [
+        "cerebritos",
+        "familia"
+      ]
+    },
+    {
+      "id": "cion_end",
+      "type": "syllable",
+      "prompt": "Terminen con: -CIÓN",
+      "filter": "CION",
+      "matchType": "endsWith",
+      "audiences": [
+        "familia",
+        "cerebritos",
+        "amigos"
+      ]
+    },
+    {
+      "id": "dad_end",
+      "type": "syllable",
+      "prompt": "Terminen con: -DAD",
+      "filter": "DAD",
+      "matchType": "endsWith",
+      "audiences": [
+        "familia",
+        "cerebritos",
+        "parejas"
+      ]
+    },
+    {
+      "id": "ero_end",
+      "type": "syllable",
+      "prompt": "Terminen con: -ERO",
+      "filter": "ERO",
+      "matchType": "endsWith",
+      "audiences": [
+        "familia",
+        "amigos"
+      ]
+    },
+    {
+      "id": "ita_end",
+      "type": "syllable",
+      "prompt": "Terminen con: -ITA",
+      "filter": "ITA",
+      "matchType": "endsWith",
+      "audiences": [
+        "familia",
+        "parejas"
+      ]
+    },
+    {
+      "id": "osa_end",
+      "type": "syllable",
+      "prompt": "Terminen con: -OSA",
+      "filter": "OSA",
+      "matchType": "endsWith",
+      "audiences": [
+        "familia",
+        "parejas"
+      ]
+    },
+    {
+      "id": "cat_frutas",
+      "type": "category",
+      "prompt": "Frutas o Verduras reales",
+      "filter": null,
+      "audiences": [
+        "familia",
+        "parejas"
+      ]
+    },
+    {
+      "id": "cat_paises",
+      "type": "category",
+      "prompt": "Países del mundo",
+      "filter": null,
+      "audiences": [
+        "familia",
+        "cerebritos",
+        "amigos"
+      ]
+    },
+    {
+      "id": "cat_marcas",
+      "type": "category",
+      "prompt": "Marcas de tecnología o autos",
+      "filter": null,
+      "audiences": [
+        "amigos",
+        "cerebritos",
+        "familia"
+      ]
+    },
+    {
+      "id": "cat_bebidas",
+      "type": "category",
+      "prompt": "Bebidas (con o sin alcohol)",
+      "filter": null,
+      "audiences": [
+        "amigos",
+        "parejas",
+        "familia"
+      ]
+    },
+    {
+      "id": "cat_peliculas",
+      "type": "category",
+      "prompt": "Películas o Series famosas",
+      "filter": null,
+      "audiences": [
+        "familia",
+        "amigos",
+        "parejas"
+      ]
+    },
+    {
+      "id": "cat_trabajos",
+      "type": "category",
+      "prompt": "Profesiones u Oficios",
+      "filter": null,
+      "audiences": [
+        "familia",
+        "amigos"
+      ]
+    },
+    {
+      "id": "cat_cuerpo",
+      "type": "category",
+      "prompt": "Partes del cuerpo humano",
+      "filter": null,
+      "audiences": [
+        "familia",
+        "parejas",
+        "cerebritos"
+      ]
+    },
+    {
+      "id": "cat_deportes",
+      "type": "category",
+      "prompt": "Deportes o Juegos olímpicos",
+      "filter": null,
+      "audiences": [
+        "familia",
+        "amigos"
+      ]
+    },
+    {
+      "id": "cat_musica",
+      "type": "category",
+      "prompt": "Instrumentos musicales o Géneros",
+      "filter": null,
+      "audiences": [
+        "familia",
+        "amigos",
+        "parejas"
+      ]
+    },
+    {
+      "id": "cat_cocina",
+      "type": "category",
+      "prompt": "Cosas que hay en una cocina",
+      "filter": null,
+      "audiences": [
+        "familia",
+        "parejas"
+      ]
+    },
+    {
+      "id": "cat_mentiras",
+      "type": "category",
+      "prompt": "Excusas para llegar tarde al trabajo",
+      "filter": null,
+      "audiences": [
+        "amigos",
+        "parejas"
+      ]
+    },
+    {
+      "id": "cat_super",
+      "type": "category",
+      "prompt": "Cosas que NO te puede faltar en el súper",
+      "filter": null,
+      "audiences": [
+        "familia",
+        "parejas"
+      ]
+    },
+    {
+      "id": "cat_fiesta",
+      "type": "category",
+      "prompt": "Cosas que pasan en una boda",
+      "filter": null,
+      "audiences": [
+        "parejas",
+        "amigos",
+        "familia"
+      ]
+    },
+    {
+      "id": "cat_ropa",
+      "type": "category",
+      "prompt": "Prendas de vestir o accesorios",
+      "filter": null,
+      "audiences": [
+        "familia",
+        "parejas"
+      ]
+    },
+    {
+      "id": "cat_app",
+      "type": "category",
+      "prompt": "Aplicaciones de celular o sitios web",
+      "filter": null,
+      "audiences": [
+        "amigos",
+        "cerebritos",
+        "familia"
+      ]
+    },
+    {
+      "id": "cat_colores",
+      "type": "category",
+      "prompt": "Colores o piedras preciosas",
+      "filter": null,
+      "audiences": [
+        "familia",
+        "parejas"
+      ]
+    },
+    {
+      "id": "cat_escuela",
+      "type": "category",
+      "prompt": "Cosas que llevas en una mochila",
+      "filter": null,
+      "audiences": [
+        "familia",
+        "amigos"
+      ]
     }
   ]
 }

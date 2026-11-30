@@ -1,28 +1,1176 @@
 {
   "prompts": [
-    { "word": "Gato con sombrero", "category": "Animales", "audiences": ["familia", "amigos"], "decoys": ["Perro con gafas", "Zorro elegante", "Ratón cocinero"] },
-    { "word": "Pizza con piña", "category": "Comida", "audiences": ["familia", "amigos", "parejas"], "decoys": ["Taco gigante", "Hamburguesa doble", "Pastel de fresa"] },
-    { "word": "Ovni secuestrando una vaca", "category": "Ciencia Ficción", "audiences": ["familia", "amigos", "cerebritos"], "decoys": ["Cohete en la luna", "Helicóptero nocturno", "Avión de papel"] },
-    { "word": "Pulpo tocando batería", "category": "Música", "audiences": ["familia", "amigos"], "decoys": ["Araña tejiendo", "Calamar gigante", "Cangrejo guitarrista"] },
-    { "word": "Robot tomando café", "category": "Tecnología", "audiences": ["familia", "cerebritos"], "decoys": ["Tostadora enojada", "Licuadora espacial", "Televisor antiguo"] },
-    { "word": "Tiburón en patineta", "category": "Deportes", "audiences": ["familia", "amigos"], "decoys": ["Delfín saltando", "Cocodrilo en bici", "Pingüino esquiando"] },
-    { "word": "Dinosaurio con paraguas", "category": "Prehistoria", "audiences": ["familia"], "decoys": ["Dragón durmiendo", "Lagarto gigante", "Jirafa bajo la lluvia"] },
-    { "word": "Semaforo derretido", "category": "Surrealismo", "audiences": ["amigos", "cerebritos"], "decoys": ["Reloj de Dalí", "Helado cayendo", "Farol roto"] },
-    { "word": "Taco llorando", "category": "Comida", "audiences": ["amigos", "parejas"], "decoys": ["Chile picante", "Burrito feliz", "Empanada rota"] },
-    { "word": "Fantasma en el gimnasio", "category": "Terror", "audiences": ["amigos", "familia"], "decoys": ["Momia corriendo", "Esqueleto bailando", "Sábana volando"] },
-    { "word": "Pinguino con corbata", "category": "Animales", "audiences": ["familia", "parejas"], "decoys": ["Búho profesor", "Pato elegante", "Foca aplaudiendo"] },
-    { "word": "Volcán de chocolate", "category": "Naturaleza", "audiences": ["familia", "parejas"], "decoys": ["Montaña nevada", "Fuente de soda", "Castillo de arena"] },
-    { "word": "Cactus abrazando un globo", "category": "Humor", "audiences": ["familia", "amigos", "parejas"], "decoys": ["Piña con lentes", "Árbol en maceta", "Erizo asustado"] },
-    { "word": "Cena romántica a la luz de velas", "category": "Romance", "audiences": ["parejas"], "decoys": ["Desayuno en la cama", "Picnic en el parque", "Brindis de año nuevo"] },
-    { "word": "Corazón roto con curita", "category": "Romance", "audiences": ["parejas", "amigos"], "decoys": ["Carta de amor", "Anillo perdido", "Manzana mordida"] },
-    { "word": "Agujero negro tragando estrellas", "category": "Espacio", "audiences": ["cerebritos", "familia"], "decoys": ["Eclipse solar", "Remolino marino", "Ojo gigante"] },
-    { "word": "Científico loco con matraz", "category": "Ciencia", "audiences": ["cerebritos", "familia"], "decoys": ["Mago con poción", "Chef probando sopa", "Alquimista antiguo"] },
-    { "word": "Caballo de Troya", "category": "Historia", "audiences": ["cerebritos"], "decoys": ["Carreta medieval", "Jirafa de madera", "Castillo fortificado"] },
-    { "word": "Sirenita cargando el celular", "category": "Fantasía", "audiences": ["amigos", "parejas"], "decoys": ["Pez con audífonos", "Medusa brillante", "Hada con laptop"] },
-    { "word": "Abuela ninja", "category": "Acción", "audiences": ["amigos", "familia"], "decoys": ["Chef con cuchillos", "Pirata en silla", "Samurái con bastón"] },
-    { "word": "Llamarada de dragón", "category": "Fantasía", "audiences": ["familia", "amigos"], "decoys": ["Faro encendido", "Fogata nocturna", "Cohete despegando"] },
-    { "word": "Escalera al cielo", "category": "Símbolos", "audiences": ["parejas", "cerebritos"], "decoys": ["Tobogán gigante", "Puente colgante", "Torre inclinada"] },
-    { "word": "Monstruo debajo de la cama", "category": "Terror", "audiences": ["familia", "amigos"], "decoys": ["Perro escondido", "Zapato perdido", "Sombra en la puerta"] },
-    { "word": "Bomba con mecha encendida", "category": "Acción", "audiences": ["familia", "amigos", "cerebritos"], "decoys": ["Sandía con vela", "Olla hirviendo", "Balón pinchado"] }
+    {
+      "word": "Gato con sombrero",
+      "category": "Animales",
+      "audiences": [
+        "familia",
+        "amigos"
+      ],
+      "decoys": [
+        "Perro con gafas",
+        "Zorro elegante",
+        "Ratón cocinero"
+      ]
+    },
+    {
+      "word": "Pizza con piña",
+      "category": "Comida",
+      "audiences": [
+        "familia",
+        "amigos",
+        "parejas"
+      ],
+      "decoys": [
+        "Taco gigante",
+        "Hamburguesa doble",
+        "Pastel de fresa"
+      ]
+    },
+    {
+      "word": "Ovni secuestrando una vaca",
+      "category": "Ciencia Ficción",
+      "audiences": [
+        "familia",
+        "amigos",
+        "cerebritos"
+      ],
+      "decoys": [
+        "Cohete en la luna",
+        "Helicóptero nocturno",
+        "Avión de papel"
+      ]
+    },
+    {
+      "word": "Pulpo tocando batería",
+      "category": "Música",
+      "audiences": [
+        "familia",
+        "amigos"
+      ],
+      "decoys": [
+        "Araña tejiendo",
+        "Calamar gigante",
+        "Cangrejo guitarrista"
+      ]
+    },
+    {
+      "word": "Robot tomando café",
+      "category": "Tecnología",
+      "audiences": [
+        "familia",
+        "cerebritos"
+      ],
+      "decoys": [
+        "Tostadora enojada",
+        "Licuadora espacial",
+        "Televisor antiguo"
+      ]
+    },
+    {
+      "word": "Tiburón en patineta",
+      "category": "Deportes",
+      "audiences": [
+        "familia",
+        "amigos"
+      ],
+      "decoys": [
+        "Delfín saltando",
+        "Cocodrilo en bici",
+        "Pingüino esquiando"
+      ]
+    },
+    {
+      "word": "Dinosaurio con paraguas",
+      "category": "Prehistoria",
+      "audiences": [
+        "familia"
+      ],
+      "decoys": [
+        "Dragón durmiendo",
+        "Lagarto gigante",
+        "Jirafa bajo la lluvia"
+      ]
+    },
+    {
+      "word": "Semaforo derretido",
+      "category": "Surrealismo",
+      "audiences": [
+        "amigos",
+        "cerebritos"
+      ],
+      "decoys": [
+        "Reloj de Dalí",
+        "Helado cayendo",
+        "Farol roto"
+      ]
+    },
+    {
+      "word": "Taco llorando",
+      "category": "Comida",
+      "audiences": [
+        "amigos",
+        "parejas"
+      ],
+      "decoys": [
+        "Chile picante",
+        "Burrito feliz",
+        "Empanada rota"
+      ]
+    },
+    {
+      "word": "Fantasma en el gimnasio",
+      "category": "Terror",
+      "audiences": [
+        "amigos",
+        "familia"
+      ],
+      "decoys": [
+        "Momia corriendo",
+        "Esqueleto bailando",
+        "Sábana volando"
+      ]
+    },
+    {
+      "word": "Pinguino con corbata",
+      "category": "Animales",
+      "audiences": [
+        "familia",
+        "parejas"
+      ],
+      "decoys": [
+        "Búho profesor",
+        "Pato elegante",
+        "Foca aplaudiendo"
+      ]
+    },
+    {
+      "word": "Volcán de chocolate",
+      "category": "Naturaleza",
+      "audiences": [
+        "familia",
+        "parejas"
+      ],
+      "decoys": [
+        "Montaña nevada",
+        "Fuente de soda",
+        "Castillo de arena"
+      ]
+    },
+    {
+      "word": "Cactus abrazando un globo",
+      "category": "Humor",
+      "audiences": [
+        "familia",
+        "amigos",
+        "parejas"
+      ],
+      "decoys": [
+        "Piña con lentes",
+        "Árbol en maceta",
+        "Erizo asustado"
+      ]
+    },
+    {
+      "word": "Cena romántica a la luz de velas",
+      "category": "Romance",
+      "audiences": [
+        "parejas"
+      ],
+      "decoys": [
+        "Desayuno en la cama",
+        "Picnic en el parque",
+        "Brindis de año nuevo"
+      ]
+    },
+    {
+      "word": "Corazón roto con curita",
+      "category": "Romance",
+      "audiences": [
+        "parejas",
+        "amigos"
+      ],
+      "decoys": [
+        "Carta de amor",
+        "Anillo perdido",
+        "Manzana mordida"
+      ]
+    },
+    {
+      "word": "Agujero negro tragando estrellas",
+      "category": "Espacio",
+      "audiences": [
+        "cerebritos",
+        "familia"
+      ],
+      "decoys": [
+        "Eclipse solar",
+        "Remolino marino",
+        "Ojo gigante"
+      ]
+    },
+    {
+      "word": "Científico loco con matraz",
+      "category": "Ciencia",
+      "audiences": [
+        "cerebritos",
+        "familia"
+      ],
+      "decoys": [
+        "Mago con poción",
+        "Chef probando sopa",
+        "Alquimista antiguo"
+      ]
+    },
+    {
+      "word": "Caballo de Troya",
+      "category": "Historia",
+      "audiences": [
+        "cerebritos"
+      ],
+      "decoys": [
+        "Carreta medieval",
+        "Jirafa de madera",
+        "Castillo fortificado"
+      ]
+    },
+    {
+      "word": "Sirenita cargando el celular",
+      "category": "Fantasía",
+      "audiences": [
+        "amigos",
+        "parejas"
+      ],
+      "decoys": [
+        "Pez con audífonos",
+        "Medusa brillante",
+        "Hada con laptop"
+      ]
+    },
+    {
+      "word": "Abuela ninja",
+      "category": "Acción",
+      "audiences": [
+        "amigos",
+        "familia"
+      ],
+      "decoys": [
+        "Chef con cuchillos",
+        "Pirata en silla",
+        "Samurái con bastón"
+      ]
+    },
+    {
+      "word": "Llamarada de dragón",
+      "category": "Fantasía",
+      "audiences": [
+        "familia",
+        "amigos"
+      ],
+      "decoys": [
+        "Faro encendido",
+        "Fogata nocturna",
+        "Cohete despegando"
+      ]
+    },
+    {
+      "word": "Escalera al cielo",
+      "category": "Símbolos",
+      "audiences": [
+        "parejas",
+        "cerebritos"
+      ],
+      "decoys": [
+        "Tobogán gigante",
+        "Puente colgante",
+        "Torre inclinada"
+      ]
+    },
+    {
+      "word": "Monstruo debajo de la cama",
+      "category": "Terror",
+      "audiences": [
+        "familia",
+        "amigos"
+      ],
+      "decoys": [
+        "Perro escondido",
+        "Zapato perdido",
+        "Sombra en la puerta"
+      ]
+    },
+    {
+      "word": "Bomba con mecha encendida",
+      "category": "Acción",
+      "audiences": [
+        "familia",
+        "amigos",
+        "cerebritos"
+      ],
+      "decoys": [
+        "Sandía con vela",
+        "Olla hirviendo",
+        "Balón pinchado"
+      ]
+    },
+    {
+      "word": "Perro con lentes oscuros",
+      "category": "Animales",
+      "audiences": [
+        "familia",
+        "amigos"
+      ],
+      "decoys": [
+        "Gato pirata",
+        "Oso con bufanda",
+        "Zorro dormido"
+      ]
+    },
+    {
+      "word": "Cohete aterrizando en queso",
+      "category": "Espacio",
+      "audiences": [
+        "familia",
+        "cerebritos"
+      ],
+      "decoys": [
+        "Satélite espacial",
+        "Luna creciente",
+        "Platillo volador"
+      ]
+    },
+    {
+      "word": "Sirena tomando café",
+      "category": "Fantasía",
+      "audiences": [
+        "familia",
+        "parejas",
+        "amigos"
+      ],
+      "decoys": [
+        "Hada en patineta",
+        "Pulpo con sombrero",
+        "Ballena saltando"
+      ]
+    },
+    {
+      "word": "Hamburguesa gigante caminando",
+      "category": "Comida",
+      "audiences": [
+        "familia",
+        "amigos"
+      ],
+      "decoys": [
+        "Papas fritas bravas",
+        "Hot dog triste",
+        "Donas voladoras"
+      ]
+    },
+    {
+      "word": "Fantasma atrapado en aspiradora",
+      "category": "Terror",
+      "audiences": [
+        "familia",
+        "amigos"
+      ],
+      "decoys": [
+        "Vampiro con paraguas",
+        "Momia en bicicleta",
+        "Calabaza riendo"
+      ]
+    },
+    {
+      "word": "Jirafa usando bufanda enorme",
+      "category": "Animales",
+      "audiences": [
+        "familia"
+      ],
+      "decoys": [
+        "Elefante en patines",
+        "Cebra con botas",
+        "Camello sediento"
+      ]
+    },
+    {
+      "word": "Castillo flotando en nube",
+      "category": "Fantasía",
+      "audiences": [
+        "familia",
+        "parejas"
+      ],
+      "decoys": [
+        "Casa del árbol",
+        "Faro en tormenta",
+        "Iglú con chimenea"
+      ]
+    },
+    {
+      "word": "Astronauta sacando a pasear perro",
+      "category": "Espacio",
+      "audiences": [
+        "familia",
+        "cerebritos"
+      ],
+      "decoys": [
+        "Buzo buscando tesoro",
+        "Bombero en escalera",
+        "Robot barriendo"
+      ]
+    },
+    {
+      "word": "Caracol cohete turbo",
+      "category": "Humor",
+      "audiences": [
+        "familia",
+        "amigos"
+      ],
+      "decoys": [
+        "Tortuga con jetpack",
+        "Gusano con corona",
+        "Mariquita dormida"
+      ]
+    },
+    {
+      "word": "Plátano resbalándose solo",
+      "category": "Humor",
+      "audiences": [
+        "familia",
+        "amigos"
+      ],
+      "decoys": [
+        "Manzana con gusano",
+        "Sandía cuadrada",
+        "Piña bailando"
+      ]
+    },
+    {
+      "word": "Vampiro comiendo ajo por error",
+      "category": "Terror",
+      "audiences": [
+        "amigos",
+        "familia"
+      ],
+      "decoys": [
+        "Hombre lobo peluquero",
+        "Bruja sin escoba",
+        "Esqueleto en playa"
+      ]
+    },
+    {
+      "word": "Submarino amarillo con periscopio",
+      "category": "Transporte",
+      "audiences": [
+        "familia",
+        "cerebritos"
+      ],
+      "decoys": [
+        "Barco pirata",
+        "Avión de papel",
+        "Tren bala"
+      ]
+    },
+    {
+      "word": "Boda bajo el agua",
+      "category": "Romance",
+      "audiences": [
+        "parejas",
+        "familia"
+      ],
+      "decoys": [
+        "Cena en globo",
+        "Picnic nocturno",
+        "Serenata en balcón"
+      ]
+    },
+    {
+      "word": "Pareja atrapada en isla desierta",
+      "category": "Romance",
+      "audiences": [
+        "parejas",
+        "amigos"
+      ],
+      "decoys": [
+        "Camping bajo estrellas",
+        "Cabaña nevada",
+        "Velero en calma"
+      ]
+    },
+    {
+      "word": "Gato derribando árbol navideño",
+      "category": "Familia",
+      "audiences": [
+        "familia",
+        "amigos"
+      ],
+      "decoys": [
+        "Perro abriendo regalos",
+        "Muñeco de nieve",
+        "Trineo veloz"
+      ]
+    },
+    {
+      "word": "Canguro boxeador con guantes",
+      "category": "Deportes",
+      "audiences": [
+        "familia",
+        "amigos"
+      ],
+      "decoys": [
+        "Gorila pesista",
+        "Oso karateca",
+        "Tigre futbolista"
+      ]
+    },
+    {
+      "word": "Helado derretido bajo el sol",
+      "category": "Comida",
+      "audiences": [
+        "familia",
+        "parejas"
+      ],
+      "decoys": [
+        "Paleta mordida",
+        "Malteada gigante",
+        "Pastel caído"
+      ]
+    },
+    {
+      "word": "Robot cocinando panqueques",
+      "category": "Tecnología",
+      "audiences": [
+        "familia",
+        "cerebritos"
+      ],
+      "decoys": [
+        "Chef malabarista",
+        "Horno explosivo",
+        "Tostadora triste"
+      ]
+    },
+    {
+      "word": "Dragón apagando velitas de pastel",
+      "category": "Fantasía",
+      "audiences": [
+        "familia",
+        "amigos"
+      ],
+      "decoys": [
+        "Dinosaurio cocinero",
+        "Unicornio pintando",
+        "Fénix resfriado"
+      ]
+    },
+    {
+      "word": "Mapache asaltando bote basura",
+      "category": "Humor",
+      "audiences": [
+        "amigos",
+        "familia"
+      ],
+      "decoys": [
+        "Ardilla con nuez",
+        "Zorrillo escondido",
+        "Cuervo ladrón"
+      ]
+    },
+    {
+      "word": "Mago sacando elefante del sombrero",
+      "category": "Espectáculo",
+      "audiences": [
+        "familia",
+        "amigos"
+      ],
+      "decoys": [
+        "Payaso en monociclo",
+        "Malabarista torpe",
+        "Domador asustado"
+      ]
+    },
+    {
+      "word": "Científico inventando poción burbujeante",
+      "category": "Ciencia",
+      "audiences": [
+        "cerebritos",
+        "familia"
+      ],
+      "decoys": [
+        "Médico con lupa",
+        "Chef probando caldo",
+        "Alquimista dormido"
+      ]
+    },
+    {
+      "word": "Pez pescando a un humano",
+      "category": "Surrealismo",
+      "audiences": [
+        "amigos",
+        "cerebritos"
+      ],
+      "decoys": [
+        "Pato cazador",
+        "Cangrejo fotógrafo",
+        "Ballena volando"
+      ]
+    },
+    {
+      "word": "Despertador huyendo con patas",
+      "category": "Humor",
+      "audiences": [
+        "familia",
+        "amigos",
+        "parejas"
+      ],
+      "decoys": [
+        "Celular llorando",
+        "Cama saltando",
+        "Taza de café"
+      ]
+    },
+    {
+      "word": "Búho graduado leyendo libro",
+      "category": "Animales",
+      "audiences": [
+        "familia",
+        "cerebritos"
+      ],
+      "decoys": [
+        "Zorro profesor",
+        "Loro periodista",
+        "Ratón bibliotecario"
+      ]
+    },
+    {
+      "word": "Globo aerostático en llamas",
+      "category": "Acción",
+      "audiences": [
+        "amigos",
+        "cerebritos"
+      ],
+      "decoys": [
+        "Cometa sin hilo",
+        "Paracaídas roto",
+        "Dirigible antiguo"
+      ]
+    },
+    {
+      "word": "Esqueleto tomando baño de burbujas",
+      "category": "Terror",
+      "audiences": [
+        "amigos",
+        "parejas"
+      ],
+      "decoys": [
+        "Momia tomando sol",
+        "Fantasma planchando",
+        "Zombi pescando"
+      ]
+    },
+    {
+      "word": "Ladrón tropezando con su costal",
+      "category": "Humor",
+      "audiences": [
+        "familia",
+        "amigos"
+      ],
+      "decoys": [
+        "Detective dormido",
+        "Policía en patines",
+        "Espía escondido"
+      ]
+    },
+    {
+      "word": "Árbol dando billetes en lugar de hojas",
+      "category": "Surrealismo",
+      "audiences": [
+        "amigos",
+        "cerebritos"
+      ],
+      "decoys": [
+        "Nube lloviendo monedas",
+        "Fuente mágica",
+        "Cofre enterrado"
+      ]
+    },
+    {
+      "word": "Pato manejando un tanque",
+      "category": "Acción",
+      "audiences": [
+        "amigos",
+        "familia"
+      ],
+      "decoys": [
+        "Ganso con casco",
+        "Pollito con escudo",
+        "Pavoreal rey"
+      ]
+    },
+    {
+      "word": "Sushi bailando con palillos",
+      "category": "Comida",
+      "audiences": [
+        "amigos",
+        "parejas"
+      ],
+      "decoys": [
+        "Taco volador",
+        "Spaghetti enredado",
+        "Avocado feliz"
+      ]
+    },
+    {
+      "word": "Ninja cortando sandía al aire",
+      "category": "Acción",
+      "audiences": [
+        "familia",
+        "amigos"
+      ],
+      "decoys": [
+        "Samurái cocinero",
+        "Pirata espadachín",
+        "Caballero medieval"
+      ]
+    },
+    {
+      "word": "Camello con dos tinacos encima",
+      "category": "Humor",
+      "audiences": [
+        "familia",
+        "amigos"
+      ],
+      "decoys": [
+        "Burro cargado",
+        "Llama con lentes",
+        "Caballo con alas"
+      ]
+    },
+    {
+      "word": "Dinosaurio jugando videojuegos",
+      "category": "Humor",
+      "audiences": [
+        "familia",
+        "amigos"
+      ],
+      "decoys": [
+        "Monstruo con control",
+        "Robot en arcades",
+        "Pulpo con teclado"
+      ]
+    },
+    {
+      "word": "Nube cargando lluvia sobre una sola persona",
+      "category": "Humor",
+      "audiences": [
+        "familia",
+        "parejas",
+        "amigos"
+      ],
+      "decoys": [
+        "Arcoíris roto",
+        "Sol con lentes",
+        "Rayo furioso"
+      ]
+    },
+    {
+      "word": "Corazón latiendo con audífonos",
+      "category": "Romance",
+      "audiences": [
+        "parejas",
+        "amigos"
+      ],
+      "decoys": [
+        "Nota musical volando",
+        "Radio retro",
+        "Guitarra eléctrica"
+      ]
+    },
+    {
+      "word": "Cama convirtiéndose en barco",
+      "category": "Fantasía",
+      "audiences": [
+        "familia",
+        "parejas"
+      ],
+      "decoys": [
+        "Sofá volador",
+        "Silla cohete",
+        "Bañera submarina"
+      ]
+    },
+    {
+      "word": "Tortuga ganando carrera en Fórmula 1",
+      "category": "Deportes",
+      "audiences": [
+        "familia",
+        "amigos"
+      ],
+      "decoys": [
+        "Liebre cansada",
+        "Caracol con casco",
+        "Erizo rodando"
+      ]
+    },
+    {
+      "word": "Lámpara de genio echando humo",
+      "category": "Fantasía",
+      "audiences": [
+        "familia",
+        "amigos"
+      ],
+      "decoys": [
+        "Tetera silbando",
+        "Volcán dormido",
+        "Olla mágica"
+      ]
+    },
+    {
+      "word": "Pirata buscando Wi-Fi con mapa",
+      "category": "Humor",
+      "audiences": [
+        "amigos",
+        "cerebritos"
+      ],
+      "decoys": [
+        "Explorador perdido",
+        "Astronauta sin señal",
+        "Vikingo selfie"
+      ]
+    },
+    {
+      "word": "Pinguino tomando bronceador en playa",
+      "category": "Humor",
+      "audiences": [
+        "familia",
+        "amigos"
+      ],
+      "decoys": [
+        "Oso polar en piscina",
+        "Morsa en hamaca",
+        "Foca surfista"
+      ]
+    },
+    {
+      "word": "Perro disfrazado de taco",
+      "category": "Comida",
+      "audiences": [
+        "familia",
+        "parejas"
+      ],
+      "decoys": [
+        "Gato en pan de caja",
+        "Hamster en dona",
+        "Conejo en taza"
+      ]
+    },
+    {
+      "word": "Mano gigante atrapando estrella fugaz",
+      "category": "Espacio",
+      "audiences": [
+        "parejas",
+        "cerebritos"
+      ],
+      "decoys": [
+        "Red de mariposas",
+        "Telescopio roto",
+        "Planeta con anillo"
+      ]
+    },
+    {
+      "word": "Microscopio viendo un dinosaurio",
+      "category": "Ciencia",
+      "audiences": [
+        "cerebritos",
+        "familia"
+      ],
+      "decoys": [
+        "Lupa quemando hoja",
+        "Tubo de ensayo",
+        "ADN enrollado"
+      ]
+    },
+    {
+      "word": "Balón de fútbol rompiendo ventana",
+      "category": "Familia",
+      "audiences": [
+        "familia",
+        "amigos"
+      ],
+      "decoys": [
+        "Bate de béisbol",
+        "Raqueta rota",
+        "Canasta derrumbada"
+      ]
+    },
+    {
+      "word": "Sombrero de bruja con gato adentro",
+      "category": "Terror",
+      "audiences": [
+        "familia",
+        "parejas"
+      ],
+      "decoys": [
+        "Caldero burbujeando",
+        "Escoba voladora",
+        "Murciélago dormido"
+      ]
+    },
+    {
+      "word": "Tren cruzando un puente largo",
+      "category": "Transporte",
+      "audiences": [
+        "familia",
+        "cerebritos"
+      ],
+      "decoys": [
+        "Tranvía antiguo",
+        "Teleférico alto",
+        "Barco de vapor"
+      ]
+    },
+    {
+      "word": "Pared pintada con graffiti arcoíris",
+      "category": "Arte",
+      "audiences": [
+        "amigos",
+        "parejas"
+      ],
+      "decoys": [
+        "Caballete pintando",
+        "Brocha gigante",
+        "Estatua moderna"
+      ]
+    },
+    {
+      "word": "Reloj con alas saliendo por ventana",
+      "category": "Surrealismo",
+      "audiences": [
+        "cerebritos",
+        "parejas"
+      ],
+      "decoys": [
+        "Calendario ardiendo",
+        "Balanza desigual",
+        "Brújula loca"
+      ]
+    },
+    {
+      "word": "Serpiente tragándose una bicicleta",
+      "category": "Surrealismo",
+      "audiences": [
+        "amigos",
+        "cerebritos"
+      ],
+      "decoys": [
+        "Cocodrilo con despertador",
+        "Tiburón con bota",
+        "Pelícano lleno"
+      ]
+    },
+    {
+      "word": "Pajaro carpintero taladrando poste metálico",
+      "category": "Humor",
+      "audiences": [
+        "familia",
+        "amigos"
+      ],
+      "decoys": [
+        "Castor mordiendo piedra",
+        "Ardilla sin dientes",
+        "Águila mareada"
+      ]
+    },
+    {
+      "word": "Chef haciendo malabares con huevos",
+      "category": "Comida",
+      "audiences": [
+        "familia",
+        "amigos"
+      ],
+      "decoys": [
+        "Mesero cayendo platos",
+        "Panadero enharinado",
+        "Pizzero girando masa"
+      ]
+    },
+    {
+      "word": "Faro guiando barco de papel",
+      "category": "Arte",
+      "audiences": [
+        "parejas",
+        "familia"
+      ],
+      "decoys": [
+        "Botella en el mar",
+        "Ancla gigante",
+        "Ola enorme"
+      ]
+    },
+    {
+      "word": "Llave gigante abriendo un planeta",
+      "category": "Símbolos",
+      "audiences": [
+        "cerebritos",
+        "parejas"
+      ],
+      "decoys": [
+        "Candado espacial",
+        "Puerta en nubes",
+        "Reloj solar"
+      ]
+    },
+    {
+      "word": "Silla vacía en cine comiendo sola",
+      "category": "Humor",
+      "audiences": [
+        "amigos",
+        "parejas"
+      ],
+      "decoys": [
+        "Palomitas con ojos",
+        "Pantalla apagada",
+        "Proyector antiguo"
+      ]
+    },
+    {
+      "word": "Gallo gritando con megáfono",
+      "category": "Humor",
+      "audiences": [
+        "familia",
+        "amigos"
+      ],
+      "decoys": [
+        "Despertador gigante",
+        "Trompeta ruidosa",
+        "Pato con sirena"
+      ]
+    },
+    {
+      "word": "Lobo feroz soplando casa de ladrillos",
+      "category": "Cuentos",
+      "audiences": [
+        "familia"
+      ],
+      "decoys": [
+        "Tres cerditos",
+        "Caperucita",
+        "Ogro en puente"
+      ]
+    },
+    {
+      "word": "Cerebro levantando pesas en gimnasio",
+      "category": "Ciencia",
+      "audiences": [
+        "cerebritos",
+        "amigos"
+      ],
+      "decoys": [
+        "Libro con músculos",
+        "Bombilla encendida",
+        "Calculadora corriendo"
+      ]
+    },
+    {
+      "word": "Taza de café convertida en piscina",
+      "category": "Humor",
+      "audiences": [
+        "amigos",
+        "parejas",
+        "cerebritos"
+      ],
+      "decoys": [
+        "Dona salvavidas",
+        "Cuchara trampolín",
+        "Azucarero bote"
+      ]
+    },
+    {
+      "word": "Volcán haciendo erupción de corazones",
+      "category": "Romance",
+      "audiences": [
+        "parejas",
+        "familia"
+      ],
+      "decoys": [
+        "Arco de cupido",
+        "Lluvia de rosas",
+        "Fuegos artificiales"
+      ]
+    },
+    {
+      "word": "Abuela ganando en patineta",
+      "category": "Acción",
+      "audiences": [
+        "familia",
+        "amigos"
+      ],
+      "decoys": [
+        "Abuelo DJ",
+        "Perro surfista",
+        "Bebé levantando pesa"
+      ]
+    },
+    {
+      "word": "Cámara fotográfica estornudando flash",
+      "category": "Humor",
+      "audiences": [
+        "amigos",
+        "familia"
+      ],
+      "decoys": [
+        "Televisor enojado",
+        "Móvil derritiéndose",
+        "Parlante bailando"
+      ]
+    },
+    {
+      "word": "Zanahoria escondiéndose de un conejo",
+      "category": "Humor",
+      "audiences": [
+        "familia",
+        "amigos"
+      ],
+      "decoys": [
+        "Queso con casco",
+        "Pescado disfrazado",
+        "Plátano corriendo"
+      ]
+    },
+    {
+      "word": "Edificio balanceándose en cuerda floja",
+      "category": "Surrealismo",
+      "audiences": [
+        "cerebritos",
+        "amigos"
+      ],
+      "decoys": [
+        "Torre inclinada",
+        "Puente colgante",
+        "Grúa gigante"
+      ]
+    },
+    {
+      "word": "Pareja compartiendo audífonos bajo lluvia",
+      "category": "Romance",
+      "audiences": [
+        "parejas"
+      ],
+      "decoys": [
+        "Paraguas compartido",
+        "Banca en parque",
+        "Café en invierno"
+      ]
+    },
+    {
+      "word": "Piñata persiguiendo a los niños",
+      "category": "Humor",
+      "audiences": [
+        "familia",
+        "amigos"
+      ],
+      "decoys": [
+        "Pastel con patas",
+        "Globo gigante",
+        "Regalo mordelón"
+      ]
+    }
   ]
 }

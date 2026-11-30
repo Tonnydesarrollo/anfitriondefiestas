@@ -62,7 +62,7 @@ export class ImpostorSilicio extends BasePartyGame {
     const db = loadContent('impostor-silicio');
     const audience = this.room.audience || 'familia';
     const pool = db[audience] || db.familia || [];
-    const [picked] = drawUnusedItems(pool, this.usedWordKeys, 1, item => item.word);
+    const [picked] = drawUnusedItems(pool, this.usedWordKeys, 1, item => item.word, this.getRoomContentHistory(), this.id);
     this.currentWordData = picked || { category: 'Fiesta', word: 'Pizza', hint: 'Comida', decoys: ['Tacos', 'Sushi', 'Pasta'] };
 
     // Rotate secret Impostor cleanly every round!

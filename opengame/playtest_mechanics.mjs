@@ -285,6 +285,28 @@ async function runPlaytest() {
     sim.close();
   }
 
+  // TEST 8: Cross-match non-repetition in same room across 5 consecutive rematches of Trivia
+  {
+    const sim = await setupRoom('trivia-caotica', ['Ana', 'Beto']);
+    const seenQuestions = new Set();
+    for (let m = 0; m < 5; m++) {
+      await new Promise(r => sim.host.emit('host:start_game', {}, r));
+      await sleep(100);
+      sim.host.emit('host:skip_timer'); // HOW_TO_PLAY -> INTRO (round 1 draws question)
+      await sleep(150);
+      const q = sim.getHost()?.game?.question;
+      if (q) seenQuestions.add(q);
+      sim.host.emit('host:restart_game');
+      await sleep(150);
+    }
+    findings.push({
+      game: 'cross-match-non-repetition (5 rematches same room)',
+      passed: seenQuestions.size === 5,
+      uniqueRound1QuestionsAcross5Rematches: seenQuestions.size
+    });
+    sim.close();
+  }
+
   console.log('\n=== OPENGAME PLAYTEST MECHANICS REPORT ===');
   console.log(JSON.stringify(findings, null, 2));
   const failed = findings.filter(f => !f.passed);

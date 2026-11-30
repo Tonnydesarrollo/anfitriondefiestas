@@ -131,6 +131,204 @@
         "Pantalón",
         "Sombrero"
       ]
+    },
+    {
+      "category": "Comida Callejera",
+      "word": "Tamal",
+      "hint": "Envuelto en hoja y cocido al vapor",
+      "decoys": [
+        "Taco",
+        "Quesadilla",
+        "Empanada",
+        "Arepita"
+      ]
+    },
+    {
+      "category": "Lugares de la Casa",
+      "word": "Sótano",
+      "hint": "Debajo de todo y lleno de cajas",
+      "decoys": [
+        "Ático",
+        "Balcón",
+        "Cochera",
+        "Jardín"
+      ]
+    },
+    {
+      "category": "Profesiones",
+      "word": "Dentista",
+      "hint": "Revisa algo blanco con luz",
+      "decoys": [
+        "Médico",
+        "Veterinario",
+        "Peluquero",
+        "Chef"
+      ]
+    },
+    {
+      "category": "Instrumentos",
+      "word": "Acordeón",
+      "hint": "Se abre y se cierra con aire",
+      "decoys": [
+        "Trompeta",
+        "Piano",
+        "Violín",
+        "Batería"
+      ]
+    },
+    {
+      "category": "Frutas",
+      "word": "Sandía",
+      "hint": "Pesada, verde afuera y roja adentro",
+      "decoys": [
+        "Melón",
+        "Piña",
+        "Papaya",
+        "Calabaza"
+      ]
+    },
+    {
+      "category": "Transporte",
+      "word": "Submarino",
+      "hint": "Viaja escondido bajo el agua",
+      "decoys": [
+        "Barco",
+        "Yate",
+        "Ferry",
+        "Lancha"
+      ]
+    },
+    {
+      "category": "Fiesta",
+      "word": "Piñata",
+      "hint": "Se rompe con los ojos vendados",
+      "decoys": [
+        "Pastel",
+        "Globo",
+        "Confeti",
+        "Carrusel"
+      ]
+    },
+    {
+      "category": "Deportes",
+      "word": "Natación",
+      "hint": "Requiere gorra, gafas y carriles",
+      "decoys": [
+        "Clavados",
+        "Surf",
+        "Waterpolo",
+        "Remo"
+      ]
+    },
+    {
+      "category": "Naturaleza",
+      "word": "Volcán",
+      "hint": "Duerme tranquilo hasta que despierta caliente",
+      "decoys": [
+        "Montaña",
+        "Géiser",
+        "Cráter",
+        "Desierto"
+      ]
+    },
+    {
+      "category": "Animales",
+      "word": "Camaleón",
+      "hint": "Cambia de traje según donde se pare",
+      "decoys": [
+        "Iguana",
+        "Lagartija",
+        "Gecko",
+        "Serpiente"
+      ]
+    },
+    {
+      "category": "Ropa",
+      "word": "Impermeable",
+      "hint": "Solo sale del clóset en días grises",
+      "decoys": [
+        "Bufanda",
+        "Suéter",
+        "Abrigo",
+        "Paraguas"
+      ]
+    },
+    {
+      "category": "Electrodomésticos",
+      "word": "Licuadora",
+      "hint": "Hace mucho ruido girando cuchillas",
+      "decoys": [
+        "Batidora",
+        "Tostadora",
+        "Microondas",
+        "Cafetera"
+      ]
+    },
+    {
+      "category": "Juegos",
+      "word": "Ajedrez",
+      "hint": "Guerra silenciosa sobre 64 cuadros",
+      "decoys": [
+        "Damas",
+        "Dominó",
+        "Póker",
+        "Lotería"
+      ]
+    },
+    {
+      "category": "Ciencia Ficción",
+      "word": "Extraterrestre",
+      "hint": "Viene de visita sin pasaporte humano",
+      "decoys": [
+        "Astronauta",
+        "Robot",
+        "Androide",
+        "Mutante"
+      ]
+    },
+    {
+      "category": "Postres",
+      "word": "Churros",
+      "hint": "Crujientes, largos y con azúcar",
+      "decoys": [
+        "Donas",
+        "Waffles",
+        "Crepas",
+        "Galletas"
+      ]
+    },
+    {
+      "category": "Escenarios",
+      "word": "Circo",
+      "hint": "Carpas rayadas, malabares y acróbatas",
+      "decoys": [
+        "Teatro",
+        "Museo",
+        "Cine",
+        "Zoológico"
+      ]
+    },
+    {
+      "category": "Objetos Cotidianos",
+      "word": "Espejo",
+      "hint": "Te imita sin hacer ruido",
+      "decoys": [
+        "Ventana",
+        "Cuadro",
+        "Televisor",
+        "Retrato"
+      ]
+    },
+    {
+      "category": "Estaciones",
+      "word": "Otoño",
+      "hint": "Alfombra de hojas secas en el suelo",
+      "decoys": [
+        "Primavera",
+        "Invierno",
+        "Verano",
+        "Lluvia"
+      ]
     }
   ],
   "amigos": [
@@ -265,6 +463,204 @@
         "Comprar sartenes caros",
         "Elegir lavadora"
       ]
+    },
+    {
+      "category": "Vida Nocturna",
+      "word": "Karaoke",
+      "hint": "Micrófono prestado y cero vergüenza",
+      "decoys": [
+        "Antro",
+        "Concierto",
+        "Bar",
+        "Serenata"
+      ]
+    },
+    {
+      "category": "Chats y Redes",
+      "word": "Sticker",
+      "hint": "Imagen rápida para no contestar con texto",
+      "decoys": [
+        "Meme",
+        "Gif",
+        "Emoji",
+        "Audio"
+      ]
+    },
+    {
+      "category": "Excusas",
+      "word": "No había señal",
+      "hint": "Justificación clásica por desaparecer horas",
+      "decoys": [
+        "Me quedé dormido",
+        "Había tráfico",
+        "Se murió la pila",
+        "Olvidé el cel"
+      ]
+    },
+    {
+      "category": "Antojos",
+      "word": "Tacos al pastor",
+      "hint": "Se piden tarde de noche con piña o salsa",
+      "decoys": [
+        "Hamburguesa",
+        "Hot dog",
+        "Alitas",
+        "Chilaquiles"
+      ]
+    },
+    {
+      "category": "Viajes",
+      "word": "Maleta documentada",
+      "hint": "Siempre temes que se pierda en la banda",
+      "decoys": [
+        "Mochila",
+        "Pasaporte",
+        "Boleto",
+        "Aduana"
+      ]
+    },
+    {
+      "category": "Trabajo / Escuela",
+      "word": "Lunes",
+      "hint": "El día más odiado del calendario",
+      "decoys": [
+        "Examen",
+        "Junta",
+        "Despertador",
+        "Tráfico"
+      ]
+    },
+    {
+      "category": "Caos Doméstico",
+      "word": "Roomie desordenado",
+      "hint": "Deja trastes 'remojando' tres días",
+      "decoys": [
+        "Vecino ruidoso",
+        "Casero",
+        "Plomero",
+        "Perro"
+      ]
+    },
+    {
+      "category": "Compras",
+      "word": "Meses sin intereses",
+      "hint": "Te hace sentir que todo es barato hoy",
+      "decoys": [
+        "Descuento",
+        "Quincena",
+        "Préstamo",
+        "Propina"
+      ]
+    },
+    {
+      "category": "Fiesta",
+      "word": "After",
+      "hint": "Cuando nadie quiere irse a dormir todavía",
+      "decoys": [
+        "Pre-copeo",
+        "Brindis",
+        "Desvelada",
+        "Boda"
+      ]
+    },
+    {
+      "category": "Cultura Internet",
+      "word": "Cancelar",
+      "hint": "Juicio veloz en redes por un error",
+      "decoys": [
+        "Funar",
+        "Bloquear",
+        "Reportar",
+        "Silenciar"
+      ]
+    },
+    {
+      "category": "Dinero",
+      "word": "Quincena",
+      "hint": "Día sagrado que dura 48 horas",
+      "decoys": [
+        "Aguinaldo",
+        "Bono",
+        "Renta",
+        "Tanda"
+      ]
+    },
+    {
+      "category": "Tecnología",
+      "word": "Modo Incógnito",
+      "hint": "Ventana oscura para búsquedas secretas",
+      "decoys": [
+        "Wi-Fi gratis",
+        "Bluetooth",
+        "Captura",
+        "Batería baja"
+      ]
+    },
+    {
+      "category": "Deportes / Gym",
+      "word": "Día de pierna",
+      "hint": "Mañana te costará bajar escaleras",
+      "decoys": [
+        "Cardio",
+        "Proteína",
+        "Pesa rusa",
+        "Maratón"
+      ]
+    },
+    {
+      "category": "Bodas",
+      "word": "Ramo de novia",
+      "hint": "Vuelo peligroso donde todos compiten",
+      "decoys": [
+        "Pastel",
+        "Vals",
+        "Padrino",
+        "Mesa dulce"
+      ]
+    },
+    {
+      "category": "Salud",
+      "word": "Cruda / Resaca",
+      "hint": "Precio físico de celebrar demasiado ayer",
+      "decoys": [
+        "Migraña",
+        "Insomnio",
+        "Gripe",
+        "Calambre"
+      ]
+    },
+    {
+      "category": "Comida",
+      "word": "Sushi",
+      "hint": "Rollos fríos que exigen palillos",
+      "decoys": [
+        "Ramen",
+        "Ceviche",
+        "Taco",
+        "Sashimi"
+      ]
+    },
+    {
+      "category": "Música",
+      "word": "Playlist",
+      "hint": "Selección secreta para bañarse o manejar",
+      "decoys": [
+        "Vinilo",
+        "Álbum",
+        "Concierto",
+        "Podcast"
+      ]
+    },
+    {
+      "category": "Relaciones",
+      "word": "Casi algo",
+      "hint": "Ni son novios ni se sueltan",
+      "decoys": [
+        "Ex",
+        "Crush",
+        "Amigo",
+        "Match"
+      ]
     }
   ],
   "parejas": [
@@ -377,6 +773,226 @@
         "Viajar a Europa",
         "Abrir un negocio"
       ]
+    },
+    {
+      "category": "Convivencia",
+      "word": "Cobija robada",
+      "hint": "Guerra nocturna silenciosa a las 3 AM",
+      "decoys": [
+        "Almohada",
+        "Despertador",
+        "Aire acondicionado",
+        "Colchón"
+      ]
+    },
+    {
+      "category": "Citas",
+      "word": "Mirador nocturno",
+      "hint": "Luces de la ciudad y plática larga",
+      "decoys": [
+        "Cine",
+        "Restaurante",
+        "Museo",
+        "Cafetería"
+      ]
+    },
+    {
+      "category": "Drama Cotidiano",
+      "word": "Qué quieres cenar",
+      "hint": "Pregunta circular de 40 minutos diarios",
+      "decoys": [
+        "Quién lava hoy",
+        "A qué hora nos vamos",
+        "Por qué esa cara",
+        "Dónde dejaste las llaves"
+      ]
+    },
+    {
+      "category": "Momentos",
+      "word": "Aniversario",
+      "hint": "Fecha que jamás conviene olvidar",
+      "decoys": [
+        "San Valentín",
+        "Cumpleaños",
+        "Primera cita",
+        "Boda"
+      ]
+    },
+    {
+      "category": "Viajes",
+      "word": "Luna de miel",
+      "hint": "Viaje especial con cero preocupaciones",
+      "decoys": [
+        "Crucero",
+        "Cabaña",
+        "Playa privada",
+        "Tour"
+      ]
+    },
+    {
+      "category": "Celos / Confianza",
+      "word": "Visto sin responder",
+      "hint": "Dos palomitas azules y silencio",
+      "decoys": [
+        "Escribiendo...",
+        "Bloqueo",
+        "Foto antigua",
+        "Última vez"
+      ]
+    },
+    {
+      "category": "Casa en Común",
+      "word": "Armar un mueble",
+      "hint": "Prueba definitiva de paciencia mutua",
+      "decoys": [
+        "Pintar la sala",
+        "Ir al súper",
+        "Mudanza",
+        "Lavar ropa"
+      ]
+    },
+    {
+      "category": "Romance",
+      "word": "Serenata",
+      "hint": "Música en la ventana que da ternura o pena",
+      "decoys": [
+        "Carta escrita",
+        "Ramo gigante",
+        "Picnic",
+        "Poema"
+      ]
+    },
+    {
+      "category": "Hábitos",
+      "word": "Ver una serie sin ti",
+      "hint": "Infidelidad moderna en la plataforma de streaming",
+      "decoys": [
+        "Spoiler",
+        "Control remoto",
+        "Palomitas",
+        "Maratón"
+      ]
+    },
+    {
+      "category": "Regalos",
+      "word": "Perfume",
+      "hint": "Frasco caro que habla de gusto personal",
+      "decoys": [
+        "Reloj",
+        "Collar",
+        "Bolsa",
+        "Chocolates"
+      ]
+    },
+    {
+      "category": "Familia Política",
+      "word": "Comida con suegros",
+      "hint": "Domingos de examen diplomático en mesa",
+      "decoys": [
+        "Navidad",
+        "Bautizo",
+        "Año Nuevo",
+        "Cumpleaños"
+      ]
+    },
+    {
+      "category": "Citas",
+      "word": "Autocinema",
+      "hint": "Película gigante vista desde el asiento",
+      "decoys": [
+        "Teatro",
+        "Boliche",
+        "Feria",
+        "Karaoke"
+      ]
+    },
+    {
+      "category": "Detalles",
+      "word": "Desayuno en cama",
+      "hint": "Café rico con riesgo de migajas en sábanas",
+      "decoys": [
+        "Cena de velas",
+        "Picnic",
+        "Postre",
+        "Brunch"
+      ]
+    },
+    {
+      "category": "Tensiones",
+      "word": "Copiloto nervioso",
+      "hint": "Frena con el pie imaginario en cada esquina",
+      "decoys": [
+        "GPS roto",
+        "Estacionarse",
+        "Tráfico",
+        "Peaje"
+      ]
+    },
+    {
+      "category": "Planes",
+      "word": "Adoptar un gato",
+      "hint": "Nuevo jefe peludo en la casa",
+      "decoys": [
+        "Tener plantas",
+        "Comprar sofá",
+        "Pintar cuarto",
+        "Poner pecera"
+      ]
+    },
+    {
+      "category": "Romance",
+      "word": "Carta de amor",
+      "hint": "Papel doblado guardado en un cajón",
+      "decoys": [
+        "Dedicatoria",
+        "Audio largo",
+        "Foto impresa",
+        "Anillo"
+      ]
+    },
+    {
+      "category": "Diversión",
+      "word": "Bailar en la cocina",
+      "hint": "Pasos improvisados mientras hierve la cena",
+      "decoys": [
+        "Cantar en carro",
+        "Lluvia",
+        "Concierto",
+        "Brindis"
+      ]
+    },
+    {
+      "category": "Hogar",
+      "word": "Domingos de pijama",
+      "hint": "Cero salidas y entrega a domicilio",
+      "decoys": [
+        "Siesta",
+        "Manta",
+        "Lluvia",
+        "Maratón"
+      ]
+    },
+    {
+      "category": "Secretos",
+      "word": "Contraseña del Wi-Fi",
+      "hint": "Dato largo pegado detrás del módem",
+      "decoys": [
+        "PIN",
+        "Llave de repuesto",
+        "Buzón",
+        "Contrato"
+      ]
+    },
+    {
+      "category": "Futuro",
+      "word": "Hipoteca",
+      "hint": "Compromiso financiero más largo que un noviazgo",
+      "decoys": [
+        "Ahorro",
+        "Mudanza",
+        "Renta",
+        "Boda"
+      ]
     }
   ],
   "cerebritos": [
@@ -466,6 +1082,248 @@
         "Telescopio James Webb",
         "Base Lunar",
         "Viaje a las estrellas"
+      ]
+    },
+    {
+      "category": "Física",
+      "word": "Agujero Negro",
+      "hint": "Ni la luz logra escapar de su horizonte",
+      "decoys": [
+        "Supernova",
+        "Púlsar",
+        "Nebulosa",
+        "Cuásar"
+      ]
+    },
+    {
+      "category": "Economía",
+      "word": "Inflación",
+      "hint": "Tu billete compra menos cada año",
+      "decoys": [
+        "Recesión",
+        "Deflación",
+        "Monopolio",
+        "Arancel"
+      ]
+    },
+    {
+      "category": "Biología",
+      "word": "Mitocondria",
+      "hint": "Central eléctrica minúscula de tus células",
+      "decoys": [
+        "Núcleo",
+        "Ribosoma",
+        "Cloroplasto",
+        "ADN"
+      ]
+    },
+    {
+      "category": "Computación",
+      "word": "Algoritmo",
+      "hint": "Receta paso a paso que decide qué ves",
+      "decoys": [
+        "Compilador",
+        "Base de datos",
+        "Firewall",
+        "Cache"
+      ]
+    },
+    {
+      "category": "Historia",
+      "word": "Imprenta de Gutenberg",
+      "hint": "Multiplicó los libros antes de internet",
+      "decoys": [
+        "Brújula",
+        "Telégrafo",
+        "Máquina de vapor",
+        "Pólvora"
+      ]
+    },
+    {
+      "category": "Filosofía",
+      "word": "Paradoja",
+      "hint": "Afirmación lógica que se contradice sola",
+      "decoys": [
+        "Silogismo",
+        "Metáfora",
+        "Axioma",
+        "Falacia"
+      ]
+    },
+    {
+      "category": "Psicología",
+      "word": "Efecto Placebo",
+      "hint": "Sanar convencido por una pastilla de azúcar",
+      "decoys": [
+        "Sesgo",
+        "Hipnosis",
+        "Condicionamiento",
+        "Disonancia"
+      ]
+    },
+    {
+      "category": "Astronomía",
+      "word": "Año Luz",
+      "hint": "Mide distancias gigantes, no tiempo",
+      "decoys": [
+        "Pársec",
+        "Órbita",
+        "Eclipse",
+        "Solsticio"
+      ]
+    },
+    {
+      "category": "Matemáticas",
+      "word": "Número Pi",
+      "hint": "Decimal infinito amado en círculos",
+      "decoys": [
+        "Áureo",
+        "Primo",
+        "Raíz",
+        "Cero"
+      ]
+    },
+    {
+      "category": "Ecología",
+      "word": "Fotosíntesis",
+      "hint": "Convierte sol y aire en azúcar verde",
+      "decoys": [
+        "Respiración",
+        "Fermentación",
+        "Ósmosis",
+        "Polinización"
+      ]
+    },
+    {
+      "category": "Ciberseguridad",
+      "word": "Phishing",
+      "hint": "Anzuelo falso para robar tus claves",
+      "decoys": [
+        "Ransomware",
+        "Spyware",
+        "Botnet",
+        "Cookie"
+      ]
+    },
+    {
+      "category": "Lingüística",
+      "word": "Palíndromo",
+      "hint": "Se lee idéntico hacia adelante y atrás",
+      "decoys": [
+        "Anagrama",
+        "Sinónimo",
+        "Acrónimo",
+        "Neologismo"
+      ]
+    },
+    {
+      "category": "Arquitectura",
+      "word": "Acueducto",
+      "hint": "Puente antiguo para transportar agua",
+      "decoys": [
+        "Coliseo",
+        "Panteón",
+        "Muralla",
+        "Viaducto"
+      ]
+    },
+    {
+      "category": "Química",
+      "word": "Catalizador",
+      "hint": "Acelera la reacción sin gastarse",
+      "decoys": [
+        "Disolvente",
+        "Isótopo",
+        "Polímero",
+        "Electrolito"
+      ]
+    },
+    {
+      "category": "Neurociencia",
+      "word": "Sinapsis",
+      "hint": "Salto químico entre neuronas vecinas",
+      "decoys": [
+        "Axón",
+        "Dopamina",
+        "Cortisol",
+        "Reflejo"
+      ]
+    },
+    {
+      "category": "Geología",
+      "word": "Placa Tectónica",
+      "hint": "Rompecabezas lento que causa sismos",
+      "decoys": [
+        "Magma",
+        "Falla",
+        "Glaciar",
+        "Dorsal"
+      ]
+    },
+    {
+      "category": "Derecho",
+      "word": "Presunción de inocencia",
+      "hint": "Principio básico antes de probar culpa",
+      "decoys": [
+        "Amparo",
+        "Jurisprudencia",
+        "Indulto",
+        "Fianza"
+      ]
+    },
+    {
+      "category": "Música Teórica",
+      "word": "Síncopa",
+      "hint": "Acentuar justo donde no esperaba el pulso",
+      "decoys": [
+        "Acorde",
+        "Armonía",
+        "Compás",
+        "Crescendo"
+      ]
+    },
+    {
+      "category": "Arte",
+      "word": "Surrealismo",
+      "hint": "Sueños ilógicos y relojes derretidos",
+      "decoys": [
+        "Cubismo",
+        "Impresionismo",
+        "Barroco",
+        "Dadaísmo"
+      ]
+    },
+    {
+      "category": "Energía",
+      "word": "Fusión Nuclear",
+      "hint": "El motor que enciende las estrellas",
+      "decoys": [
+        "Fisión",
+        "Geotérmica",
+        "Hidroeléctrica",
+        "Biomasa"
+      ]
+    },
+    {
+      "category": "Lógica",
+      "word": "Navaja de Ockham",
+      "hint": "La explicación más simple suele ganar",
+      "decoys": [
+        "Dilema",
+        "Inducción",
+        "Duda metódica",
+        "Empirismo"
+      ]
+    },
+    {
+      "category": "Antropología",
+      "word": "Trueque",
+      "hint": "Cambiar mercancía directa sin moneda",
+      "decoys": [
+        "Tributo",
+        "Diezmo",
+        "Subasta",
+        "Crédito"
       ]
     }
   ]

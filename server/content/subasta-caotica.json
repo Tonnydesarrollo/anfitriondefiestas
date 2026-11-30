@@ -1,21 +1,744 @@
 {
   "startingCredits": 1000,
   "items": [
-    { "name": "Maletín Sellado #1", "emoji": "💼", "value": 850, "isTrap": false, "audiences": ["familia", "amigos", "cerebritos"], "spyClue": "Pesa muchísimo y brilla puro. Tesoro real.", "publicRange": "-350 a +950 PTS" },
-    { "name": "Caja Negra Blindada #2", "emoji": "📦", "value": -350, "isTrap": true, "audiences": ["familia", "amigos"], "spyClue": "¡Oíste un tictac metálico adentro! Es dinamita.", "publicRange": "-400 a +900 PTS" },
-    { "name": "Estuche Real del Anfitrión", "emoji": "🔒", "value": 950, "isTrap": false, "audiences": ["familia", "parejas", "amigos"], "spyClue": "Auténtica joya real, sin trampa escondida.", "publicRange": "-300 a +1000 PTS" },
-    { "name": "Paquete Refrigerado VIP", "emoji": "🥡", "value": -300, "isTrap": true, "audiences": ["amigos", "familia", "parejas"], "spyClue": "Peligro biológico grave: ¡quema puntos al abrirlo!", "publicRange": "-350 a +850 PTS" },
-    { "name": "Cofre de Terciopelo Morado", "emoji": "🧰", "value": 750, "isTrap": false, "audiences": ["familia", "parejas", "cerebritos"], "spyClue": "Auténtica gema certificada de alto valor.", "publicRange": "-350 a +900 PTS" },
-    { "name": "Sobre Lacrado de Emergencia", "emoji": "✉️", "value": -250, "isTrap": true, "audiences": ["amigos", "familia"], "spyClue": "Adentro solo hay multas y sellos rojos.", "publicRange": "-300 a +800 PTS" },
-    { "name": "Urna Dorada de Camerino", "emoji": "🏺", "value": 650, "isTrap": false, "audiences": ["familia", "amigos"], "spyClue": "Vale una pequeña fortuna positiva.", "publicRange": "-300 a +850 PTS" },
-    { "name": "Carpeta Confidencial VIP", "emoji": "📁", "value": -400, "isTrap": true, "audiences": ["cerebritos", "amigos", "parejas"], "spyClue": "¡Es una trampa legal brutal! Haz que pujen otros.", "publicRange": "-400 a +900 PTS" },
-    { "name": "Cápsula Cuántica Sellada", "emoji": "🛰️", "value": 900, "isTrap": false, "audiences": ["cerebritos", "familia"], "spyClue": "Energía pura positiva: vale oro.", "publicRange": "-350 a +950 PTS" },
-    { "name": "Caja Fuerte de los Secretos", "emoji": "🔐", "value": 700, "isTrap": false, "audiences": ["parejas", "amigos"], "spyClue": "Llena de bonos reales sin trampas.", "publicRange": "-350 a +850 PTS" },
-    { "name": "Regalo Enmascarado del Show", "emoji": "🎁", "value": -280, "isTrap": true, "audiences": ["parejas", "familia"], "spyClue": "Está vacío y te cobra gastos ocultos.", "publicRange": "-300 a +800 PTS" },
-    { "name": "Reliquia Envuelta en Lona", "emoji": "🎒", "value": 600, "isTrap": false, "audiences": ["cerebritos", "familia"], "spyClue": "Pieza genuina de museo con saldo positivo.", "publicRange": "-300 a +800 PTS" },
-    { "name": "Dispositivo Prototipo #9", "emoji": "🪫", "value": -320, "isTrap": true, "audiences": ["amigos", "cerebritos"], "spyClue": "Va a explotar en tus manos si lo compras.", "publicRange": "-350 a +850 PTS" },
-    { "name": "Boleto Dorado Sellado", "emoji": "🎫", "value": 800, "isTrap": false, "audiences": ["familia", "amigos", "parejas"], "spyClue": "Pase real con ganancia segura enorme.", "publicRange": "-300 a +900 PTS" },
-    { "name": "Billetera Perdida en el Set", "emoji": "👛", "value": -350, "isTrap": true, "audiences": ["amigos", "parejas"], "spyClue": "Deudas ocultas adentro. ¡No caigas!", "publicRange": "-350 a +850 PTS" },
-    { "name": "Baúl Antiguo del Pirata", "emoji": "🗝️", "value": 550, "isTrap": false, "audiences": ["familia", "amigos"], "spyClue": "Tiene monedas auténticas en el fondo.", "publicRange": "-300 a +750 PTS" }
+    {
+      "name": "Maletín Sellado #1",
+      "emoji": "💼",
+      "value": 850,
+      "isTrap": false,
+      "audiences": [
+        "familia",
+        "amigos",
+        "cerebritos"
+      ],
+      "spyClue": "Pesa muchísimo y brilla puro. Tesoro real.",
+      "publicRange": "-350 a +950 PTS"
+    },
+    {
+      "name": "Caja Negra Blindada #2",
+      "emoji": "📦",
+      "value": -350,
+      "isTrap": true,
+      "audiences": [
+        "familia",
+        "amigos"
+      ],
+      "spyClue": "¡Oíste un tictac metálico adentro! Es dinamita.",
+      "publicRange": "-400 a +900 PTS"
+    },
+    {
+      "name": "Estuche Real del Anfitrión",
+      "emoji": "🔒",
+      "value": 950,
+      "isTrap": false,
+      "audiences": [
+        "familia",
+        "parejas",
+        "amigos"
+      ],
+      "spyClue": "Auténtica joya real, sin trampa escondida.",
+      "publicRange": "-300 a +1000 PTS"
+    },
+    {
+      "name": "Paquete Refrigerado VIP",
+      "emoji": "🥡",
+      "value": -300,
+      "isTrap": true,
+      "audiences": [
+        "amigos",
+        "familia",
+        "parejas"
+      ],
+      "spyClue": "Peligro biológico grave: ¡quema puntos al abrirlo!",
+      "publicRange": "-350 a +850 PTS"
+    },
+    {
+      "name": "Cofre de Terciopelo Morado",
+      "emoji": "🧰",
+      "value": 750,
+      "isTrap": false,
+      "audiences": [
+        "familia",
+        "parejas",
+        "cerebritos"
+      ],
+      "spyClue": "Auténtica gema certificada de alto valor.",
+      "publicRange": "-350 a +900 PTS"
+    },
+    {
+      "name": "Sobre Lacrado de Emergencia",
+      "emoji": "✉️",
+      "value": -250,
+      "isTrap": true,
+      "audiences": [
+        "amigos",
+        "familia"
+      ],
+      "spyClue": "Adentro solo hay multas y sellos rojos.",
+      "publicRange": "-300 a +800 PTS"
+    },
+    {
+      "name": "Urna Dorada de Camerino",
+      "emoji": "🏺",
+      "value": 650,
+      "isTrap": false,
+      "audiences": [
+        "familia",
+        "amigos"
+      ],
+      "spyClue": "Vale una pequeña fortuna positiva.",
+      "publicRange": "-300 a +850 PTS"
+    },
+    {
+      "name": "Carpeta Confidencial VIP",
+      "emoji": "📁",
+      "value": -400,
+      "isTrap": true,
+      "audiences": [
+        "cerebritos",
+        "amigos",
+        "parejas"
+      ],
+      "spyClue": "¡Es una trampa legal brutal! Haz que pujen otros.",
+      "publicRange": "-400 a +900 PTS"
+    },
+    {
+      "name": "Cápsula Cuántica Sellada",
+      "emoji": "🛰️",
+      "value": 900,
+      "isTrap": false,
+      "audiences": [
+        "cerebritos",
+        "familia"
+      ],
+      "spyClue": "Energía pura positiva: vale oro.",
+      "publicRange": "-350 a +950 PTS"
+    },
+    {
+      "name": "Caja Fuerte de los Secretos",
+      "emoji": "🔐",
+      "value": 700,
+      "isTrap": false,
+      "audiences": [
+        "parejas",
+        "amigos"
+      ],
+      "spyClue": "Llena de bonos reales sin trampas.",
+      "publicRange": "-350 a +850 PTS"
+    },
+    {
+      "name": "Regalo Enmascarado del Show",
+      "emoji": "🎁",
+      "value": -280,
+      "isTrap": true,
+      "audiences": [
+        "parejas",
+        "familia"
+      ],
+      "spyClue": "Está vacío y te cobra gastos ocultos.",
+      "publicRange": "-300 a +800 PTS"
+    },
+    {
+      "name": "Reliquia Envuelta en Lona",
+      "emoji": "🎒",
+      "value": 600,
+      "isTrap": false,
+      "audiences": [
+        "cerebritos",
+        "familia"
+      ],
+      "spyClue": "Pieza genuina de museo con saldo positivo.",
+      "publicRange": "-300 a +800 PTS"
+    },
+    {
+      "name": "Dispositivo Prototipo #9",
+      "emoji": "🪫",
+      "value": -320,
+      "isTrap": true,
+      "audiences": [
+        "amigos",
+        "cerebritos"
+      ],
+      "spyClue": "Va a explotar en tus manos si lo compras.",
+      "publicRange": "-350 a +850 PTS"
+    },
+    {
+      "name": "Boleto Dorado Sellado",
+      "emoji": "🎫",
+      "value": 800,
+      "isTrap": false,
+      "audiences": [
+        "familia",
+        "amigos",
+        "parejas"
+      ],
+      "spyClue": "Pase real con ganancia segura enorme.",
+      "publicRange": "-300 a +900 PTS"
+    },
+    {
+      "name": "Billetera Perdida en el Set",
+      "emoji": "👛",
+      "value": -350,
+      "isTrap": true,
+      "audiences": [
+        "amigos",
+        "parejas"
+      ],
+      "spyClue": "Deudas ocultas adentro. ¡No caigas!",
+      "publicRange": "-350 a +850 PTS"
+    },
+    {
+      "name": "Baúl Antiguo del Pirata",
+      "emoji": "🗝️",
+      "value": 550,
+      "isTrap": false,
+      "audiences": [
+        "familia",
+        "amigos"
+      ],
+      "spyClue": "Tiene monedas auténticas en el fondo.",
+      "publicRange": "-300 a +750 PTS"
+    },
+    {
+      "name": "Contenedor Sellado #17",
+      "emoji": "🛢️",
+      "value": 850,
+      "isTrap": false,
+      "audiences": [
+        "familia",
+        "amigos",
+        "cerebritos"
+      ],
+      "spyClue": "Oro líquido certificado adentro.",
+      "publicRange": "-400 a +950 PTS"
+    },
+    {
+      "name": "Sobrecito Dorado VIP",
+      "emoji": "🟨",
+      "value": -380,
+      "isTrap": true,
+      "audiences": [
+        "familia",
+        "amigos",
+        "parejas"
+      ],
+      "spyClue": "Es un recibo vencido de luz con multa.",
+      "publicRange": "-450 a +900 PTS"
+    },
+    {
+      "name": "Maleta Diplomática Roja",
+      "emoji": "🧳",
+      "value": 1050,
+      "isTrap": false,
+      "audiences": [
+        "amigos",
+        "cerebritos",
+        "familia"
+      ],
+      "spyClue": "Repleta de lingotes limpios sin trampa.",
+      "publicRange": "-400 a +1100 PTS"
+    },
+    {
+      "name": "Tupper Misterioso del Refri",
+      "emoji": "🥡",
+      "value": -420,
+      "isTrap": true,
+      "audiences": [
+        "familia",
+        "amigos"
+      ],
+      "spyClue": "Lleva ahí desde Navidad: ¡huelga de estómago!",
+      "publicRange": "-450 a +850 PTS"
+    },
+    {
+      "name": "Urna de Cristal Ahumado",
+      "emoji": "🔮",
+      "value": 780,
+      "isTrap": false,
+      "audiences": [
+        "parejas",
+        "familia",
+        "cerebritos"
+      ],
+      "spyClue": "Contiene un diamante limpio verificado.",
+      "publicRange": "-350 a +900 PTS"
+    },
+    {
+      "name": "Paquete Express Sin Remitente",
+      "emoji": "📦",
+      "value": -340,
+      "isTrap": true,
+      "audiences": [
+        "familia",
+        "amigos"
+      ],
+      "spyClue": "Adentro suena un reloj mecánico peligroso.",
+      "publicRange": "-400 a +850 PTS"
+    },
+    {
+      "name": "Estuche Terciopelo Azul",
+      "emoji": "💎",
+      "value": 1150,
+      "isTrap": false,
+      "audiences": [
+        "parejas",
+        "amigos",
+        "familia"
+      ],
+      "spyClue": "Es el tesoro más valioso de la noche.",
+      "publicRange": "-450 a +1200 PTS"
+    },
+    {
+      "name": "Caja de Fusibles Recalentada",
+      "emoji": "⚡",
+      "value": -450,
+      "isTrap": true,
+      "audiences": [
+        "cerebritos",
+        "amigos"
+      ],
+      "spyClue": "Cortocircuito inmediato al abrir.",
+      "publicRange": "-500 a +950 PTS"
+    },
+    {
+      "name": "Relicario del Coleccionista",
+      "emoji": "🏺",
+      "value": 680,
+      "isTrap": false,
+      "audiences": [
+        "familia",
+        "cerebritos"
+      ],
+      "spyClue": "Pieza rara con ganancia limpia.",
+      "publicRange": "-350 a +850 PTS"
+    },
+    {
+      "name": "Folio Jurídico Confidencial",
+      "emoji": "📜",
+      "value": -360,
+      "isTrap": true,
+      "audiences": [
+        "amigos",
+        "parejas",
+        "cerebritos"
+      ],
+      "spyClue": "Citatorio fiscal con recargo automático.",
+      "publicRange": "-400 a +850 PTS"
+    },
+    {
+      "name": "Vitrina Blindada #27",
+      "emoji": "🛡️",
+      "value": 920,
+      "isTrap": false,
+      "audiences": [
+        "familia",
+        "amigos"
+      ],
+      "spyClue": "Medallón auténtico sin sorpresas malas.",
+      "publicRange": "-400 a +1000 PTS"
+    },
+    {
+      "name": "Cofre Oxidado de Muelle",
+      "emoji": "⚓",
+      "value": -290,
+      "isTrap": true,
+      "audiences": [
+        "familia",
+        "amigos"
+      ],
+      "spyClue": "Solo contiene cangrejos mordelones y agua.",
+      "publicRange": "-350 a +800 PTS"
+    },
+    {
+      "name": "Cajita Musical Antigua",
+      "emoji": "🎶",
+      "value": 620,
+      "isTrap": false,
+      "audiences": [
+        "parejas",
+        "familia"
+      ],
+      "spyClue": "Dentro esconde monedas de colección.",
+      "publicRange": "-300 a +750 PTS"
+    },
+    {
+      "name": "Maletín del Cuñado",
+      "emoji": "💼",
+      "value": -380,
+      "isTrap": true,
+      "audiences": [
+        "familia",
+        "amigos",
+        "parejas"
+      ],
+      "spyClue": "Lleno de folletos multinivel y deudas.",
+      "publicRange": "-450 a +850 PTS"
+    },
+    {
+      "name": "Tubo Criogénico Plata",
+      "emoji": "🧪",
+      "value": 880,
+      "isTrap": false,
+      "audiences": [
+        "cerebritos",
+        "familia"
+      ],
+      "spyClue": "Muestra valiosa positiva 100% estable.",
+      "publicRange": "-400 a +950 PTS"
+    },
+    {
+      "name": "Sobre Lacrado #32",
+      "emoji": "✉️",
+      "value": -310,
+      "isTrap": true,
+      "audiences": [
+        "familia",
+        "parejas"
+      ],
+      "spyClue": "Penalización directa por curiosidad.",
+      "publicRange": "-350 a +800 PTS"
+    },
+    {
+      "name": "Cesta Mimbre del Festival",
+      "emoji": "🧺",
+      "value": 740,
+      "isTrap": false,
+      "audiences": [
+        "familia",
+        "parejas"
+      ],
+      "spyClue": "Vinos añejos de altísimo valor real.",
+      "publicRange": "-350 a +850 PTS"
+    },
+    {
+      "name": "Batería Hinchada #34",
+      "emoji": "🔋",
+      "value": -430,
+      "isTrap": true,
+      "audiences": [
+        "cerebritos",
+        "amigos"
+      ],
+      "spyClue": "A punto de reventar en llamas químicas.",
+      "publicRange": "-450 a +900 PTS"
+    },
+    {
+      "name": "Cofre Lacado Negro",
+      "emoji": "🖤",
+      "value": 960,
+      "isTrap": false,
+      "audiences": [
+        "amigos",
+        "parejas"
+      ],
+      "spyClue": "Reloj suizo auténtico intacto adentro.",
+      "publicRange": "-400 a +1050 PTS"
+    },
+    {
+      "name": "Piñata Siniestra VIP",
+      "emoji": "🪅",
+      "value": -330,
+      "isTrap": true,
+      "audiences": [
+        "familia",
+        "amigos"
+      ],
+      "spyClue": "Está rellena de avispas y confeti ácido.",
+      "publicRange": "-400 a +850 PTS"
+    },
+    {
+      "name": "Botella de Mensaje Sellada",
+      "emoji": "🍾",
+      "value": 690,
+      "isTrap": false,
+      "audiences": [
+        "familia",
+        "parejas",
+        "amigos"
+      ],
+      "spyClue": "Trae coordenadas de premio auténtico.",
+      "publicRange": "-300 a +800 PTS"
+    },
+    {
+      "name": "Contrato Letra Chica",
+      "emoji": "🖋️",
+      "value": -460,
+      "isTrap": true,
+      "audiences": [
+        "amigos",
+        "cerebritos",
+        "parejas"
+      ],
+      "spyClue": "Cláusula oculta: te cobra mantenimiento.",
+      "publicRange": "-500 a +950 PTS"
+    },
+    {
+      "name": "Funda de Terciopelo Verde",
+      "emoji": "🟢",
+      "value": 830,
+      "isTrap": false,
+      "audiences": [
+        "familia",
+        "cerebritos"
+      ],
+      "spyClue": "Esmeraldas pulidas listas para cobrar.",
+      "publicRange": "-350 a +950 PTS"
+    },
+    {
+      "name": "Caja Sorpresa de Payaso",
+      "emoji": "🤡",
+      "value": -370,
+      "isTrap": true,
+      "audiences": [
+        "familia",
+        "amigos"
+      ],
+      "spyClue": "Resorte con pastelazo negativo garantizado.",
+      "publicRange": "-400 a +850 PTS"
+    },
+    {
+      "name": "Monedero de Época",
+      "emoji": "👛",
+      "value": 710,
+      "isTrap": false,
+      "audiences": [
+        "parejas",
+        "familia"
+      ],
+      "spyClue": "Contiene fichas doradas legítimas.",
+      "publicRange": "-350 a +850 PTS"
+    },
+    {
+      "name": "Saco de Carbón Premium",
+      "emoji": "🪨",
+      "value": -260,
+      "isTrap": true,
+      "audiences": [
+        "familia",
+        "amigos"
+      ],
+      "spyClue": "Solo polvo negro y penalización leve.",
+      "publicRange": "-350 a +750 PTS"
+    },
+    {
+      "name": "Bandeja Tapada con Campana",
+      "emoji": "🍽️",
+      "value": 980,
+      "isTrap": false,
+      "audiences": [
+        "parejas",
+        "amigos",
+        "familia"
+      ],
+      "spyClue": "Banquete de puntos limpio y jugoso.",
+      "publicRange": "-400 a +1050 PTS"
+    },
+    {
+      "name": "Buzón Cerrado con Candado",
+      "emoji": "📪",
+      "value": -390,
+      "isTrap": true,
+      "audiences": [
+        "familia",
+        "cerebritos"
+      ],
+      "spyClue": "Repleto de multas de tránsito ajenas.",
+      "publicRange": "-450 a +900 PTS"
+    },
+    {
+      "name": "Cámara Antigua Sellada",
+      "emoji": "📷",
+      "value": 760,
+      "isTrap": false,
+      "audiences": [
+        "cerebritos",
+        "amigos"
+      ],
+      "spyClue": "Lente raro coleccionable muy positivo.",
+      "publicRange": "-350 a +900 PTS"
+    },
+    {
+      "name": "Frasco con Etiqueta Borrosa",
+      "emoji": "🫙",
+      "value": -350,
+      "isTrap": true,
+      "audiences": [
+        "amigos",
+        "familia"
+      ],
+      "spyClue": "Líquido sospechoso altamente tóxico.",
+      "publicRange": "-400 a +850 PTS"
+    },
+    {
+      "name": "Cofrecito Chino Tallado",
+      "emoji": "🧧",
+      "value": 1080,
+      "isTrap": false,
+      "audiences": [
+        "familia",
+        "parejas",
+        "amigos"
+      ],
+      "spyClue": "Sobres rojos repletos de puntos puros.",
+      "publicRange": "-450 a +1150 PTS"
+    },
+    {
+      "name": "Caja de Herramientas Pesada",
+      "emoji": "🧰",
+      "value": -300,
+      "isTrap": true,
+      "audiences": [
+        "familia",
+        "amigos"
+      ],
+      "spyClue": "Trampa de resorte oxidado para dedos.",
+      "publicRange": "-350 a +850 PTS"
+    },
+    {
+      "name": "Disco Duro Encriptado #49",
+      "emoji": "💽",
+      "value": 1120,
+      "isTrap": false,
+      "audiences": [
+        "cerebritos",
+        "amigos"
+      ],
+      "spyClue": "Tiene las claves reales de la bóveda.",
+      "publicRange": "-450 a +1200 PTS"
+    },
+    {
+      "name": "Memoria USB Encontrada en Baño",
+      "emoji": "🔌",
+      "value": -480,
+      "isTrap": true,
+      "audiences": [
+        "cerebritos",
+        "amigos"
+      ],
+      "spyClue": "Virus inmediato que borra puntos.",
+      "publicRange": "-500 a +950 PTS"
+    },
+    {
+      "name": "Regalo con Moño Gigante",
+      "emoji": "🎀",
+      "value": 840,
+      "isTrap": false,
+      "audiences": [
+        "parejas",
+        "familia"
+      ],
+      "spyClue": "Detalle genuino lleno de puntos extra.",
+      "publicRange": "-350 a +950 PTS"
+    },
+    {
+      "name": "Caja de Cartón Mojada",
+      "emoji": "📦",
+      "value": -270,
+      "isTrap": true,
+      "audiences": [
+        "familia",
+        "amigos"
+      ],
+      "spyClue": "Puro cartón podrido sin valor positivo.",
+      "publicRange": "-350 a +750 PTS"
+    },
+    {
+      "name": "Telescopio en Estuche",
+      "emoji": "🔭",
+      "value": 790,
+      "isTrap": false,
+      "audiences": [
+        "cerebritos",
+        "familia"
+      ],
+      "spyClue": "Óptica fina valorada muy arriba.",
+      "publicRange": "-350 a +900 PTS"
+    },
+    {
+      "name": "Bolsa del Súper Sin Etiqueta",
+      "emoji": "🛍️",
+      "value": -340,
+      "isTrap": true,
+      "audiences": [
+        "familia",
+        "parejas"
+      ],
+      "spyClue": "Solo cebollas podridas y merma negativa.",
+      "publicRange": "-400 a +850 PTS"
+    },
+    {
+      "name": "Estatuilla Envuelta en Seda",
+      "emoji": "🗿",
+      "value": 910,
+      "isTrap": false,
+      "audiences": [
+        "familia",
+        "cerebritos",
+        "parejas"
+      ],
+      "spyClue": "Auténtico mármol premiado del show.",
+      "publicRange": "-400 a +1000 PTS"
+    },
+    {
+      "name": "Cartera Perdida en el Taxi",
+      "emoji": "👝",
+      "value": -410,
+      "isTrap": true,
+      "audiences": [
+        "amigos",
+        "parejas"
+      ],
+      "spyClue": "Contiene pagarés vencidos en contra.",
+      "publicRange": "-450 a +900 PTS"
+    },
+    {
+      "name": "Cofre de Plata Pulida",
+      "emoji": "🥈",
+      "value": 730,
+      "isTrap": false,
+      "audiences": [
+        "familia",
+        "amigos"
+      ],
+      "spyClue": "Cubiertos antiguos de plata fina.",
+      "publicRange": "-350 a +850 PTS"
+    },
+    {
+      "name": "Maletín con Cinta Amarilla",
+      "emoji": "🚧",
+      "value": -440,
+      "isTrap": true,
+      "audiences": [
+        "amigos",
+        "cerebritos"
+      ],
+      "spyClue": "Zona restringida: multa instantánea.",
+      "publicRange": "-450 a +900 PTS"
+    },
+    {
+      "name": "Libro Encuadernado en Piel",
+      "emoji": "📕",
+      "value": 870,
+      "isTrap": false,
+      "audiences": [
+        "cerebritos",
+        "familia"
+      ],
+      "spyClue": "Primera edición rarísima de colección.",
+      "publicRange": "-400 a +950 PTS"
+    },
+    {
+      "name": "Sobre de Hacienda Urgente",
+      "emoji": "📑",
+      "value": -500,
+      "isTrap": true,
+      "audiences": [
+        "amigos",
+        "parejas",
+        "familia"
+      ],
+      "spyClue": "¡Auditoría sorpresa! Huye de esta puja.",
+      "publicRange": "-500 a +1000 PTS"
+    }
   ]
 }

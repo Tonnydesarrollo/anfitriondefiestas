@@ -47,7 +47,7 @@ export class FalsoSabio extends BasePartyGame {
     for (const p of this.room.players.values()) this.playerRoundDeltas.set(p.id, 0);
 
     const content = loadContent('falso-sabio');
-    const [picked] = drawUnusedItems(content.questions || [], this.usedQuestionKeys, 1, q => q.fact);
+    const [picked] = drawUnusedItems(content.questions || [], this.usedQuestionKeys, 1, q => q.fact, this.getRoomContentHistory(), this.id);
     this.currentQuestion = picked;
 
     this.timer = 22;

@@ -139,6 +139,725 @@
         "Lechuza",
         "Iguana verde"
       ]
+    },
+    {
+      "fact": "El país que tiene mayor número oficial de rotondas por habitante o en general, con más de 30,000, es...",
+      "truth": "Francia",
+      "decoys": [
+        "Alemania",
+        "Reino Unido",
+        "Italia",
+        "México"
+      ]
+    },
+    {
+      "fact": "Las nutrias marinas tienen un pequeño bolsillo natural de piel bajo el brazo donde guardan su...",
+      "truth": "Piedra favorita",
+      "decoys": [
+        "Alga comestible",
+        "Concha afilada",
+        "Pez seco",
+        "Rama de coral"
+      ]
+    },
+    {
+      "fact": "En la antigua Roma existía un impuesto directo creado por el emperador Vespasiano sobre la...",
+      "truth": "Orina pública",
+      "decoys": [
+        "Sal marina",
+        "Barba larga",
+        "Sombra de árboles",
+        "Música callejera"
+      ]
+    },
+    {
+      "fact": "El único mamífero cuyos ojos cambian de color de dorado en verano a azul profundo en invierno es...",
+      "truth": "El reno ártico",
+      "decoys": [
+        "El zorro blanco",
+        "El oso polar",
+        "El lince ibérico",
+        "La foca común"
+      ]
+    },
+    {
+      "fact": "Antes de usar perros guardianes o cámaras, algunos granjeros antiguos en Roma ponían a vigilar...",
+      "truth": "Gansos ruidosos",
+      "decoys": [
+        "Cuervos entrenados",
+        "Cabras bravas",
+        "Pavos reales",
+        "Cisnes mudos"
+      ]
+    },
+    {
+      "fact": "Las cebras son en realidad animales de piel oscura con rayas blancas, pero sus rayas sirven ante todo para confundir a las...",
+      "truth": "Moscas picadoras",
+      "decoys": [
+        "Hienas nocturnas",
+        "Jirafas rivales",
+        "Águilas reales",
+        "Serpientes ciegas"
+      ]
+    },
+    {
+      "fact": "La Universidad de Harvard fue fundada en 1636, decenas de años antes de que existiera la clase de...",
+      "truth": "Cálculo matemático",
+      "decoys": [
+        "Latín clásico",
+        "Filosofía griega",
+        "Teología cristiana",
+        "Música coral"
+      ]
+    },
+    {
+      "fact": "El presidente estadounidense Abraham Lincoln fue incluido formalmente en el Salón Nacional de la Fama de...",
+      "truth": "Lucha libre",
+      "decoys": [
+        "Boxeo profesional",
+        "Ajedrez rápido",
+        "Esgrima",
+        "Tiro con arco"
+      ]
+    },
+    {
+      "fact": "Los flamencos no nacen rosas: su plumaje es gris claro y se tiñe con los años por su dieta rica en...",
+      "truth": "Camarones y algas",
+      "decoys": [
+        "Frutos rojos",
+        "Barro volcánico",
+        "Sol ecuatorial",
+        "Flores marinas"
+      ]
+    },
+    {
+      "fact": "En 1998, el Gobierno de Estados Unidos prohibió brevemente la entrada al Pentágono a unos juguetes electrónicos llamados...",
+      "truth": "Furby",
+      "decoys": [
+        "Tamagotchi",
+        "Game Boy",
+        "Tazos",
+        "Walkman"
+      ]
+    },
+    {
+      "fact": "En las bóvedas de algunos bancos suizos antiguos se llegaron a guardar quesos gigantes como garantía o las primeras monedas se hacían de...",
+      "truth": "Electrum natural",
+      "decoys": [
+        "Marfil prensado",
+        "Cera sellada",
+        "Hueso tallado",
+        "Concha fósil"
+      ]
+    },
+    {
+      "fact": "La famosa línea aérea American Airlines ahorró 40,000 dólares al año en 1987 con solo quitar de cada ensalada...",
+      "truth": "Una aceituna",
+      "decoys": [
+        "Un tomate cherry",
+        "Dos crutones",
+        "Un sobre de sal",
+        "Una hoja de albahaca"
+      ]
+    },
+    {
+      "fact": "Durante una batalla naval en la Primera Guerra Mundial, el buque británico HMS Carmania combatió contra un barco alemán disfrazado de...",
+      "truth": "El propio Carmania",
+      "decoys": [
+        "Un iceberg flotante",
+        "Un galeón pirata",
+        "Una isla boscosa",
+        "Un barco pesquero chino"
+      ]
+    },
+    {
+      "fact": "El animal marino conocido como pepino de mar se defiende de depredadores expulsando por su parte trasera...",
+      "truth": "Sus propios órganos internos",
+      "decoys": [
+        "Tinta fosforescente",
+        "Descargas eléctricas",
+        "Espinas venenosas",
+        "Burbujas ardientes"
+      ]
+    },
+    {
+      "fact": "El inventor de la máquina de fax moderna obtuvo su patente en el año sorpresivamente temprano de...",
+      "truth": "1843",
+      "decoys": [
+        "1952",
+        "1974",
+        "1921",
+        "1968"
+      ]
+    },
+    {
+      "fact": "Los koalas tienen huellas dactilares en los dedos tan parecidas a las humanas que incluso han confundido a...",
+      "truth": "Detectives forenses",
+      "decoys": [
+        "Lectores móviles",
+        "Escáneres bancarios",
+        "Cerraduras viejas",
+        "Cajeros de banco"
+      ]
+    },
+    {
+      "fact": "El corazón de una ballena azul adulta puede llegar a pesar lo mismo que...",
+      "truth": "Un auto compacto",
+      "decoys": [
+        "Una mochila escolar",
+        "Un perro grande",
+        "Un piano infantil",
+        "Una bicicleta"
+      ]
+    },
+    {
+      "fact": "Para sobrevivir al invierno congelado, las ranas de la madera en Alaska dejan de respirar y su corazón se detiene, congelándose...",
+      "truth": "Vivas hasta primavera",
+      "decoys": [
+        "En capullos de barro",
+        "Colgadas de pinos",
+        "Enterradas en sal",
+        "Bajo piedras calientes"
+      ]
+    },
+    {
+      "fact": "El primer despertador mecánico inventado en Estados Unidos por Levi Hutchins en 1787 solo podía sonar exactamente a...",
+      "truth": "Las 4 de la mañana",
+      "decoys": [
+        "El mediodía",
+        "Las 7 en punto",
+        "La medianoche",
+        "Las 6 y media"
+      ]
+    },
+    {
+      "fact": "Los cuervos tienen tan buena memoria facial que si alguien los molesta con una máscara, le enseñan a reconocer al enemigo a...",
+      "truth": "Sus crías futuras",
+      "decoys": [
+        "Los gatos del barrio",
+        "Sus zorros vecinos",
+        "Los perros pastores",
+        "Otras aves marinas"
+      ]
+    },
+    {
+      "fact": "La nube promedio de un día soleado de verano (cúmulo) aunque parezca algodón flotante pesa en agua cerca de...",
+      "truth": "500 toneladas",
+      "decoys": [
+        "20 kilogramos",
+        "Un globo aerostático",
+        "Medio litro",
+        "3 kilos exactos"
+      ]
+    },
+    {
+      "fact": "En la antigüedad griega, las competencias olímpicas originales premiaban al ganador ante todo con una corona de...",
+      "truth": "Ramas de olivo",
+      "decoys": [
+        "Oro puro fundido",
+        "Piel de león",
+        "Plumas blancas",
+        "Piedras preciosas"
+      ]
+    },
+    {
+      "fact": "El creador de la famosa saga Sherlock Holmes, Arthur Conan Doyle, en su vida privada creía firmemente en...",
+      "truth": "Hadas y espiritismo",
+      "decoys": [
+        "Dragones marinos",
+        "Unicornios reales",
+        "Viajes en globo al sol",
+        "Alquimia dorada"
+      ]
+    },
+    {
+      "fact": "En Francia existe desde 1910 una ley municipal curiosa en Châteauneuf-du-Pape que prohíbe aterrizar en los viñedos a los...",
+      "truth": "Platillos voladores",
+      "decoys": [
+        "Globos amarillos",
+        "Helicópteros rojos",
+        "Planeadores nocturnos",
+        "Paracaidistas ingleses"
+      ]
+    },
+    {
+      "fact": "En el siglo XIX, los dientes postizos de alta gama en Europa a veces se fabricaban rescatando dientes reales de...",
+      "truth": "Soldados caídos",
+      "decoys": [
+        "Elefantes africanos",
+        "Lobos marinos",
+        "Caballos viejos",
+        "Cerdos salvajes"
+      ]
+    },
+    {
+      "fact": "Las abejas melíferas pueden ser entrenadas en laboratorio mediante azúcar para reconocer y distinguir...",
+      "truth": "Rostros humanos",
+      "decoys": [
+        "Números primos",
+        "Notas en inglés",
+        "Billetes falsos",
+        "Signos zodiacales"
+      ]
+    },
+    {
+      "fact": "En la ciudad japonesa de Nara los peatones conviven en calles y parques cediendo el paso por ley a cientos de...",
+      "truth": "Ciervos libres",
+      "decoys": [
+        "Monos de nieve",
+        "Zorros blancos",
+        "Patos mandarina",
+        "Grullas sagradas"
+      ]
+    },
+    {
+      "fact": "El creador del primer carrito de supermercado en 1937 tuvo que contratar actores para empujarlos en la tienda porque los hombres pensaban que...",
+      "truth": "Parecían carriolas débiles",
+      "decoys": [
+        "Eran trampas eléctricas",
+        "Rayaban el suelo nuevo",
+        "Cobrarían renta extra",
+        "Eran solo para panaderos"
+      ]
+    },
+    {
+      "fact": "En el siglo XVII las piñas eran un símbolo de riqueza tan absurdo en Europa que la gente adinerada incluso...",
+      "truth": "Las rentaba para fiestas",
+      "decoys": [
+        "Las pintaba de plata",
+        "Las guardaba en cofres",
+        "Las usaba de almohada",
+        "Las heredaba en testamento"
+      ]
+    },
+    {
+      "fact": "El inventor del famoso cubo Rubik tardó tras construir su primer prototipo casi un mes completo en...",
+      "truth": "Resolverlo él mismo",
+      "decoys": [
+        "Patentar los colores",
+        "Vender la primera unidad",
+        "Explicarlo a su hija",
+        "Elegir el plástico"
+      ]
+    },
+    {
+      "fact": "Las vacas lecheras producen ligeramente más leche cuando en el establo los granjeros ponen música lenta de...",
+      "truth": "Estilo relajante y clásico",
+      "decoys": [
+        "Heavy metal rápido",
+        "Tambores militares",
+        "Marchas escolares",
+        "Sirenas agudas"
+      ]
+    },
+    {
+      "fact": "El logotipo del famoso chupete Chupa Chups en 1969 fue diseñado en menos de una hora sobre una servilleta por...",
+      "truth": "Salvador Dalí",
+      "decoys": [
+        "Pablo Picasso",
+        "Joan Miró",
+        "Andy Warhol"
+      ]
+    },
+    {
+      "fact": "Los astronautas no pueden eructar normalmente en gravedad cero porque en su estómago el gas y el líquido...",
+      "truth": "No se separan abajo y arriba",
+      "decoys": [
+        "Se congelan rápido",
+        "Salen por las orejas",
+        "Pierden presión",
+        "Se convierten en espuma"
+      ]
+    },
+    {
+      "fact": "La estrella de mar común no tiene cerebro central y su cuerpo suele regenerar un brazo entero... o a veces de un solo brazo cortado nace...",
+      "truth": "Otra estrella completa",
+      "decoys": [
+        "Un pez payaso",
+        "Una anémona dura",
+        "Un erizo marino",
+        "Una concha nueva"
+      ]
+    },
+    {
+      "fact": "En el aeropuerto de Ámsterdam colocaron una pequeña calcomanía de una mosca negra en los urinarios para reducir salpicaduras en...",
+      "truth": "Un ochenta por ciento",
+      "decoys": [
+        "Un diez por ciento",
+        "Casi cero",
+        "Un cinco exacto",
+        "Menos de la mitad"
+      ]
+    },
+    {
+      "fact": "Las tortugas de cuello largo o ciertas especies australianas pueden absorber oxígeno bajo el agua respirando a través de...",
+      "truth": "Su trasero (cloaca)",
+      "decoys": [
+        "Sus uñas traseras",
+        "El centro del caparazón",
+        "Los párpados",
+        "Los dientes huecos"
+      ]
+    },
+    {
+      "fact": "En 1974 un pequeño país europeo votó seriamente en un debate humorístico si cambiar el color oficial de sus buzones, mientras Australia en 1932 libró una operación militar contra...",
+      "truth": "Emúes salvajes",
+      "decoys": [
+        "Canguros gigantes",
+        "Koalas furiosos",
+        "Cocodrilos de río",
+        "Camellos fugados"
+      ]
+    },
+    {
+      "fact": "La palabra 'salario' en español proviene de la antigua costumbre romana de relacionar la paga militar con raciones o dinero para...",
+      "truth": "Comprar sal",
+      "decoys": [
+        "Afilar espadas",
+        "Pagar sandalias",
+        "Cuidar mulas",
+        "Beber vino agrio"
+      ]
+    },
+    {
+      "fact": "Los hipopótamos sudan un líquido aceitoso rojizo natural que NO es sangre sino su propio...",
+      "truth": "Protector solar antibiótico",
+      "decoys": [
+        "Repelente contra leones",
+        "Perfume territorial",
+        "Aceite para nadar rápido",
+        "Veneno mortal"
+      ]
+    },
+    {
+      "fact": "El inventor de las papas fritas en bolsa (o popularizador de los paquetes sellados) y en Japón las ventas de KitKat explotaron entre estudiantes porque su nombre suena similar a...",
+      "truth": "Vas a ganar seguro",
+      "decoys": [
+        "Dulce de cerezo",
+        "Suerte en el arroz",
+        "Tigre rápido",
+        "Oro en bolsillo"
+      ]
+    },
+    {
+      "fact": "En Dinamarca existe una antigua tradición humorística para quienes cumplen 25 años solteros: los amigos suelen cubrirlos en la calle con...",
+      "truth": "Canela en polvo",
+      "decoys": [
+        "Harina con huevo",
+        "Mostaza dulce",
+        "Espuma verde",
+        "Confeti mojado"
+      ]
+    },
+    {
+      "fact": "Las jirafas pasan gran parte de su vida durmiendo apenas unos minutos por bloque, sumando en total al día menos de...",
+      "truth": "Dos horas",
+      "decoys": [
+        "Ocho horas",
+        "Seis horas",
+        "Diez horas",
+        "Cinco horas"
+      ]
+    },
+    {
+      "fact": "Antes de existir relojes digitales de pulsera, en algunas ciudades británicas había gente contratada profesionalmente llamada 'knocker-up' cuya única labor era...",
+      "truth": "Despertar obreros golpeando ventanas",
+      "decoys": [
+        "Lustrar faroles",
+        "Contar perros callejeros",
+        "Alinear adoquines",
+        "Cazar palomas"
+      ]
+    },
+    {
+      "fact": "El pez luna oceánico o ciertos tiburones de Groenlandia pueden vivir sin problemas más de...",
+      "truth": "Cuatrocientos años",
+      "decoys": [
+        "Treinta años",
+        "Sesenta años",
+        "Noventa años",
+        "Ciento veinte años"
+      ]
+    },
+    {
+      "fact": "Los elefantes africanos reaccionan con miedo real y se alejan de inmediato cuando escuchan grabaciones del zumbido de...",
+      "truth": "Abejas africanas",
+      "decoys": [
+        "Leones dormidos",
+        "Caballos corriendo",
+        "Loros gritando",
+        "Tormentas lejanas"
+      ]
+    },
+    {
+      "fact": "En el famoso tablero oficial del juego Monopoly, las cuatro esquinas representan cárcel, salida, descanso gratuito y...",
+      "truth": "Ir a la cárcel",
+      "decoys": [
+        "Pagar hipoteca",
+        "Subasta rápida",
+        "Cobrar herencia",
+        "Estación central"
+      ]
+    },
+    {
+      "fact": "En inglés moderno la palabra 'clue' (pista) viene del término medieval 'clew', que literalmente era...",
+      "truth": "Un ovillo de hilo",
+      "decoys": [
+        "Una huella de barro",
+        "Una lupa antigua",
+        "Una llave oxidada",
+        "Un mapa doblado"
+      ]
+    },
+    {
+      "fact": "La cantante de ópera o actor de doblaje que puso la voz de Mickey Mouse y la mujer que daba voz a Minnie Mouse en la vida real...",
+      "truth": "Estuvieron casados",
+      "decoys": [
+        "Nunca se conocieron",
+        "Eran hermanos gemelos",
+        "Fueron vecinos de infancia",
+        "Se odiaban por contrato"
+      ]
+    },
+    {
+      "fact": "Los cocodrilos no pueden sacar hacia afuera su propia...",
+      "truth": "Lengua",
+      "decoys": [
+        "Mandíbula inferior",
+        "Cola completa",
+        "Pata trasera",
+        "Nariz en el agua"
+      ]
+    },
+    {
+      "fact": "El único alimento artificial conocido que fue consumido en secreto en el espacio durante una misión Gemini de 1965 rompiendo reglas de migas fue...",
+      "truth": "Un sándwich de carne",
+      "decoys": [
+        "Una pizza fría",
+        "Un taco al pastor",
+        "Un pastel de manzana",
+        "Galletas saladas"
+      ]
+    },
+    {
+      "fact": "En el Vaticano los cajeros automáticos permiten elegir sus instrucciones de menú en...",
+      "truth": "Latín clásico",
+      "decoys": [
+        "Griego antiguo",
+        "Esperanto",
+        "Arameo",
+        "Sánscrito"
+      ]
+    },
+    {
+      "fact": "Un solo relámpago eléctrico natural en la atmósfera calienta brevemente el aire alrededor a temperaturas superiores a la superficie de...",
+      "truth": "El Sol",
+      "decoys": [
+        "Un horno de pan",
+        "Lava volcánica",
+        "Una fragua antigua",
+        "El planeta Venus"
+      ]
+    },
+    {
+      "fact": "Las zarigüeyas norteamericanas tienen una inmunidad natural sorprendente contra la mayoría de las mordeduras de...",
+      "truth": "Serpientes cascabel",
+      "decoys": [
+        "Arañas viudas",
+        "Escorpiones rojos",
+        "Avispones gigantes",
+        "Perros bravos"
+      ]
+    },
+    {
+      "fact": "La estatua neoyorquina de la Libertad se veía originalmente de un color marrón cobrizo brillante antes de oxidarse en unos 20 años hacia el...",
+      "truth": "Verde turquesa",
+      "decoys": [
+        "Gris carbón",
+        "Azul marino",
+        "Amarillo ocre",
+        "Blanco tiza"
+      ]
+    },
+    {
+      "fact": "En la Edad Media europea los juicios legales a veces incluían acusar formalmente ante tribunales reales a...",
+      "truth": "Cerdos e insectos",
+      "decoys": [
+        "Ríos desbordados",
+        "Nubes negras",
+        "Árboles viejos",
+        "Relojes rotos"
+      ]
+    },
+    {
+      "fact": "Las hormigas casi nunca mueren al caer desde un edificio altísimo porque su diminuta masa y resistencia del aire...",
+      "truth": "Limitan su velocidad",
+      "decoys": [
+        "Las hacen volar",
+        "Rebotan por grasa",
+        "Cierre de alas",
+        "Flotan por carga"
+      ]
+    },
+    {
+      "fact": "El nombre científico del gorila occidental de llanura es literalmente la misma palabra repetida dos veces: Gorilla...",
+      "truth": "Gorilla gorilla",
+      "decoys": [
+        "Gorilla maximus",
+        "Gorilla primus",
+        "Gorilla rex",
+        "Gorilla niger"
+      ]
+    },
+    {
+      "fact": "El país europeo que inventó el primer sello postal adhesivo moderno llamado 'Penny Black' en 1840 fue...",
+      "truth": "Reino Unido",
+      "decoys": [
+        "Francia",
+        "Bélgica",
+        "España",
+        "Austria"
+      ]
+    },
+    {
+      "fact": "En Corea del Sur se celebra tradicionalmente un día especial en abril llamado 'Día Negro' donde los solteros sin regalos comen juntos...",
+      "truth": "Fideos con salsa negra",
+      "decoys": [
+        "Chocolate amargo",
+        "Arroz con ceniza",
+        "Café solo helado",
+        "Algas tostadas"
+      ]
+    },
+    {
+      "fact": "Los caballitos de mar macho son famosos en biología marina porque son quienes llevan los huevos fertilizados y dan...",
+      "truth": "A luz a las crías",
+      "decoys": [
+        "Caza a tiburones",
+        "Vueltas sobre arena",
+        "Color al coral",
+        "Salto fuera del agua"
+      ]
+    },
+    {
+      "fact": "Las ovejas son capaces de distinguir y recordar hasta por dos años decenas de fotografías de...",
+      "truth": "Rostros humanos y ovejas",
+      "decoys": [
+        "Flores amarillas",
+        "Nubes en calma",
+        "Herramientas de acero",
+        "Caminos de piedra"
+      ]
+    },
+    {
+      "fact": "El café más caro del mundo históricamente (Kopi Luwak) se produce recogiendo granos parcialmente digeridos por un pequeño mamífero llamado...",
+      "truth": "Civeta asiática",
+      "decoys": [
+        "Tejón europeo",
+        "Castor rojo",
+        "Lémur gris",
+        "Mapache salvaje"
+      ]
+    },
+    {
+      "fact": "Los tiburones existen nadando en los océanos del planeta desde mucho antes que aparecieran en tierra firme los primeros...",
+      "truth": "Árboles del planeta",
+      "decoys": [
+        "Peces pequeños",
+        "Corales de mar",
+        "Algas marinas",
+        "Rocas del fondo"
+      ]
+    },
+    {
+      "fact": "En Suecia durante el invierno es famoso un hotel entero que se reconstruye todos los años usando exclusivamente...",
+      "truth": "Hielo y nieve",
+      "decoys": [
+        "Madera flotante",
+        "Vidrio reciclado",
+        "Piedra volcánica",
+        "Lona térmica"
+      ]
+    },
+    {
+      "fact": "Los perezosos de tres dedos bajan lentamente de las copas de los árboles solo una vez por semana únicamente para...",
+      "truth": "Ir al baño en el suelo",
+      "decoys": [
+        "Beber agua de charcos",
+        "Buscar rocas lisas",
+        "Cazar insectos rojos",
+        "Cambiar de manada"
+      ]
+    },
+    {
+      "fact": "Durante las películas mudas en blanco y negro de los años 1920, los departamentos de maquillaje a veces usaban jarabe de chocolate para simular...",
+      "truth": "Sangre falsa oscura",
+      "decoys": [
+        "Lodo del camino",
+        "Café recién hecho",
+        "Tinta china",
+        "Aceite de motor"
+      ]
+    },
+    {
+      "fact": "El país que consume proporcionalmente más café por habitante al año en el mundo no es Colombia ni Italia sino...",
+      "truth": "Finlandia",
+      "decoys": [
+        "Brasil",
+        "México",
+        "Turquía",
+        "Estados Unidos"
+      ]
+    },
+    {
+      "fact": "La bandera nacional que NO tiene forma rectangular tradicional sino de dos triángulos apilados pertenece a...",
+      "truth": "Nepal",
+      "decoys": [
+        "Bután",
+        "Suiza",
+        "Vaticano",
+        "Mongolia"
+      ]
+    },
+    {
+      "fact": "Los antiguos egipcios dormían a menudo apoyando la cabeza no sobre plumas blandas sino sobre reposacabezas curvos hechos de...",
+      "truth": "Piedra o madera tallada",
+      "decoys": [
+        "Arena mojada",
+        "Papiro enrollado",
+        "Lana prensada",
+        "Cobre hueco"
+      ]
+    },
+    {
+      "fact": "En la ciudad estadounidense de Key West hubo una protesta humorística simbólica en 1982 en la que declararon brevemente su independencia como la...",
+      "truth": "República de la Concha",
+      "decoys": [
+        "Nación del Huracán",
+        "Isla del Coco Libre",
+        "Estado del Pescador",
+        "Reino de la Palmera"
+      ]
+    },
+    {
+      "fact": "El planeta Mercurio tiene años tan cortos y días solares tan largos que un día completo de amanecer a amanecer en Mercurio dura más que...",
+      "truth": "Su propio año orbital",
+      "decoys": [
+        "Diez años de Júpiter",
+        "Un siglo de Saturno",
+        "Un mes de Marte",
+        "Un día en Venus solo"
+      ]
+    },
+    {
+      "fact": "Las ratas domésticas en experimentos científicos demostraron que se ríen con sonidos ultrasónicos cuando los investigadores les hacen...",
+      "truth": "Cosquillas en el lomo",
+      "decoys": [
+        "Magia con cartas",
+        "Música alegre",
+        "Muecas con luces",
+        "Trampas de queso"
+      ]
     }
   ]
 }

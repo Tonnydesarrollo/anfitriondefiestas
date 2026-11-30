@@ -145,6 +145,620 @@
         "parejas",
         "amigos"
       ]
+    },
+    {
+      "topic": "¿Qué tan válido es ghostear a alguien después de dos citas aburridas?",
+      "leftLabel": "Cobardía Total",
+      "rightLabel": "Paz Mental Pura",
+      "audiences": [
+        "amigos",
+        "parejas"
+      ]
+    },
+    {
+      "topic": "¿Qué tan peligrosa es esta comida si lleva cuatro días en el tupper del fondo?",
+      "leftLabel": "Desayuno Seguro",
+      "rightLabel": "Arma Biológica",
+      "audiences": [
+        "familia",
+        "amigos"
+      ]
+    },
+    {
+      "topic": "¿Qué tan buena idea es cortarse el fleco uno mismo a las 2 AM?",
+      "leftLabel": "Estilo de Salón",
+      "rightLabel": "Arrepentimiento Inmediato",
+      "audiences": [
+        "amigos",
+        "parejas",
+        "familia"
+      ]
+    },
+    {
+      "topic": "¿Qué tan indispensable es el queso gratinado en casi cualquier plato salado?",
+      "leftLabel": "Totalmente Opcional",
+      "rightLabel": "Sin Queso No Hay Vida",
+      "audiences": [
+        "familia",
+        "amigos",
+        "parejas"
+      ]
+    },
+    {
+      "topic": "¿Qué tan exagerado es llegar 15 minutos tarde a una cena entre amigos?",
+      "leftLabel": "Puntualidad Suiza",
+      "rightLabel": "Falta Imperdonable",
+      "audiences": [
+        "familia",
+        "amigos"
+      ]
+    },
+    {
+      "topic": "¿Qué tan fácil es disimular cuando alguien te cuenta un chiste larguísimo sin gracia?",
+      "leftLabel": "Cara de Piedra",
+      "rightLabel": "Oscar al Fingimiento",
+      "audiences": [
+        "familia",
+        "amigos"
+      ]
+    },
+    {
+      "topic": "¿Qué tan buena película es ver una trilogía de 9 horas en un domingo lluvioso?",
+      "leftLabel": "Tortura Lenta",
+      "rightLabel": "Plan Perfecto",
+      "audiences": [
+        "familia",
+        "parejas",
+        "cerebritos"
+      ]
+    },
+    {
+      "topic": "¿Qué tan grave es dejar el carro del supermercado lejos en lugar de regresarlo al corralito?",
+      "leftLabel": "Crimen Social",
+      "rightLabel": "Da Igual, Hay Empleados",
+      "audiences": [
+        "familia",
+        "amigos"
+      ]
+    },
+    {
+      "topic": "¿Qué tan necesario es saber nadar si vives en una ciudad sin playa?",
+      "leftLabel": "Habilidad Vital",
+      "rightLabel": "Puro Lujo",
+      "audiences": [
+        "familia",
+        "cerebritos"
+      ]
+    },
+    {
+      "topic": "¿Qué tan aceptable es ponerse pijama a las 6 de la tarde en viernes?",
+      "leftLabel": "Rendirse Ante la Vida",
+      "rightLabel": "Libertad Suprema",
+      "audiences": [
+        "familia",
+        "parejas",
+        "amigos"
+      ]
+    },
+    {
+      "topic": "¿Qué tan confiable es el consejo financiero de tu amigo que apuesta todo al cripto?",
+      "leftLabel": "Ruina Segura",
+      "rightLabel": "Oráculo Moderno",
+      "audiences": [
+        "amigos",
+        "cerebritos"
+      ]
+    },
+    {
+      "topic": "¿Qué tan romántico es compartir unos tacos callejeros en la primera cita?",
+      "leftLabel": "Cutre Imperdonable",
+      "rightLabel": "Prueba de Amor Real",
+      "audiences": [
+        "parejas",
+        "amigos"
+      ]
+    },
+    {
+      "topic": "¿Qué tan probable es sobrevivir a un apocalipsis zombie armado únicamente con una escoba?",
+      "leftLabel": "Muerto en 3 Segundos",
+      "rightLabel": "Héroe Nacional",
+      "audiences": [
+        "familia",
+        "amigos",
+        "cerebritos"
+      ]
+    },
+    {
+      "topic": "¿Qué tan molesto es alguien que responde 'ok' seco a un párrafo emocional largo?",
+      "leftLabel": "Normal y Práctico",
+      "rightLabel": "Declaración de Guerra",
+      "audiences": [
+        "parejas",
+        "amigos"
+      ]
+    },
+    {
+      "topic": "¿Qué tan justo es dividir la cuenta en partes iguales cuando tú solo pediste una ensalada y el resto pidió cortes y tragos?",
+      "leftLabel": "Robo a Mano Armada",
+      "rightLabel": "Generosidad de Amigos",
+      "audiences": [
+        "amigos",
+        "parejas"
+      ]
+    },
+    {
+      "topic": "¿Qué tan difícil es armar un mueble barato sin que sobren tres tornillos misteriosos?",
+      "leftLabel": "Juego de Niños",
+      "rightLabel": "Ingeniería de NASA",
+      "audiences": [
+        "familia",
+        "parejas",
+        "cerebritos"
+      ]
+    },
+    {
+      "topic": "¿Qué tan aceptable es escuchar notas de voz a velocidad x2 frente a quien te las mandó?",
+      "leftLabel": "Falta de Respeto",
+      "rightLabel": "Eficiencia Pura",
+      "audiences": [
+        "amigos",
+        "parejas"
+      ]
+    },
+    {
+      "topic": "¿Qué tan raro es hablarle a tu mascota con voz de bebé frente a desconocidos?",
+      "leftLabel": "Vergüenza Ajena",
+      "rightLabel": "Obligación Moral",
+      "audiences": [
+        "familia",
+        "parejas",
+        "amigos"
+      ]
+    },
+    {
+      "topic": "¿Qué tan doloroso es pisar una pieza de Lego descalzo de madrugada?",
+      "leftLabel": "Cosquilla Leve",
+      "rightLabel": "Colapso Existencial",
+      "audiences": [
+        "familia",
+        "amigos"
+      ]
+    },
+    {
+      "topic": "¿Qué tan útil será aprender a programar dentro de 15 años?",
+      "leftLabel": "Obsoleto por la IA",
+      "rightLabel": "Más Vital que Nunca",
+      "audiences": [
+        "cerebritos",
+        "amigos"
+      ]
+    },
+    {
+      "topic": "¿Qué tan sospechoso es alguien que nunca toma café ni duerme siesta pero siempre sonríe a las 7 AM?",
+      "leftLabel": "Sano y Feliz",
+      "rightLabel": "Androide Infiltrado",
+      "audiences": [
+        "amigos",
+        "familia",
+        "cerebritos"
+      ]
+    },
+    {
+      "topic": "¿Qué tan buena idea es ir al súper con mucha hambre y sin lista?",
+      "leftLabel": "Compra Inteligente",
+      "rightLabel": "Quiebra en Papitas",
+      "audiences": [
+        "familia",
+        "amigos",
+        "parejas"
+      ]
+    },
+    {
+      "topic": "¿Qué tan importante es tener gustos musicales parecidos en una pareja?",
+      "leftLabel": "Irrelevante",
+      "rightLabel": "Factor Decisivo",
+      "audiences": [
+        "parejas",
+        "amigos"
+      ]
+    },
+    {
+      "topic": "¿Qué tan cierto es que los lunes duran emocionalmente el doble que cualquier otro día?",
+      "leftLabel": "Mito Puro",
+      "rightLabel": "Verdad Física",
+      "audiences": [
+        "familia",
+        "amigos",
+        "cerebritos"
+      ]
+    },
+    {
+      "topic": "¿Qué tan fácil es entender las instrucciones de lavado en las etiquetas de la ropa?",
+      "leftLabel": "Cristalino",
+      "rightLabel": "Jeroglífico Egipcio",
+      "audiences": [
+        "familia",
+        "parejas"
+      ]
+    },
+    {
+      "topic": "¿Qué tan vergonzoso es que se te abra un audio a todo volumen en el transporte silencioso?",
+      "leftLabel": "Ni Me Inmuto",
+      "rightLabel": "Me Bajo en la Siguiente",
+      "audiences": [
+        "amigos",
+        "familia"
+      ]
+    },
+    {
+      "topic": "¿Qué tan buena inversión es comprar ropa carísima de marca para bebés de 3 meses?",
+      "leftLabel": "Dinero Bien Gastado",
+      "rightLabel": "Tirarlo a la Basura",
+      "audiences": [
+        "familia",
+        "parejas"
+      ]
+    },
+    {
+      "topic": "¿Qué tan peligroso es decir 'nos vemos pronto' sin concretar fecha exacta?",
+      "leftLabel": "Promesa Sagrada",
+      "rightLabel": "Adiós Para Siempre",
+      "audiences": [
+        "amigos",
+        "parejas"
+      ]
+    },
+    {
+      "topic": "¿Qué tan cómodo es dormir con calcetines puestos en noche de frío?",
+      "leftLabel": "Prisión de Pies",
+      "rightLabel": "Abrazo Celestial",
+      "audiences": [
+        "parejas",
+        "familia",
+        "amigos"
+      ]
+    },
+    {
+      "topic": "¿Qué tan tolerable es que alguien vea tu serie favorita sin ti cuando quedaron en verla juntos?",
+      "leftLabel": "No Pasa Nada",
+      "rightLabel": "Traición de Estado",
+      "audiences": [
+        "parejas",
+        "familia",
+        "amigos"
+      ]
+    },
+    {
+      "topic": "¿Qué tan efectivo es reiniciar un router o computadora cuando nada funciona?",
+      "leftLabel": "Superstición",
+      "rightLabel": "Medicina Infalible",
+      "audiences": [
+        "cerebritos",
+        "familia",
+        "amigos"
+      ]
+    },
+    {
+      "topic": "¿Qué tan elegante es usar chanclas con calcetines fuera de casa?",
+      "leftLabel": "Moda de Pasarela",
+      "rightLabel": "Crimen Estético",
+      "audiences": [
+        "amigos",
+        "familia",
+        "parejas"
+      ]
+    },
+    {
+      "topic": "¿Qué tan sabio es leer los comentarios de redes sociales en una publicación polémica?",
+      "leftLabel": "Crecimiento Personal",
+      "rightLabel": "Pozo Radiactivo",
+      "audiences": [
+        "amigos",
+        "cerebritos"
+      ]
+    },
+    {
+      "topic": "¿Qué tan aterrador es ver 'Mamá: 7 llamadas perdidas' en la pantalla?",
+      "leftLabel": "Tranquilo Total",
+      "rightLabel": "Fin del Mundo",
+      "audiences": [
+        "familia",
+        "amigos"
+      ]
+    },
+    {
+      "topic": "¿Qué tan probable es que te arrepientas de hacer un tatuaje con el nombre de tu pareja actual?",
+      "leftLabel": "Cero Riesgo",
+      "rightLabel": "Láser Garantizado",
+      "audiences": [
+        "parejas",
+        "amigos"
+      ]
+    },
+    {
+      "topic": "¿Qué tan necesario es bañarse todos los días si estuviste en casa con aire acondicionado?",
+      "leftLabel": "Opcional Total",
+      "rightLabel": "Obligatorio Diario",
+      "audiences": [
+        "amigos",
+        "parejas",
+        "familia"
+      ]
+    },
+    {
+      "topic": "¿Qué tan rico sabe el café sin azúcar ni leche (solo negro)?",
+      "leftLabel": "Líquido Amargo",
+      "rightLabel": "Néctar Puro",
+      "audiences": [
+        "amigos",
+        "cerebritos",
+        "familia"
+      ]
+    },
+    {
+      "topic": "¿Qué tan intenso es el sabor de la menta con chocolate?",
+      "leftLabel": "Pasta de Dientes",
+      "rightLabel": "Combinación Maestra",
+      "audiences": [
+        "familia",
+        "amigos",
+        "parejas"
+      ]
+    },
+    {
+      "topic": "¿Qué tan buena idea es adoptar un gato cuando odias que haya pelos en tu sofá?",
+      "leftLabel": "Sin Problema",
+      "rightLabel": "Locura Absoluta",
+      "audiences": [
+        "familia",
+        "parejas"
+      ]
+    },
+    {
+      "topic": "¿Qué tan real es la afirmación 'el dinero no da la felicidad'?",
+      "leftLabel": "Mentira Completa",
+      "rightLabel": "Sabiduría Profunda",
+      "audiences": [
+        "cerebritos",
+        "amigos",
+        "familia"
+      ]
+    },
+    {
+      "topic": "¿Qué tan rápido olvidarías la contraseña que acabas de cambiar hace cinco minutos?",
+      "leftLabel": "Memoria de Elefante",
+      "rightLabel": "Ya la Olvidé",
+      "audiences": [
+        "familia",
+        "amigos",
+        "cerebritos"
+      ]
+    },
+    {
+      "topic": "¿Qué tan válido es aplaudir cuando aterriza un avión tranquilo?",
+      "leftLabel": "Tradición Hermosa",
+      "rightLabel": "Pena Ajena Máxima",
+      "audiences": [
+        "amigos",
+        "familia",
+        "parejas"
+      ]
+    },
+    {
+      "topic": "¿Qué tan divertido es ir a una boda donde no conoces absolutamente a nadie excepto a uno de los novios?",
+      "leftLabel": "Misión Imposible",
+      "rightLabel": "Noche Legendaria",
+      "audiences": [
+        "parejas",
+        "amigos"
+      ]
+    },
+    {
+      "topic": "¿Qué tan grave es comer fruta directamente sin lavarla si viene del súper?",
+      "leftLabel": "Defensas Fuertes",
+      "rightLabel": "Hospital Seguro",
+      "audiences": [
+        "familia",
+        "cerebritos"
+      ]
+    },
+    {
+      "topic": "¿Qué tan adictivo es deslizar videos cortos en la cama antes de dormir?",
+      "leftLabel": "Lo Dejo en 2 Minutos",
+      "rightLabel": "Son las 4 de la Mañana",
+      "audiences": [
+        "familia",
+        "amigos",
+        "parejas"
+      ]
+    },
+    {
+      "topic": "¿Qué tan confiable es el pronóstico del clima en el celular para esta semana?",
+      "leftLabel": "Moneda al Aire",
+      "rightLabel": "Ciencia Exacta",
+      "audiences": [
+        "familia",
+        "cerebritos"
+      ]
+    },
+    {
+      "topic": "¿Qué tan romántico es armar juntos un rompecabezas de 2,000 piezas?",
+      "leftLabel": "Terapia de Divorcio",
+      "rightLabel": "Cita de Ensueño",
+      "audiences": [
+        "parejas",
+        "cerebritos"
+      ]
+    },
+    {
+      "topic": "¿Qué tan buena habilidad sería poder teletransportarse pero siempre llegando descalzo?",
+      "leftLabel": "Peligroso e Inútil",
+      "rightLabel": "Poder de Dioses",
+      "audiences": [
+        "amigos",
+        "cerebritos",
+        "familia"
+      ]
+    },
+    {
+      "topic": "¿Qué tan importante es hacer la cama cada mañana apenas te levantas?",
+      "leftLabel": "Pérdida de Tiempo",
+      "rightLabel": "Base del Orden Mental",
+      "audiences": [
+        "familia",
+        "parejas"
+      ]
+    },
+    {
+      "topic": "¿Qué tan picante prefieres la salsa en unos tacos nocturnos?",
+      "leftLabel": "Pura Tomate Dulce",
+      "rightLabel": "Fuego del Inframundo",
+      "audiences": [
+        "amigos",
+        "familia",
+        "parejas"
+      ]
+    },
+    {
+      "topic": "¿Qué tan aceptable es decir 'ya voy saliendo' cuando sigues en la regadera?",
+      "leftLabel": "Mentira Clásica Válida",
+      "rightLabel": "Bloquear Contacto",
+      "audiences": [
+        "amigos",
+        "parejas"
+      ]
+    },
+    {
+      "topic": "¿Qué tan emocionante es encontrar un billete olvidado en un pantalón viejo?",
+      "leftLabel": "Indiferente",
+      "rightLabel": "Lotería Emocional",
+      "audiences": [
+        "familia",
+        "amigos"
+      ]
+    },
+    {
+      "topic": "¿Qué tan peligroso es prestarse el teléfono abierto unos minutos entre pareja?",
+      "leftLabel": "Cero Secretos",
+      "rightLabel": "Bomba Nuclear",
+      "audiences": [
+        "parejas",
+        "amigos"
+      ]
+    },
+    {
+      "topic": "¿Qué tan buena música es escuchar clásicos de los 80 o 90 en un viaje en carretera?",
+      "leftLabel": "Aburrido Total",
+      "rightLabel": "Himnos Inmortales",
+      "audiences": [
+        "familia",
+        "amigos",
+        "parejas"
+      ]
+    },
+    {
+      "topic": "¿Qué tan cierto es que una buena siesta de 20 minutos te reinicia el alma?",
+      "leftLabel": "Me Despierto Peor",
+      "rightLabel": "Renacimiento Puro",
+      "audiences": [
+        "familia",
+        "amigos",
+        "parejas"
+      ]
+    },
+    {
+      "topic": "¿Qué tan pesado es tener que explicar un meme a tus tíos o abuelos?",
+      "leftLabel": "Sencillo y Tierno",
+      "rightLabel": "Tesis Doctoral",
+      "audiences": [
+        "familia",
+        "amigos"
+      ]
+    },
+    {
+      "topic": "¿Qué tan probable es que una inteligencia artificial escriba mejores poemas de amor que un humano enamorado?",
+      "leftLabel": "Jamás Tendrá Alma",
+      "rightLabel": "Ya Nos Superó",
+      "audiences": [
+        "cerebritos",
+        "parejas"
+      ]
+    },
+    {
+      "topic": "¿Qué tan irritante es un mosquito zumbando cerca del oído a oscuras?",
+      "leftLabel": "Ruido Blanco Relajante",
+      "rightLabel": "Locura Homicida",
+      "audiences": [
+        "familia",
+        "amigos",
+        "parejas"
+      ]
+    },
+    {
+      "topic": "¿Qué tan arriesgado es abrir una lata de galletas metálica esperando encontrar galletas reales en casa de la abuela?",
+      "leftLabel": "Galletas Garantizadas",
+      "rightLabel": "100% Hilos y Agujas",
+      "audiences": [
+        "familia",
+        "amigos"
+      ]
+    },
+    {
+      "topic": "¿Qué tan buen regalo de aniversario es una freidora de aire?",
+      "leftLabel": "Desastre Romántico",
+      "rightLabel": "Amor Verdadero Adulto",
+      "audiences": [
+        "parejas",
+        "familia"
+      ]
+    },
+    {
+      "topic": "¿Qué tan real es que el agua fría sabe completamente distinta al agua al tiempo?",
+      "leftLabel": "Misma Molécula",
+      "rightLabel": "Dos Bebidas Distintas",
+      "audiences": [
+        "familia",
+        "cerebritos",
+        "amigos"
+      ]
+    },
+    {
+      "topic": "¿Qué tan valioso es tener muchos amigos cercanos frente a solo 1 o 2 mejores amigos de por vida?",
+      "leftLabel": "Uno Bueno Basta",
+      "rightLabel": "Fiesta Grande Siempre",
+      "audiences": [
+        "amigos",
+        "parejas",
+        "familia"
+      ]
+    },
+    {
+      "topic": "¿Qué tan divertido es jugar juegos de mesa en familia sin que nadie termine enojado?",
+      "leftLabel": "Misión Imposible",
+      "rightLabel": "Paz y Armonía",
+      "audiences": [
+        "familia",
+        "amigos"
+      ]
+    },
+    {
+      "topic": "¿Qué tan difícil es elegir qué película ver en Netflix en menos de diez minutos?",
+      "leftLabel": "Elegimos al Instante",
+      "rightLabel": "Se Enfría la Cena",
+      "audiences": [
+        "parejas",
+        "familia",
+        "amigos"
+      ]
+    },
+    {
+      "topic": "¿Qué tan aceptable es comerse los bordes quemados de la pizza o dejárselos al perro?",
+      "leftLabel": "Delicia Crujiente",
+      "rightLabel": "Basura Directa",
+      "audiences": [
+        "familia",
+        "amigos"
+      ]
     }
   ]
 }

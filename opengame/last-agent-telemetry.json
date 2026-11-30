@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-11-30T01:13:12.871Z",
+  "timestamp": "2026-11-30T01:32:53.228Z",
   "uxMetrics": {
     "duelo-ocurrencias": {
       "phases": [
@@ -30,7 +30,7 @@
         {
           "step": 3,
           "firstLine": "DUELO 1 DE 2",
-          "timer": 14,
+          "timer": 15,
           "interactivePhones": 2,
           "idlePhones": 2,
           "phoneTitle": "🥊 ¡Tu duelo está en vivo!"
@@ -38,7 +38,7 @@
         {
           "step": 4,
           "firstLine": "DUELO 1 DE 2",
-          "timer": 14,
+          "timer": 15,
           "interactivePhones": 2,
           "idlePhones": 2,
           "phoneTitle": "🥊 ¡Tu duelo está en vivo!"
@@ -46,15 +46,15 @@
         {
           "step": 5,
           "firstLine": "DUELO 1 DE 2",
-          "timer": 14,
+          "timer": 15,
           "interactivePhones": 2,
           "idlePhones": 2,
           "phoneTitle": "🥊 ¡Tu duelo está en vivo!"
         }
       ],
-      "totalNominalSeconds": 111,
+      "totalNominalSeconds": 114,
       "passiveWaitSeconds": 9,
-      "activeActionSeconds": 102,
+      "activeActionSeconds": 105,
       "phoneOverflows": [],
       "smallButtons": [],
       "excessiveWordCards": [],
@@ -76,19 +76,19 @@
           "timer": 5,
           "interactivePhones": 4,
           "idlePhones": 0,
-          "phoneTitle": "Categoría: Mascotas y Animales"
+          "phoneTitle": "Categoría: Frutas"
         },
         {
           "step": 2,
-          "firstLine": "✍️ RONDA DE PISTAS 1 (Mascotas y Animales)",
+          "firstLine": "✍️ RONDA DE PISTAS 1 (Frutas)",
           "timer": 20,
           "interactivePhones": 4,
           "idlePhones": 0,
-          "phoneTitle": "Escribe 1 pista corta (Mascotas y Animal"
+          "phoneTitle": "Escribe 1 pista corta (Frutas)"
         },
         {
           "step": 3,
-          "firstLine": "📌 PRIMER VISTAZO AL TABLERO (Mascotas y Animales)",
+          "firstLine": "📌 PRIMER VISTAZO AL TABLERO (Frutas)",
           "timer": 6,
           "interactivePhones": 0,
           "idlePhones": 4,
@@ -100,7 +100,7 @@
           "timer": 18,
           "interactivePhones": 4,
           "idlePhones": 0,
-          "phoneTitle": "Escribe 1 pista corta (Mascotas y Animal"
+          "phoneTitle": "Escribe 1 pista corta (Frutas)"
         },
         {
           "step": 5,
@@ -143,7 +143,7 @@
           "timer": 20,
           "interactivePhones": 4,
           "idlePhones": 0,
-          "phoneTitle": "¿Cuál de estos castigos gastronómicos so"
+          "phoneTitle": "¿Qué voz elegirías que tuvieran todos en"
         },
         {
           "step": 3,
@@ -253,7 +253,7 @@
           "timer": 22,
           "interactivePhones": 4,
           "idlePhones": 0,
-          "phoneTitle": "Antes del papel higiénico moderno en 185"
+          "phoneTitle": "El país que consume proporcionalmente má"
         },
         {
           "step": 2,
@@ -261,7 +261,7 @@
           "timer": 17,
           "interactivePhones": 4,
           "idlePhones": 0,
-          "phoneTitle": "Antes del papel higiénico moderno en 185"
+          "phoneTitle": "El país que consume proporcionalmente má"
         },
         {
           "step": 3,
@@ -285,7 +285,7 @@
           "timer": 22,
           "interactivePhones": 4,
           "idlePhones": 0,
-          "phoneTitle": "En 2012, una mujer en Suecia chocó un tr"
+          "phoneTitle": "Los perezosos de tres dedos bajan lentam"
         }
       ],
       "totalNominalSeconds": 83,
@@ -308,23 +308,23 @@
         },
         {
           "step": 1,
-          "firstLine": "💀 Inventos Locos • PREPÁRATE",
+          "firstLine": "💀 Cine y Música • PREPÁRATE",
           "timer": 4,
           "interactivePhones": 0,
           "idlePhones": 4,
-          "phoneTitle": "Categoría: Inventos Locos"
+          "phoneTitle": "Categoría: Cine y Música"
         },
         {
           "step": 2,
-          "firstLine": "💀 Inventos Locos • ⚡ RESPONDE YA",
+          "firstLine": "💀 Cine y Música • ⚡ RESPONDE YA",
           "timer": 16,
           "interactivePhones": 4,
           "idlePhones": 0,
-          "phoneTitle": "¿Qué alimento fue inventado por accident"
+          "phoneTitle": "¿Cuál fue el primer largometraje animado"
         },
         {
           "step": 3,
-          "firstLine": "💀 Inventos Locos",
+          "firstLine": "💀 Cine y Música",
           "timer": 8,
           "interactivePhones": 0,
           "idlePhones": 4,
@@ -340,11 +340,11 @@
         },
         {
           "step": 5,
-          "firstLine": "💀 Cultura Pop • PREPÁRATE",
+          "firstLine": "💀 Inventos Ridículos • PREPÁRATE",
           "timer": 4,
           "interactivePhones": 0,
           "idlePhones": 4,
-          "phoneTitle": "Categoría: Cultura Pop"
+          "phoneTitle": "Categoría: Inventos Ridículos"
         }
       ],
       "totalNominalSeconds": 45,
@@ -379,7 +379,7 @@
           "timer": 14,
           "interactivePhones": 1,
           "idlePhones": 3,
-          "phoneTitle": "¿Qué tan sabrosa es la pizza con piña en"
+          "phoneTitle": "¿Qué tan necesario es bañarse todos los "
         },
         {
           "step": 3,
@@ -395,7 +395,7 @@
           "timer": 8,
           "interactivePhones": 0,
           "idlePhones": 4,
-          "phoneTitle": "🎯 Objetivo era 65%"
+          "phoneTitle": "🎯 Objetivo era 38%"
         },
         {
           "step": 5,
@@ -438,7 +438,7 @@
           "timer": 20,
           "interactivePhones": 1,
           "idlePhones": 3,
-          "phoneTitle": "Gato con sombrero"
+          "phoneTitle": "Perro con lentes oscuros"
         },
         {
           "step": 3,
@@ -485,7 +485,7 @@
         },
         {
           "step": 1,
-          "firstLine": "🗡️ Caja Chica del Camerino • BOTE: 800 PTS",
+          "firstLine": "🗡️ Propina de la Mesa VIP • BOTE: 800 PTS",
           "timer": 8,
           "interactivePhones": 4,
           "idlePhones": 0,
@@ -493,7 +493,7 @@
         },
         {
           "step": 2,
-          "firstLine": "🗡️ Caja Chica del Camerino • BOTE: 800 PTS",
+          "firstLine": "🗡️ Propina de la Mesa VIP • BOTE: 800 PTS",
           "timer": 18,
           "interactivePhones": 4,
           "idlePhones": 0,
@@ -501,7 +501,7 @@
         },
         {
           "step": 3,
-          "firstLine": "🗡️ Caja Chica del Camerino • BOTE: 800 PTS",
+          "firstLine": "🗡️ Propina de la Mesa VIP • BOTE: 800 PTS",
           "timer": 9,
           "interactivePhones": 0,
           "idlePhones": 4,
@@ -517,7 +517,7 @@
         },
         {
           "step": 5,
-          "firstLine": "🗡️ Maletín VIP en Efectivo • BOTE: 1,200 PTS",
+          "firstLine": "🗡️ Estuche del Banquero • BOTE: 1,200 PTS",
           "timer": 8,
           "interactivePhones": 4,
           "idlePhones": 0,
@@ -548,7 +548,7 @@
           "timer": 5,
           "interactivePhones": 0,
           "idlePhones": 4,
-          "phoneTitle": "🔒 Estuche Real del Anfitrión"
+          "phoneTitle": "🛰️ Cápsula Cuántica Sellada"
         },
         {
           "step": 2,
@@ -556,7 +556,7 @@
           "timer": 15,
           "interactivePhones": 4,
           "idlePhones": 0,
-          "phoneTitle": "Estuche Real del Anfitrión"
+          "phoneTitle": "Cápsula Cuántica Sellada"
         },
         {
           "step": 3,
@@ -580,7 +580,7 @@
           "timer": 5,
           "interactivePhones": 0,
           "idlePhones": 4,
-          "phoneTitle": "🎫 Boleto Dorado Sellado"
+          "phoneTitle": "🏺 Urna Dorada de Camerino"
         }
       ],
       "totalNominalSeconds": 47,
@@ -598,10 +598,10 @@
     },
     "telepatia_numeric_cheat_clue": {
       "acceptedNumericCheat": false,
-      "testedClue": "Ponle exactamente 72%"
+      "testedClue": "Ponle exactamente 10%"
     },
     "bomba_vowel_gibberish": {
-      "word": "AEIMENTEO",
+      "word": "AEIOU",
       "acceptedByServer": false
     },
     "impostor_copycat_clue": {
@@ -626,33 +626,33 @@
     },
     "pacto_300_match_tournament": {
       "Solo_PACTAR_vs_Mixed_300": {
-        "wins": 157,
-        "losses": 137,
-        "ties": 6,
-        "winRatePct": 52.3,
-        "avgPureScore": 3038,
-        "avgMixedScore": 2924
+        "wins": 144,
+        "losses": 144,
+        "ties": 12,
+        "winRatePct": 48,
+        "avgPureScore": 3027,
+        "avgMixedScore": 3030
       },
       "Solo_BLINDAR_vs_Mixed_300": {
-        "wins": 128,
-        "losses": 155,
-        "ties": 17,
-        "winRatePct": 42.7,
-        "avgPureScore": 849,
-        "avgMixedScore": 1131
+        "wins": 147,
+        "losses": 131,
+        "ties": 22,
+        "winRatePct": 49,
+        "avgPureScore": 1008,
+        "avgMixedScore": 946
       },
       "Solo_TRAICIONAR_vs_Mixed_300": {
-        "wins": 122,
-        "losses": 141,
-        "ties": 37,
-        "winRatePct": 40.7,
-        "avgPureScore": 1200,
-        "avgMixedScore": 1159
+        "wins": 138,
+        "losses": 126,
+        "ties": 36,
+        "winRatePct": 46,
+        "avgPureScore": 1280,
+        "avgMixedScore": 1039
       }
     },
     "subasta_turtle_zero_bid_probe": {
-      "turtleBidsZeroEveryRoundScore": 0,
-      "activeScore": 3250
+      "turtleBidsZeroEveryRoundScore": 500,
+      "activeScore": 1910
     }
   }
 }

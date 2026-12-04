@@ -36,16 +36,15 @@ function sanitizeSpeechText(rawText) {
 }
 
 /**
- * Formats pitch delta in Hz and speaking rate safely for SSML prosody.
+ * Formats natural speaking rate safely without applying metallic pitch-shifting.
+ * Native Edge Neural voices sound warm and human at default pitch + subtle rate.
  */
 function buildProsodyOptions(profile, overrideSpeed) {
-  const hzRaw = Number(profile?.pitch_shift_hz || 0);
-  const hz = Math.max(-45, Math.min(45, Math.round(hzRaw)));
-  const pitch = hz === 0 ? '+0Hz' : `${hz > 0 ? '+' : ''}${hz}Hz`;
-
-  const rawRate = Number(overrideSpeed || profile?.speed || 1.06);
-  const rate = Number(Math.max(0.75, Math.min(1.4, rawRate)).toFixed(2));
-  return { pitch, rate };
+  const rawRate = Number(overrideSpeed || profile?.speed || 1.0);
+  const clamped = Math.max(0.85, Math.min(1.18, rawRate));
+  const pct = Math.round((clamped - 1) * 100);
+  const rate = Math.abs(pct) <= 1 ? 'default' : `${pct > 0 ? '+' : ''}${pct}%`;
+  return { pitch: 'default', rate };
 }
 
 function getFromCache(key) {
@@ -142,7 +141,7 @@ async function synthesizeViaEdgeNeural(text, profile, overrideSpeed) {
   });
 
   try {
-    await tts.setMetadata(baseVoice, OUTPUT_FORMAT.AUDIO_24KHZ_48KBITRATE_MONO_MP3);
+    await tts.setMetadata(baseVoice, OUTPUT_FORMAT.AUDIO_24KHZ_96KBITRATE_MONO_MP3);
     const { audioStream } = tts.toStream(cleanText, prosody);
     const chunks = [];
     for await (const chunk of audioStream) {

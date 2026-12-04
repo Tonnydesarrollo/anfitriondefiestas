@@ -533,15 +533,42 @@ function spawnFloatingReaction({ emoji, emoteId, playerName, avatar }) {
 }
 
 // Button Bindings
+function updateAudioButtonUi() {
+  if (!partyAudio.ttsEnabled) {
+    els.toggleAudioBtn.textContent = '🔇 SILENCIO';
+    els.toggleAudioBtn.classList.remove('needs-unlock');
+  } else if (partyAudio.autoplayBlocked) {
+    els.toggleAudioBtn.textContent = '🔊 ACTIVAR VOZ';
+    els.toggleAudioBtn.classList.add('needs-unlock');
+  } else {
+    els.toggleAudioBtn.textContent = '🔊 VOZ ON';
+    els.toggleAudioBtn.classList.remove('needs-unlock');
+  }
+}
+
+partyAudio.setAutoplayBlockedListener(() => updateAudioButtonUi());
+
 els.toggleAudioBtn.addEventListener('click', () => {
+  const wasBlocked = partyAudio.autoplayBlocked;
   partyAudio.unlock();
+  if (wasBlocked && partyAudio.ttsEnabled) {
+    updateAudioButtonUi();
+    return;
+  }
   partyAudio.ttsEnabled = !partyAudio.ttsEnabled;
   partyAudio.enabled = partyAudio.ttsEnabled;
-  els.toggleAudioBtn.textContent = partyAudio.ttsEnabled ? '🔊 VOZ ON' : '🔇 SILENCIO';
-  if (!partyAudio.ttsEnabled) partyAudio.stopSpeech();
+  updateAudioButtonUi();
+  if (!partyAudio.ttsEnabled) {
+    partyAudio.stopSpeech();
+  } else {
+    const profile = partyAudio.getSelectedVoiceProfile() || { id: els.voiceSelect.value };
+    const hostMeta = resolveHostByVoice(profile);
+    partyAudio.speak(hostMeta.catchphrase, `unmute_${Date.now()}`);
+  }
 });
 
 els.voiceSelect.addEventListener('change', () => {
+  partyAudio.unlock();
   partyAudio.setSelectedVoice(els.voiceSelect.value);
   applyHostVoiceAppearance(els.voiceSelect.value, { announce: true });
 });

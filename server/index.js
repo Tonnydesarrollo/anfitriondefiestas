@@ -14,6 +14,7 @@ import QRCode from 'qrcode';
 
 import { roomManager, AVATAR_POOL } from './roomManager.js';
 import { HOST_PERSONALITIES_LIST } from './core/contracts.js';
+import { probeVoiceStudio, synthesizeHostSpeech } from './services/ttsService.js';
 import {
   getForgeStatus,
   runForgeCycle,
@@ -159,10 +160,11 @@ app.get('/api/health', (req, res) => {
 // ====================================================
 const VOICE_STUDIO_ENDPOINTS = [
   process.env.VOICESTUDIO_URL,
+  process.env.VOICE_WORKER_URL,
   'http://127.0.0.1:3900',
-  'http://100.70.121.47:3900',
   'http://host.docker.internal:3900',
-  'http://100.100.148.80:5000/voice-studio/api'
+  'http://100.100.148.80:5000/voice-studio/api',
+  'http://100.70.121.47:3900'
 ].filter(Boolean);
 
 const DEFAULT_HOST_VOICE_PROFILES = [
@@ -273,20 +275,8 @@ const DEFAULT_HOST_VOICE_PROFILES = [
 ];
 
 app.get('/api/voices', async (req, res) => {
-  let remoteProfiles = [];
-  for (const baseUrl of VOICE_STUDIO_ENDPOINTS) {
-    try {
-      const target = baseUrl.endsWith('/api') ? `${baseUrl}/status` : `${baseUrl}/profiles`;
-      const resp = await fetch(target, { signal: AbortSignal.timeout(1800) });
-      if (resp.ok) {
-        const data = await resp.json();
-        remoteProfiles = data.profiles || [];
-        if (remoteProfiles.length > 0) break;
-      }
-    } catch (_) {
-      // try next endpoint
-    }
-  }
+  const studio = await probeVoiceStudio(VOICE_STUDIO_ENDPOINTS);
+  const remoteProfiles = studio.profiles || [];
 
   const merged = [...DEFAULT_HOST_VOICE_PROFILES];
   for (const rp of remoteProfiles) {
@@ -294,7 +284,13 @@ app.get('/api/voices', async (req, res) => {
       merged.push(rp);
     }
   }
-  res.json({ online: remoteProfiles.length > 0, profiles: merged });
+  res.json({
+    online: true,
+    ttsReady: true,
+    voiceStudioOnline: Boolean(studio.activeBaseUrl),
+    engine: studio.activeBaseUrl ? 'voice-studio' : 'edge-neural',
+    profiles: merged
+  });
 });
 
 async function handleVoiceStudioTts(req, res) {
@@ -304,43 +300,23 @@ async function handleVoiceStudioTts(req, res) {
     return res.status(400).json({ error: 'Texto vacío' });
   }
 
-  const profile = DEFAULT_HOST_VOICE_PROFILES.find(p => p.id === voiceId);
-  const speed = Number(req.body?.speed || req.query?.speed || profile?.speed || 1.08);
-
-  const payload = {
-    model: 'omnivoice-v1',
-    input: text,
-    voice: voiceId,
-    language: 'es',
+  const speed = req.body?.speed || req.query?.speed;
+  const audio = await synthesizeHostSpeech({
+    text,
+    voiceId,
     speed,
-    response_format: 'wav'
-  };
+    endpoints: VOICE_STUDIO_ENDPOINTS,
+    profiles: DEFAULT_HOST_VOICE_PROFILES
+  });
 
-  for (const baseUrl of VOICE_STUDIO_ENDPOINTS) {
-    try {
-      const target = baseUrl.endsWith('/api') ? `${baseUrl}/tts` : `${baseUrl}/v1/audio/speech`;
-      const resp = await fetch(target, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'Authorization': 'Bearer palomares-voicestudio-local-2026'
-        },
-        body: JSON.stringify(payload),
-        signal: AbortSignal.timeout(12000)
-      });
-      if (resp.ok) {
-        const contentType = resp.headers.get('content-type') || 'audio/wav';
-        const arrayBuf = await resp.arrayBuffer();
-        res.setHeader('Content-Type', contentType);
-        res.setHeader('Cache-Control', 'public, max-age=3600');
-        return res.send(Buffer.from(arrayBuf));
-      }
-    } catch (_) {
-      // try next endpoint
-    }
+  if (audio?.buffer) {
+    res.setHeader('Content-Type', audio.contentType || 'audio/mpeg');
+    res.setHeader('X-TTS-Engine', audio.engine || 'edge-neural');
+    res.setHeader('Cache-Control', 'public, max-age=3600');
+    return res.send(audio.buffer);
   }
 
-  return res.status(503).json({ error: 'Voice Studio no disponible temporalmente' });
+  return res.status(503).json({ error: 'Servicio TTS temporalmente no disponible' });
 }
 
 app.get('/api/tts', handleVoiceStudioTts);

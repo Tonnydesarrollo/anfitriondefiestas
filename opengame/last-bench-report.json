@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-11-30T03:45:19Z",
+  "timestamp": "2026-12-04T01:38:52Z",
   "games": {
     "duelo-ocurrencias": {
       "phasesObserved": [
@@ -21,7 +21,7 @@
         },
         {
           "step": 2,
-          "tvHtmlLen": 2395,
+          "tvHtmlLen": 2401,
           "tvOverlap": false,
           "p1Kicker": "MIRA LA PANTALLA PRINCIPAL",
           "p1Headline": "🥊 ¡Tu duelo está en vivo!",
@@ -29,15 +29,15 @@
         },
         {
           "step": 3,
-          "tvHtmlLen": 2409,
+          "tvHtmlLen": 2406,
           "tvOverlap": false,
           "p1Kicker": "⚡ VOTA RÁPIDO (+50 BONO RELÁMPAGO)",
-          "p1Headline": "El invento perfecto para que los niños o",
+          "p1Headline": "Si tu perro pudiera hablar por un solo m",
           "p2Kicker": "MIRA LA PANTALLA PRINCIPAL"
         },
         {
           "step": 4,
-          "tvHtmlLen": 2420,
+          "tvHtmlLen": 2418,
           "tvOverlap": false,
           "p1Kicker": "MIRA LA PANTALLA PRINCIPAL",
           "p1Headline": "🥊 ¡Tu duelo está en vivo!",
@@ -48,7 +48,7 @@
           "tvHtmlLen": 1917,
           "tvOverlap": false,
           "p1Kicker": "MIRA LA PANTALLA PRINCIPAL",
-          "p1Headline": "📊 Puntos acumulados: 1150",
+          "p1Headline": "📊 Puntos acumulados: 200",
           "p2Kicker": "MIRA LA PANTALLA PRINCIPAL"
         },
         {
@@ -61,7 +61,7 @@
         },
         {
           "step": 7,
-          "tvHtmlLen": 2403,
+          "tvHtmlLen": 2369,
           "tvOverlap": false,
           "p1Kicker": "MIRA LA PANTALLA PRINCIPAL",
           "p1Headline": "🥊 ¡Tu duelo está en vivo!",
@@ -96,23 +96,23 @@
         },
         {
           "step": 1,
-          "tvHtmlLen": 636,
+          "tvHtmlLen": 646,
           "tvOverlap": false,
-          "p1Kicker": "🕵️ ROL SECRETO: IMPOSTOR",
-          "p1Headline": "Categoría: Deportes",
+          "p1Kicker": "😇 ROL SECRETO: INOCENTE",
+          "p1Headline": "Categoría: Deportes Populares",
           "p2Kicker": "😇 ROL SECRETO: INOCENTE"
         },
         {
           "step": 2,
-          "tvHtmlLen": 2775,
+          "tvHtmlLen": 2785,
           "tvOverlap": false,
-          "p1Kicker": "CAMÚFLATE SIN DELATARTE",
-          "p1Headline": "Escribe 1 pista corta (Deportes)",
-          "p2Kicker": "PALABRA: Natación"
+          "p1Kicker": "PALABRA: Fútbol",
+          "p1Headline": "Escribe 1 pista corta (Deportes Populare",
+          "p2Kicker": "PALABRA: Fútbol"
         },
         {
           "step": 3,
-          "tvHtmlLen": 3059,
+          "tvHtmlLen": 3069,
           "tvOverlap": false,
           "p1Kicker": "MIRA LA PANTALLA PRINCIPAL",
           "p1Headline": "👀 Observa el tablero de pistas",
@@ -122,9 +122,9 @@
           "step": 4,
           "tvHtmlLen": 3076,
           "tvOverlap": false,
-          "p1Kicker": "CAMÚFLATE SIN DELATARTE",
-          "p1Headline": "Escribe 1 pista corta (Deportes)",
-          "p2Kicker": "PALABRA: Natación"
+          "p1Kicker": "PALABRA: Fútbol",
+          "p1Headline": "Escribe 1 pista corta (Deportes Populare",
+          "p2Kicker": "PALABRA: Fútbol"
         },
         {
           "step": 5,
@@ -144,10 +144,10 @@
         },
         {
           "step": 7,
-          "tvHtmlLen": 1148,
+          "tvHtmlLen": 1866,
           "tvOverlap": false,
-          "p1Kicker": "¡ÚLTIMA OPORTUNIDAD!",
-          "p1Headline": "¡Hackea la palabra secreta para ganar!",
+          "p1Kicker": "MIRA LA PANTALLA PRINCIPAL",
+          "p1Headline": "Veredicto en la pantalla",
           "p2Kicker": "MIRA LA PANTALLA PRINCIPAL"
         }
       ],
@@ -178,7 +178,7 @@
         },
         {
           "step": 1,
-          "tvHtmlLen": 2419,
+          "tvHtmlLen": 2367,
           "tvOverlap": false,
           "p1Kicker": "MIRA LA PANTALLA PRINCIPAL",
           "p1Headline": "Escucha el Dilema",
@@ -186,10 +186,10 @@
         },
         {
           "step": 2,
-          "tvHtmlLen": 2433,
+          "tvHtmlLen": 2381,
           "tvOverlap": false,
           "p1Kicker": "DILEMA",
-          "p1Headline": "¿Qué situación te daría más vergüenza en",
+          "p1Headline": "¿Qué regla pondrías en la casa si mandar",
           "p2Kicker": "DILEMA"
         },
         {
@@ -202,7 +202,7 @@
         },
         {
           "step": 4,
-          "tvHtmlLen": 2394,
+          "tvHtmlLen": 2395,
           "tvOverlap": false,
           "p1Kicker": "MIRA LA PANTALLA PRINCIPAL",
           "p1Headline": "Escucha el Dilema",
@@ -210,10 +210,10 @@
         },
         {
           "step": 5,
-          "tvHtmlLen": 2408,
+          "tvHtmlLen": 2409,
           "tvOverlap": false,
           "p1Kicker": "DILEMA",
-          "p1Headline": "¿Qué secreto familiar preferirías descub",
+          "p1Headline": "¿Qué prefieres cocinar tú solo para toda",
           "p2Kicker": "DILEMA"
         },
         {
@@ -257,7 +257,7 @@
         },
         {
           "step": 1,
-          "tvHtmlLen": 1294,
+          "tvHtmlLen": 1257,
           "tvOverlap": false,
           "p1Kicker": "MIRA LA PANTALLA PRINCIPAL",
           "p1Headline": "💣 ¡Prepárate!",
@@ -265,7 +265,7 @@
         },
         {
           "step": 2,
-          "tvHtmlLen": 1288,
+          "tvHtmlLen": 1251,
           "tvOverlap": false,
           "p1Kicker": "⏳ NO TIENES LA BOMBA",
           "p1Headline": "💣 Mateo está contra el reloj",
@@ -273,7 +273,7 @@
         },
         {
           "step": 3,
-          "tvHtmlLen": 755,
+          "tvHtmlLen": 767,
           "tvOverlap": false,
           "p1Kicker": "MIRA LA PANTALLA PRINCIPAL",
           "p1Headline": "💥 ¡KABOOM!",
@@ -289,7 +289,7 @@
         },
         {
           "step": 5,
-          "tvHtmlLen": 1254,
+          "tvHtmlLen": 1245,
           "tvOverlap": false,
           "p1Kicker": "MIRA LA PANTALLA PRINCIPAL",
           "p1Headline": "💣 ¡Prepárate!",
@@ -297,7 +297,7 @@
         },
         {
           "step": 6,
-          "tvHtmlLen": 1248,
+          "tvHtmlLen": 1239,
           "tvOverlap": false,
           "p1Kicker": "⏳ NO TIENES LA BOMBA",
           "p1Headline": "💣 Diego está contra el reloj",
@@ -317,7 +317,6 @@
       "phoneIssues": [],
       "actionsTested": [
         "Mateo:bomba_word",
-        "Diego:bomba_word",
         "Diego:bomba_word"
       ]
     },
@@ -333,15 +332,15 @@
         },
         {
           "step": 1,
-          "tvHtmlLen": 1293,
+          "tvHtmlLen": 1300,
           "tvOverlap": false,
           "p1Kicker": "INVENTA UNA MENTIRA CREÍBLE",
-          "p1Headline": "En Japón existe un concurso profesional ",
+          "p1Headline": "Las nutrias marinas tienen un pequeño bo",
           "p2Kicker": "INVENTA UNA MENTIRA CREÍBLE"
         },
         {
           "step": 2,
-          "tvHtmlLen": 4716,
+          "tvHtmlLen": 4725,
           "tvOverlap": false,
           "p1Kicker": "MIRA LA PANTALLA PRINCIPAL",
           "p1Headline": "🔍 ¡Verdad revelada!",
@@ -357,15 +356,15 @@
         },
         {
           "step": 4,
-          "tvHtmlLen": 1322,
+          "tvHtmlLen": 1318,
           "tvOverlap": false,
           "p1Kicker": "INVENTA UNA MENTIRA CREÍBLE",
-          "p1Headline": "El primer despertador mecánico inventado",
+          "p1Headline": "En la antigüedad griega, las competencia",
           "p2Kicker": "INVENTA UNA MENTIRA CREÍBLE"
         },
         {
           "step": 5,
-          "tvHtmlLen": 4753,
+          "tvHtmlLen": 4741,
           "tvOverlap": false,
           "p1Kicker": "MIRA LA PANTALLA PRINCIPAL",
           "p1Headline": "🔍 ¡Verdad revelada!",
@@ -381,10 +380,10 @@
         },
         {
           "step": 7,
-          "tvHtmlLen": 1316,
+          "tvHtmlLen": 1295,
           "tvOverlap": false,
           "p1Kicker": "INVENTA UNA MENTIRA CREÍBLE",
-          "p1Headline": "En la ciudad japonesa de Nara los peaton",
+          "p1Headline": "Los hipopótamos sudan un líquido aceitos",
           "p2Kicker": "INVENTA UNA MENTIRA CREÍBLE"
         }
       ],
@@ -415,55 +414,55 @@
         },
         {
           "step": 1,
-          "tvHtmlLen": 3231,
+          "tvHtmlLen": 3141,
           "tvOverlap": false,
           "p1Kicker": "MIRA LA PANTALLA PRINCIPAL",
-          "p1Headline": "Categoría: Inventos Ridículos",
+          "p1Headline": "Categoría: Historia Curiosa",
           "p2Kicker": "MIRA LA PANTALLA PRINCIPAL"
         },
         {
           "step": 2,
-          "tvHtmlLen": 3235,
+          "tvHtmlLen": 3145,
           "tvOverlap": false,
-          "p1Kicker": "⚡ Inventos Ridículos",
-          "p1Headline": "¿Para qué fue inventado originalmente el",
-          "p2Kicker": "⚡ Inventos Ridículos"
+          "p1Kicker": "⚡ Historia Curiosa",
+          "p1Headline": "¿Qué bebida gaseosa nació originalmente ",
+          "p2Kicker": "⚡ Historia Curiosa"
         },
         {
           "step": 3,
-          "tvHtmlLen": 2685,
+          "tvHtmlLen": 2558,
           "tvOverlap": false,
           "p1Kicker": "MIRA LA PANTALLA PRINCIPAL",
-          "p1Headline": "💀 ¡FALLASTE!",
+          "p1Headline": "🎉 ¡ACERTASTE!",
           "p2Kicker": "MIRA LA PANTALLA PRINCIPAL"
         },
         {
           "step": 4,
-          "tvHtmlLen": 1776,
+          "tvHtmlLen": 1911,
           "tvOverlap": false,
           "p1Kicker": "MIRA LA PANTALLA PRINCIPAL",
-          "p1Headline": "🏆 Puntos: 0",
+          "p1Headline": "🏆 Puntos: 750",
           "p2Kicker": "MIRA LA PANTALLA PRINCIPAL"
         },
         {
           "step": 5,
-          "tvHtmlLen": 3283,
+          "tvHtmlLen": 3183,
           "tvOverlap": false,
           "p1Kicker": "MIRA LA PANTALLA PRINCIPAL",
-          "p1Headline": "Categoría: Inventos Ridículos",
+          "p1Headline": "Categoría: Ciencia Bizarra",
           "p2Kicker": "MIRA LA PANTALLA PRINCIPAL"
         },
         {
           "step": 6,
-          "tvHtmlLen": 3287,
+          "tvHtmlLen": 3187,
           "tvOverlap": false,
-          "p1Kicker": "⚡ Inventos Ridículos",
-          "p1Headline": "¿Por qué inventó Nintendo las tarjetas d",
-          "p2Kicker": "⚡ Inventos Ridículos"
+          "p1Kicker": "⚡ Ciencia Bizarra",
+          "p1Headline": "¿Cuánto tarda aproximadamente la luz del",
+          "p2Kicker": "⚡ Ciencia Bizarra"
         },
         {
           "step": 7,
-          "tvHtmlLen": 2695,
+          "tvHtmlLen": 2590,
           "tvOverlap": false,
           "p1Kicker": "MIRA LA PANTALLA PRINCIPAL",
           "p1Headline": "💀 ¡FALLASTE!",
@@ -494,7 +493,7 @@
         },
         {
           "step": 1,
-          "tvHtmlLen": 2046,
+          "tvHtmlLen": 2118,
           "tvOverlap": false,
           "p1Kicker": "MIRA LA PANTALLA PRINCIPAL",
           "p1Headline": "🔮 ¡ERES EL PSÍQUICO DE ESTA RONDA!",
@@ -502,18 +501,18 @@
         },
         {
           "step": 2,
-          "tvHtmlLen": 2046,
+          "tvHtmlLen": 2118,
           "tvOverlap": false,
-          "p1Kicker": "🔮 TU OBJETIVO SECRETO ES 39%",
-          "p1Headline": "Nivel de peligro de esta mascota imagina",
+          "p1Kicker": "🔮 TU OBJETIVO SECRETO ES 75%",
+          "p1Headline": "¿Qué tan arriesgado es abrir una lata de",
           "p2Kicker": "MIRA LA PANTALLA PRINCIPAL"
         },
         {
           "step": 3,
-          "tvHtmlLen": 3151,
+          "tvHtmlLen": 3223,
           "tvOverlap": false,
           "p1Kicker": "MIRA LA PANTALLA PRINCIPAL",
-          "p1Headline": "🎯 Objetivo era 39%",
+          "p1Headline": "🎯 Objetivo era 75%",
           "p2Kicker": "MIRA LA PANTALLA PRINCIPAL"
         },
         {
@@ -521,12 +520,12 @@
           "tvHtmlLen": 1911,
           "tvOverlap": false,
           "p1Kicker": "MIRA LA PANTALLA PRINCIPAL",
-          "p1Headline": "🏆 Puntos: 850",
+          "p1Headline": "🏆 Puntos: 150",
           "p2Kicker": "MIRA LA PANTALLA PRINCIPAL"
         },
         {
           "step": 5,
-          "tvHtmlLen": 2055,
+          "tvHtmlLen": 2060,
           "tvOverlap": false,
           "p1Kicker": "MIRA LA PANTALLA PRINCIPAL",
           "p1Headline": "📡 El Psíquico es Mateo",
@@ -534,18 +533,18 @@
         },
         {
           "step": 6,
-          "tvHtmlLen": 2055,
+          "tvHtmlLen": 2060,
           "tvOverlap": false,
           "p1Kicker": "MIRA LA PANTALLA PRINCIPAL",
           "p1Headline": "🔮 Mateo está pensando una señal...",
-          "p2Kicker": "🔮 TU OBJETIVO SECRETO ES 53%"
+          "p2Kicker": "🔮 TU OBJETIVO SECRETO ES 12%"
         },
         {
           "step": 7,
-          "tvHtmlLen": 3160,
+          "tvHtmlLen": 3165,
           "tvOverlap": false,
           "p1Kicker": "MIRA LA PANTALLA PRINCIPAL",
-          "p1Headline": "🎯 Objetivo era 53%",
+          "p1Headline": "🎯 Objetivo era 12%",
           "p2Kicker": "MIRA LA PANTALLA PRINCIPAL"
         }
       ],
@@ -572,7 +571,7 @@
         },
         {
           "step": 1,
-          "tvHtmlLen": 1411,
+          "tvHtmlLen": 1407,
           "tvOverlap": false,
           "p1Kicker": "MIRA LA PANTALLA PRINCIPAL",
           "p1Headline": "🎨 ¡Eres el Artista!",
@@ -580,7 +579,7 @@
         },
         {
           "step": 2,
-          "tvHtmlLen": 1465,
+          "tvHtmlLen": 1461,
           "tvOverlap": false,
           "p1Kicker": "",
           "p1Headline": "",
@@ -588,7 +587,7 @@
         },
         {
           "step": 3,
-          "tvHtmlLen": 1464,
+          "tvHtmlLen": 1460,
           "tvOverlap": false,
           "p1Kicker": "MIRA LA PANTALLA PRINCIPAL",
           "p1Headline": "🎨 ¡Obra terminada!",
@@ -596,7 +595,7 @@
         },
         {
           "step": 4,
-          "tvHtmlLen": 831,
+          "tvHtmlLen": 821,
           "tvOverlap": false,
           "p1Kicker": "MIRA LA PANTALLA PRINCIPAL",
           "p1Headline": "🖼️ ¡Obra revelada!",
@@ -612,7 +611,7 @@
         },
         {
           "step": 6,
-          "tvHtmlLen": 1407,
+          "tvHtmlLen": 1409,
           "tvOverlap": false,
           "p1Kicker": "MIRA LA PANTALLA PRINCIPAL",
           "p1Headline": "👀 Turno de Mateo",
@@ -620,7 +619,7 @@
         },
         {
           "step": 7,
-          "tvHtmlLen": 1461,
+          "tvHtmlLen": 1463,
           "tvOverlap": false,
           "p1Kicker": "MIRA LA PANTALLA PRINCIPAL",
           "p1Headline": "👀 Mateo está dibujando...",
@@ -649,7 +648,7 @@
         },
         {
           "step": 1,
-          "tvHtmlLen": 3761,
+          "tvHtmlLen": 3757,
           "tvOverlap": false,
           "p1Kicker": "",
           "p1Headline": "",
@@ -657,7 +656,7 @@
         },
         {
           "step": 2,
-          "tvHtmlLen": 4065,
+          "tvHtmlLen": 4064,
           "tvOverlap": false,
           "p1Kicker": "",
           "p1Headline": "",
@@ -665,7 +664,7 @@
         },
         {
           "step": 3,
-          "tvHtmlLen": 4307,
+          "tvHtmlLen": 4306,
           "tvOverlap": false,
           "p1Kicker": "MIRA LA PANTALLA PRINCIPAL",
           "p1Headline": "🤝 ¡PACTO DORADO! Confianza mutua: +500 P",
@@ -689,7 +688,7 @@
         },
         {
           "step": 6,
-          "tvHtmlLen": 4068,
+          "tvHtmlLen": 4059,
           "tvOverlap": false,
           "p1Kicker": "",
           "p1Headline": "",
@@ -697,7 +696,7 @@
         },
         {
           "step": 7,
-          "tvHtmlLen": 4310,
+          "tvHtmlLen": 4301,
           "tvOverlap": false,
           "p1Kicker": "MIRA LA PANTALLA PRINCIPAL",
           "p1Headline": "🤝 ¡PACTO DORADO! Confianza mutua: +750 P",
@@ -734,15 +733,15 @@
         },
         {
           "step": 1,
-          "tvHtmlLen": 1716,
+          "tvHtmlLen": 1714,
           "tvOverlap": false,
           "p1Kicker": "MIRA LA PANTALLA PRINCIPAL",
-          "p1Headline": "🤡 Caja Sorpresa de Payaso",
+          "p1Headline": "🎫 Boleto Dorado Sellado",
           "p2Kicker": "MIRA LA PANTALLA PRINCIPAL"
         },
         {
           "step": 2,
-          "tvHtmlLen": 1703,
+          "tvHtmlLen": 1701,
           "tvOverlap": false,
           "p1Kicker": "",
           "p1Headline": "",
@@ -750,7 +749,7 @@
         },
         {
           "step": 3,
-          "tvHtmlLen": 1601,
+          "tvHtmlLen": 1600,
           "tvOverlap": false,
           "p1Kicker": "MIRA LA PANTALLA PRINCIPAL",
           "p1Headline": "👀 Lote adjudicado",
@@ -758,7 +757,7 @@
         },
         {
           "step": 4,
-          "tvHtmlLen": 1887,
+          "tvHtmlLen": 1821,
           "tvOverlap": false,
           "p1Kicker": "MIRA LA PANTALLA PRINCIPAL",
           "p1Headline": "🏆 Marcador de Subasta",
@@ -766,15 +765,15 @@
         },
         {
           "step": 5,
-          "tvHtmlLen": 1717,
+          "tvHtmlLen": 1713,
           "tvOverlap": false,
           "p1Kicker": "MIRA LA PANTALLA PRINCIPAL",
-          "p1Headline": "🏺 Relicario del Coleccionista",
+          "p1Headline": "🥡 Paquete Refrigerado VIP",
           "p2Kicker": "MIRA LA PANTALLA PRINCIPAL"
         },
         {
           "step": 6,
-          "tvHtmlLen": 1704,
+          "tvHtmlLen": 1700,
           "tvOverlap": false,
           "p1Kicker": "",
           "p1Headline": "",
@@ -782,10 +781,10 @@
         },
         {
           "step": 7,
-          "tvHtmlLen": 1603,
+          "tvHtmlLen": 1598,
           "tvOverlap": false,
           "p1Kicker": "MIRA LA PANTALLA PRINCIPAL",
-          "p1Headline": "🔨 ¡Ganaste el lote!",
+          "p1Headline": "👀 Lote adjudicado",
           "p2Kicker": "MIRA LA PANTALLA PRINCIPAL"
         }
       ],

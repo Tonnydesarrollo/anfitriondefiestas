@@ -144,6 +144,15 @@ body.theme-subasta { background-color: #1f1235; --theme-accent: #7c3aed; --theme
   border-radius: 12px;
   box-shadow: 0 3px 0 var(--jb-ink);
 }
+.topbar-btn.needs-unlock {
+  background: var(--jb-gold) !important;
+  color: var(--jb-ink) !important;
+  animation: jb-pulse-unlock 1.1s ease-in-out infinite;
+}
+@keyframes jb-pulse-unlock {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.06); }
+}
 
 .compact-room-chip {
   display: inline-flex;

@@ -12,15 +12,39 @@ class PartyAudioEngine {
     this.selectedVoiceId = '';
     this.voices = [];
     this.currentAudio = null;
+    this.currentSource = null;
     this.onSpeakCallback = null;
+    this.onAutoplayBlockedCallback = null;
     this.lastSpokenKey = '';
     this.speechToken = 0;
     this.speechHideTimer = null;
     this.ttsAbort = null;
+    this.autoplayBlocked = false;
+    this.pendingSpeech = null;
+    this._bindAutoUnlock();
+  }
+
+  _bindAutoUnlock() {
+    if (typeof document === 'undefined') return;
+    const onGesture = () => { this.unlock(); };
+    document.addEventListener('pointerdown', onGesture, { passive: true });
+    document.addEventListener('keydown', onGesture, { passive: true });
+    document.addEventListener('touchstart', onGesture, { passive: true });
   }
 
   setSpeakingListener(fn) {
     this.onSpeakCallback = fn;
+  }
+
+  setAutoplayBlockedListener(fn) {
+    this.onAutoplayBlockedCallback = fn;
+  }
+
+  _emitAutoplayBlocked(blocked) {
+    this.autoplayBlocked = Boolean(blocked);
+    if (typeof this.onAutoplayBlockedCallback === 'function') {
+      this.onAutoplayBlockedCallback(this.autoplayBlocked);
+    }
   }
 
   _emitSpeaking(isSpeaking, subtitle = '') {
@@ -34,8 +58,22 @@ class PartyAudioEngine {
       const AC = window.AudioContext || window.webkitAudioContext;
       if (AC) this.ctx = new AC();
     }
+    const wasBlocked = this.autoplayBlocked;
+    const pending = this.pendingSpeech;
     if (this.ctx && this.ctx.state === 'suspended') {
-      this.ctx.resume().catch(() => {});
+      this.ctx.resume().then(() => {
+        if (wasBlocked) this._emitAutoplayBlocked(false);
+        if (pending && this.ttsEnabled) {
+          this.pendingSpeech = null;
+          this.speak(pending.text, `${pending.dedupeKey || 'retry'}_unlocked_${Date.now()}`);
+        }
+      }).catch(() => {});
+    } else if (wasBlocked) {
+      this._emitAutoplayBlocked(false);
+      if (pending && this.ttsEnabled) {
+        this.pendingSpeech = null;
+        this.speak(pending.text, `${pending.dedupeKey || 'retry'}_unlocked_${Date.now()}`);
+      }
     }
   }
 
@@ -87,6 +125,14 @@ class PartyAudioEngine {
       try { this.ttsAbort.abort(); } catch (_) {}
       this.ttsAbort = null;
     }
+    if (this.currentSource) {
+      try {
+        this.currentSource.onended = null;
+        this.currentSource.stop();
+        this.currentSource.disconnect();
+      } catch (_) {}
+      this.currentSource = null;
+    }
     if (this.currentAudio) {
       try {
         this.currentAudio.pause();
@@ -98,6 +144,64 @@ class PartyAudioEngine {
       try { window.speechSynthesis.cancel(); } catch (_) {}
     }
     this._emitSpeaking(false, '');
+  }
+
+  async _playAudioBuffer(arrayBuffer, myToken, text, dedupeKey) {
+    // 1) Prefer unlocked Web AudioContext buffer playback (immune to async HTMLAudioElement autoplay blocks)
+    if (this.ctx && this.ctx.state === 'running') {
+      try {
+        const decoded = await this.ctx.decodeAudioData(arrayBuffer.slice(0));
+        if (myToken !== this.speechToken) return true;
+        const src = this.ctx.createBufferSource();
+        src.buffer = decoded;
+        src.connect(this.ctx.destination);
+        this.currentSource = src;
+        this._emitAutoplayBlocked(false);
+        this.pendingSpeech = null;
+        src.onended = () => {
+          if (this.currentSource === src) this.currentSource = null;
+          if (myToken === this.speechToken) this._emitSpeaking(false, '');
+        };
+        src.start(0);
+        return true;
+      } catch (_) {
+        // Fall through to HTMLAudioElement if codec decode isn't supported directly
+      }
+    }
+
+    // 2) Fallback to HTMLAudioElement
+    const blob = new Blob([arrayBuffer], { type: 'audio/mpeg' });
+    const url = URL.createObjectURL(blob);
+    const audio = new Audio(url);
+    this.currentAudio = audio;
+    audio.onended = () => {
+      URL.revokeObjectURL(url);
+      if (this.currentAudio === audio) this.currentAudio = null;
+      if (myToken === this.speechToken) this._emitSpeaking(false, '');
+    };
+    audio.onerror = () => {
+      URL.revokeObjectURL(url);
+      if (this.currentAudio === audio) this.currentAudio = null;
+      if (myToken === this.speechToken) this._emitSpeaking(false, '');
+    };
+
+    try {
+      await audio.play();
+      this._emitAutoplayBlocked(false);
+      this.pendingSpeech = null;
+      return true;
+    } catch (err) {
+      URL.revokeObjectURL(url);
+      if (this.currentAudio === audio) this.currentAudio = null;
+      if (err?.name === 'NotAllowedError') {
+        this.pendingSpeech = { text, dedupeKey };
+        this._emitAutoplayBlocked(true);
+      }
+      this.speechHideTimer = setTimeout(() => {
+        if (myToken === this.speechToken) this._emitSpeaking(false, '');
+      }, Math.min(4200, Math.max(1800, text.length * 42)));
+      return err?.name === 'NotAllowedError';
+    }
   }
 
   async speak(text, dedupeKey = '') {
@@ -116,7 +220,7 @@ class PartyAudioEngine {
       return;
     }
 
-    // Attempt Voice Studio backend first
+    // Attempt server Neural TTS (Voice Studio if online, or built-in Edge Neural TTS)
     try {
       const controller = new AbortController();
       this.ttsAbort = controller;
@@ -128,51 +232,45 @@ class PartyAudioEngine {
       });
       if (myToken !== this.speechToken) return;
       if (res.ok) {
-        const blob = await res.blob();
+        const arrayBuffer = await res.arrayBuffer();
         if (myToken !== this.speechToken) return;
-        const url = URL.createObjectURL(blob);
-        const audio = new Audio(url);
-        this.currentAudio = audio;
-        audio.onended = () => {
-          URL.revokeObjectURL(url);
-          if (this.currentAudio === audio) this.currentAudio = null;
-          if (myToken === this.speechToken) this._emitSpeaking(false, '');
-        };
-        audio.onerror = () => {
-          URL.revokeObjectURL(url);
-          if (myToken === this.speechToken) this._emitSpeaking(false, '');
-        };
-        await audio.play().catch(() => {
-          if (myToken === this.speechToken) this._emitSpeaking(false, '');
-        });
-        return;
+        const played = await this._playAudioBuffer(arrayBuffer, myToken, text, dedupeKey);
+        if (played) return;
       }
     } catch (_) {
       if (myToken !== this.speechToken) return;
     }
 
-    // Fallback cleanly to Spanish browser speech tuned to active host voice profile
+    // Emergency offline fallback: Spanish browser SpeechSynthesis (avoiding sync cancel()->speak() Chrome bug)
     if (window.speechSynthesis) {
       try {
         const profile = this.getSelectedVoiceProfile();
-        const utter = new SpeechSynthesisUtterance(text);
-        utter.lang = 'es-MX';
-        utter.rate = Math.max(0.85, Math.min(1.25, Number(profile?.speed) || 1.05));
-        const shift = Number(profile?.pitch_shift_hz) || 0;
-        utter.pitch = Math.max(0.65, Math.min(1.5, 1.02 + shift / 36));
-        const sysVoices = window.speechSynthesis.getVoices?.() || [];
-        const esVoices = sysVoices.filter(v => /^es/i.test(v.lang || ''));
-        if (esVoices.length > 1 && profile?.gender) {
-          const wantFem = String(profile.gender).toUpperCase() === 'F';
-          const genderPick = esVoices.find(v =>
-            wantFem ? /sabina|dalia|elvira|salome|paulina|helena|laura|monica|fem/i.test(v.name)
-                    : /jorge|raul|pablo|alvaro|tomas|gonzalo|diego|carlos|male/i.test(v.name)
-          );
-          if (genderPick) utter.voice = genderPick;
-        }
-        utter.onend = () => { if (myToken === this.speechToken) this._emitSpeaking(false, ''); };
-        utter.onerror = () => { if (myToken === this.speechToken) this._emitSpeaking(false, ''); };
-        window.speechSynthesis.speak(utter);
+        setTimeout(() => {
+          if (myToken !== this.speechToken) return;
+          try {
+            const utter = new SpeechSynthesisUtterance(text);
+            utter.lang = 'es-MX';
+            utter.rate = Math.max(0.85, Math.min(1.25, Number(profile?.speed) || 1.05));
+            const shift = Number(profile?.pitch_shift_hz) || 0;
+            utter.pitch = Math.max(0.65, Math.min(1.5, 1.02 + shift / 36));
+            const sysVoices = window.speechSynthesis.getVoices?.() || [];
+            const esVoices = sysVoices.filter(v => /^es/i.test(v.lang || ''));
+            if (esVoices.length > 0 && profile?.gender) {
+              const wantFem = String(profile.gender).toUpperCase() === 'F';
+              const genderPick = esVoices.find(v =>
+                wantFem ? /sabina|dalia|elvira|salome|paulina|helena|laura|monica|fem/i.test(v.name)
+                        : /jorge|raul|pablo|alvaro|tomas|gonzalo|diego|carlos|male/i.test(v.name)
+              );
+              if (genderPick) utter.voice = genderPick;
+            }
+            utter.onend = () => { if (myToken === this.speechToken) this._emitSpeaking(false, ''); };
+            utter.onerror = () => { if (myToken === this.speechToken) this._emitSpeaking(false, ''); };
+            window.speechSynthesis.speak(utter);
+          } catch (_) {}
+        }, 45);
+        this.speechHideTimer = setTimeout(() => {
+          if (myToken === this.speechToken) this._emitSpeaking(false, '');
+        }, Math.min(6000, Math.max(2200, text.length * 55)));
         return;
       } catch (_) {}
     }

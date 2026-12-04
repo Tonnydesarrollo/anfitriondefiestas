@@ -114,7 +114,7 @@ async function synthesizeViaVoiceStudio(baseUrl, text, voiceId, speed) {
       speed,
       response_format: 'wav'
     }),
-    signal: AbortSignal.timeout(4500)
+    signal: AbortSignal.timeout(15000)
   });
 
   if (!resp.ok) return null;

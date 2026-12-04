@@ -188,10 +188,10 @@ const DEFAULT_HOST_VOICE_PROFILES = [
     hostImage: '/assets/host/lucha-host.png',
     accentColor: '#E63946',
     gender: 'M',
-    pitch_shift_hz: -3,
+    pitch_shift_hz: 0,
     formant_ratio: 1.0,
-    speed: 1.05,
-    base_voice: 'es-US-AlonsoNeural',
+    speed: 1.0,
+    base_voice: 'es-CL-LorenzoNeural',
     catchphrase: '¡Arrrancan las hostilidades en el cuadrilátero de la fiesta! ¡A darle con todo desde la primera caída!'
   },
   {
@@ -201,7 +201,7 @@ const DEFAULT_HOST_VOICE_PROFILES = [
     hostImage: '/assets/host/showman-host.png',
     accentColor: '#3B82F6',
     gender: 'M',
-    pitch_shift_hz: -2,
+    pitch_shift_hz: 0,
     formant_ratio: 1.0,
     speed: 1.0,
     base_voice: 'es-CO-GonzaloNeural',
@@ -214,9 +214,9 @@ const DEFAULT_HOST_VOICE_PROFILES = [
     hostImage: '/assets/host/ia-host.png',
     accentColor: '#00D4FF',
     gender: 'F',
-    pitch_shift_hz: 2,
+    pitch_shift_hz: 0,
     formant_ratio: 1.0,
-    speed: 0.99,
+    speed: 1.0,
     base_voice: 'es-ES-XimenaNeural',
     catchphrase: 'Protocolo de entretenimiento humano iniciado. Sus probabilidades de sobrevivir sin hacer el ridículo son del tres por ciento.'
   },
@@ -227,9 +227,9 @@ const DEFAULT_HOST_VOICE_PROFILES = [
     hostImage: '/assets/host/diva-host.png',
     accentColor: '#FF2E93',
     gender: 'F',
-    pitch_shift_hz: 2,
+    pitch_shift_hz: 0,
     formant_ratio: 1.0,
-    speed: 1.03,
+    speed: 1.0,
     base_voice: 'es-CO-SalomeNeural',
     catchphrase: '¡Ay, mis amores! Prepárense porque hoy vamos a sacar todos los trapitos al sol en esta sala.'
   },
@@ -240,9 +240,9 @@ const DEFAULT_HOST_VOICE_PROFILES = [
     hostImage: '/assets/host/noir-host.png',
     accentColor: '#94A3B8',
     gender: 'M',
-    pitch_shift_hz: -4,
+    pitch_shift_hz: 0,
     formant_ratio: 1.0,
-    speed: 0.96,
+    speed: 1.0,
     base_voice: 'es-ES-AlvaroNeural',
     catchphrase: 'Cierren las puertas. Hay un impostor entre nosotros y nadie saldrá de esta sala hasta encontrar la verdad.'
   },
@@ -255,7 +255,7 @@ const DEFAULT_HOST_VOICE_PROFILES = [
     gender: 'M',
     pitch_shift_hz: 0,
     formant_ratio: 1.0,
-    speed: 1.02,
+    speed: 1.0,
     base_voice: 'es-AR-TomasNeural',
     catchphrase: '¡Pero mirá qué equipazo tenemos esta noche, papá! Agárrense fuerte los celulares que esto se pone bueno.'
   },
@@ -265,11 +265,11 @@ const DEFAULT_HOST_VOICE_PROFILES = [
     displayTitle: '🎪 Tío Chabelote',
     hostImage: '/assets/host/chabelo-host.png',
     accentColor: '#FFD60A',
-    gender: 'M',
-    pitch_shift_hz: 3,
+    gender: 'F',
+    pitch_shift_hz: 0,
     formant_ratio: 1.0,
-    speed: 1.02,
-    base_voice: 'es-PR-VictorNeural',
+    speed: 1.0,
+    base_voice: 'es-MX-DaliaNeural',
     catchphrase: '¡Hola cuates! ¿Qué prefieren: los puntos de esta ronda o lo que hay detrás de la catafixia número tres?'
   }
 ];
@@ -920,14 +920,14 @@ io.on('connection', (socket) => {
     syncRoomState(room.code);
   });
 
-  socket.on('player:submit_telepatia_clue', ({ clue }, callback) => {
+  socket.on('player:submit_telepatia_clue', ({ clue, targetValue } = {}, callback) => {
     const session = roomManager.getSession(socket.id);
     if (!session || session.isHost) return;
 
     const room = roomManager.getRoom(session.roomCode);
     if (!room || !room.currentGame || typeof room.currentGame.submitClue !== 'function') return;
 
-    const result = room.currentGame.submitClue(socket.id, clue);
+    const result = room.currentGame.submitClue(socket.id, clue, targetValue);
     if (typeof callback === 'function') callback(result);
     syncRoomState(room.code);
   });

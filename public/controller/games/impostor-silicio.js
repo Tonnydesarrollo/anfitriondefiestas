@@ -42,14 +42,25 @@ export function renderImpostorController(g, { stage, socket, shouldSkipRedraw, r
         <span class="pad-kicker">${g.isImpostor ? 'CAMÚFLATE SIN DELATARTE' : `PALABRA: ${escapeHtml(g.secretWord)}`}</span>
         <h2 class="pad-prompt-title">Escribe 1 pista corta (${escapeHtml(g.category)})</h2>
         <input id="impClueInput" class="pad-text-input" maxlength="28" placeholder="Ej. Brillante, cocina, noche..." required />
+        <p id="impClueErr" class="join-error hidden" style="margin:0;"></p>
         <button type="submit" class="jb-btn jb-btn-primary" style="padding:14px;font-size:1.05rem;">🧩 ENVIAR PISTA</button>
       </form>
     `;
+    const errEl = stage.querySelector('#impClueErr');
     stage.querySelector('#impClueForm').addEventListener('submit', (e) => {
       e.preventDefault();
-      partyAudio.playSfx('pop');
+      errEl?.classList.add('hidden');
       const val = stage.querySelector('#impClueInput').value.trim();
-      if (val) socket.emit('player:submit_clue', { clue: val });
+      if (!val) return;
+      socket.emit('player:submit_clue', { clue: val }, (res) => {
+        if (res && res.success === false && errEl) {
+          partyAudio.playSfx('wrong');
+          errEl.textContent = res.error || 'Pista inválida, intenta con otra.';
+          errEl.classList.remove('hidden');
+        } else {
+          partyAudio.playSfx('pop');
+        }
+      });
     });
     return;
   }

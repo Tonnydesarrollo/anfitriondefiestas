@@ -18,10 +18,16 @@ class PartyAudioEngine {
     this.lastSpokenKey = '';
     this.speechToken = 0;
     this.speechHideTimer = null;
+    this.speechFallbackTimer = null;
     this.ttsAbort = null;
     this.autoplayBlocked = false;
     this.pendingSpeech = null;
+    this._speakingActive = false;
     this._bindAutoUnlock();
+  }
+
+  isSpeaking() {
+    return this._speakingActive;
   }
 
   _bindAutoUnlock() {
@@ -29,7 +35,6 @@ class PartyAudioEngine {
     const onGesture = () => { this.unlock(); };
     document.addEventListener('pointerdown', onGesture, { passive: true });
     document.addEventListener('keydown', onGesture, { passive: true });
-    document.addEventListener('touchstart', onGesture, { passive: true });
   }
 
   setSpeakingListener(fn) {
@@ -48,6 +53,7 @@ class PartyAudioEngine {
   }
 
   _emitSpeaking(isSpeaking, subtitle = '') {
+    this._speakingActive = Boolean(isSpeaking);
     if (typeof this.onSpeakCallback === 'function') {
       this.onSpeakCallback(isSpeaking, subtitle);
     }
@@ -58,22 +64,21 @@ class PartyAudioEngine {
       const AC = window.AudioContext || window.webkitAudioContext;
       if (AC) this.ctx = new AC();
     }
-    const wasBlocked = this.autoplayBlocked;
-    const pending = this.pendingSpeech;
-    if (this.ctx && this.ctx.state === 'suspended') {
-      this.ctx.resume().then(() => {
-        if (wasBlocked) this._emitAutoplayBlocked(false);
-        if (pending && this.ttsEnabled) {
-          this.pendingSpeech = null;
-          this.speak(pending.text, `${pending.dedupeKey || 'retry'}_unlocked_${Date.now()}`);
-        }
-      }).catch(() => {});
-    } else if (wasBlocked) {
+    const pending = this.autoplayBlocked ? this.pendingSpeech : null;
+    // Clear synchronously so rapid double events (pointerdown + click) NEVER trigger twice!
+    if (pending) {
+      this.pendingSpeech = null;
       this._emitAutoplayBlocked(false);
+    }
+    const replayPending = () => {
       if (pending && this.ttsEnabled) {
-        this.pendingSpeech = null;
         this.speak(pending.text, `${pending.dedupeKey || 'retry'}_unlocked_${Date.now()}`);
       }
+    };
+    if (this.ctx && this.ctx.state === 'suspended') {
+      this.ctx.resume().then(replayPending).catch(() => {});
+    } else if (pending) {
+      replayPending();
     }
   }
 
@@ -120,6 +125,10 @@ class PartyAudioEngine {
     if (this.speechHideTimer) {
       clearTimeout(this.speechHideTimer);
       this.speechHideTimer = null;
+    }
+    if (this.speechFallbackTimer) {
+      clearTimeout(this.speechFallbackTimer);
+      this.speechFallbackTimer = null;
     }
     if (this.ttsAbort) {
       try { this.ttsAbort.abort(); } catch (_) {}
@@ -241,18 +250,18 @@ class PartyAudioEngine {
       if (myToken !== this.speechToken) return;
     }
 
-    // Emergency offline fallback: Spanish browser SpeechSynthesis (avoiding sync cancel()->speak() Chrome bug)
+    // Emergency offline fallback only if server TTS is unreachable (never fall back when token was cancelled)
     if (window.speechSynthesis) {
       try {
         const profile = this.getSelectedVoiceProfile();
-        setTimeout(() => {
+        this.speechFallbackTimer = setTimeout(() => {
+          this.speechFallbackTimer = null;
           if (myToken !== this.speechToken) return;
           try {
             const utter = new SpeechSynthesisUtterance(text);
             utter.lang = 'es-MX';
-            utter.rate = Math.max(0.85, Math.min(1.25, Number(profile?.speed) || 1.05));
-            const shift = Number(profile?.pitch_shift_hz) || 0;
-            utter.pitch = Math.max(0.65, Math.min(1.5, 1.02 + shift / 36));
+            utter.rate = 1.0;
+            utter.pitch = 1.0;
             const sysVoices = window.speechSynthesis.getVoices?.() || [];
             const esVoices = sysVoices.filter(v => /^es/i.test(v.lang || ''));
             if (esVoices.length > 0 && profile?.gender) {
@@ -267,10 +276,10 @@ class PartyAudioEngine {
             utter.onerror = () => { if (myToken === this.speechToken) this._emitSpeaking(false, ''); };
             window.speechSynthesis.speak(utter);
           } catch (_) {}
-        }, 45);
+        }, 60);
         this.speechHideTimer = setTimeout(() => {
           if (myToken === this.speechToken) this._emitSpeaking(false, '');
-        }, Math.min(6000, Math.max(2200, text.length * 55)));
+        }, Math.min(7000, Math.max(2200, text.length * 55)));
         return;
       } catch (_) {}
     }

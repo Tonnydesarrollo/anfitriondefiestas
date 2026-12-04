@@ -30,7 +30,7 @@ export const TUTORIALS_CONFIG = {
     gameId: 'duelo-ocurrencias',
     title: 'Duelo de Ocurrencias',
     tagline: '¡Batalla de ingenio, votos traicioneros y juicio implacable de la IA!',
-    durationSeconds: 9,
+    durationSeconds: 12,
     objective: 'Escribe las ocurrencias más graciosas o absurdas para ganar los votos de tus amigos y el visto bueno del Anfitrión IA.',
     goldenRules: [
       {
@@ -63,14 +63,14 @@ export const TUTORIALS_CONFIG = {
       { event: 'Bono de la Crítica IA', points: '+250 pts', description: 'Otorgado por el Anfitrión IA a la ocurrencia más memorable.', icon: '🧠' },
       { event: 'Voto Relámpago', points: '+50 pts', description: 'Si emites tu voto de jurado en menos de 3 segundos.', icon: '🚀' }
     ],
-    hostNarration: '¡Bienvenidos al Duelo de Ocurrencias! Recibirán dos preguntas en su celular. Sean rápidos e ingeniosos. Luego, las respuestas se enfrentarán cara a cara en esta pantalla y todo el salón votará por la mejor. ¡Y prepárense, porque yo también juzgaré sus ocurrencias!'
+    hostNarration: 'Bienvenidos a Duelo de Ocurrencias. Respondan en su celular y luego el salón votará por la mejor respuesta.'
   },
 
   'impostor-silicio': {
     gameId: 'impostor-silicio',
     title: 'El Impostor de Silicio',
     tagline: '¡Deducción social, pistas crípticas, acusaciones ardientes y fuga cibernética!',
-    durationSeconds: 10,
+    durationSeconds: 12,
     objective: 'Los humanos deben cazar al impostor sin revelar la palabra secreta. El impostor debe fingir que sabe todo o adivinar la palabra para escapar.',
     goldenRules: [
       {
@@ -104,14 +104,14 @@ export const TUTORIALS_CONFIG = {
       { event: 'Acierto Humano', points: '+200 pts', description: 'A cada humano que vote correctamente al verdadero Impostor.', icon: '🛡️' },
       { event: 'Chivo Expiatorio', points: '-50 pts', description: 'Penalización cómica al inocente que reciba más votos por sospechoso.', icon: '🐑' }
     ],
-    hostNarration: '¡Comienza El Impostor de Silicio! Todos menos uno conocen la palabra secreta. Escriban una pista sutil en sus teléfonos, debatan en voz alta y voten por el sospechoso. ¡Pero cuidado! Si el impostor adivina la palabra secreta al final, se robará toda la gloria.'
+    hostNarration: 'Comienza El Impostor de Silicio. Todos menos uno saben la palabra secreta. Den pistas sutiles y descubran al infiltrado.'
   },
 
   'dilemas-extremos': {
     gameId: 'dilemas-extremos',
     title: 'Dilemas Extremos',
     tagline: '¡Consenso social, decisiones imposibles y análisis psicológico de la IA!',
-    durationSeconds: 9,
+    durationSeconds: 12,
     objective: 'Enfrenta preguntas polarizantes, vota lo que harías tú y adivina qué elegirá la mayoría del salón para sumar puntos.',
     goldenRules: [
       {
@@ -144,105 +144,105 @@ export const TUTORIALS_CONFIG = {
       { event: 'Oveja Negra (4+ jugadores)', points: '+100 pts', description: 'Pequeño consuelo si eres el único con esa opción en salas de 4 o más.', icon: '🐺' },
       { event: 'Dilema Dorado (50/50)', points: '+200 pts', description: 'Bono especial en salas de 4+ si el grupo queda dividido exactamente a la mitad.', icon: '✨' }
     ],
-    hostNarration: '¡Llegó la hora de Dilemas Extremos! Les presentaré situaciones morales absurdas e incómodas. En sus celulares, elijan qué harían y apuesten qué votará la mayoría del salón. ¡Veamos qué tan retorcidos son sus amigos!'
+    hostNarration: 'Llegó la hora de Dilemas Extremos. Elijan qué opción prefieren y apuesten qué votará la mayoría.'
   },
 
   'bomba-palabras': {
     gameId: 'bomba-palabras',
     title: 'Bomba de Palabras',
     tagline: '¡Contrarreloj explosivo de vocabulario bajo presión!',
-    durationSeconds: 8,
+    durationSeconds: 11,
     objective: 'Escribe rápidamente una palabra que contenga la sílaba secreta antes de que estalle la mecha en tu turno.',
     goldenRules: [
       { number: 1, title: 'Sílaba Obligatoria', description: 'Tu palabra debe incluir exactamente la combinación de letras que parpadea en pantalla.', icon: '💣' },
       { number: 2, title: 'No Repitas Palabras', description: 'El sistema memoriza cada palabra válida en la ronda: ¡usa tu ingenio antes de que otros la quemen!', icon: '🚫' },
       { number: 3, title: 'La Mecha Se Acelera', description: 'Cada acierto pasa la bomba al siguiente jugador y acorta el tiempo restante.', icon: '🔥' }
     ],
-    hostNarration: '¡Bienvenidos a Bomba de Palabras! Les daré una sílaba y una bomba encendida. Quien la tenga en sus manos deberá escribir una palabra válida antes de que haga ¡BUM!'
+    hostNarration: 'Bienvenidos a Bomba de Palabras. Escriban una palabra válida antes de que explote en sus manos.'
   },
 
   'falso-sabio': {
     gameId: 'falso-sabio',
     title: 'Falso Sabio',
     tagline: '¡Inventa mentiras tan creíbles que engañen a todo el salón!',
-    durationSeconds: 9,
+    durationSeconds: 12,
     objective: 'Lee el dato histórico o absurdo incompleto, redacta una mentira convincente y detecta la verdad entre los engaños.',
     goldenRules: [
       { number: 1, title: 'Redacta tu Mentira', description: 'Completa la frase misteriosa en tu celular como si fueras enciclopedia viviente.', icon: '🥸' },
       { number: 2, title: 'Elige la Verdad Real', description: 'Todas las mentiras se mezclan con la respuesta verdadera en la TV. ¡Vota por la auténtica!', icon: '🔍' },
       { number: 3, title: 'Cobra por Cada Víctima', description: 'Cada amigo que vote por tu mentira te regala puntos masivos de farsante.', icon: '💰' }
     ],
-    hostNarration: '¡Prepárense para mentir sin pudor en Falso Sabio! Inventen respuestas tan creíbles que sus amigos caigan directo en su trampa mientras intentan encontrar la única verdad.'
+    hostNarration: 'Bienvenidos a Falso Sabio. Inventen una mentira convincente y luego detecten cuál es la única verdad.'
   },
 
   'trivia-caotica': {
     gameId: 'trivia-caotica',
     title: 'Trivia Caótica',
     tagline: '¡Cultura pop macabra, velocidad relámpago y robos de último segundo!',
-    durationSeconds: 8,
+    durationSeconds: 11,
     objective: 'Responde más rápido que nadie entre 4 opciones bizarras y sobrevive a la ronda final de puntos dobles.',
     goldenRules: [
       { number: 1, title: 'Cuatro Opciones, Un Destino', description: 'Lee la pregunta en la TV y presiona la respuesta correcta lo más rápido posible en tu móvil.', icon: '⚡' },
       { number: 2, title: 'Bono de Velocidad', description: 'Acertar en los primeros segundos otorga cientos de puntos extra frente a los indecisos.', icon: '⏱️' },
       { number: 3, title: 'Ronda Final X2', description: 'Nadie está a salvo: las últimas preguntas valen el doble y pueden voltear el podio.', icon: '💀' }
     ],
-    hostNarration: '¡Bienvenidos al salón macabro de Trivia Caótica! Preguntas bizarras, cuatro respuestas y cero piedad. Quien dude un segundo pierde puntos!'
+    hostNarration: 'Bienvenidos a Trivia Caótica. Cuatro opciones, preguntas bizarras y cero piedad al que dude.'
   },
 
   'telepatia-fiesta': {
     gameId: 'telepatia-fiesta',
     title: 'Telepatía de Fiesta',
-    tagline: '¡El Psíquico ve el objetivo secreto, lanza 1 señal y todos calibran el dial!',
-    durationSeconds: 9,
-    objective: 'En cada ronda, un jugador es el Psíquico Emisor y conoce el porcentaje secreto. Envía una pista para que tus amigos calibren su dial lo más cerca posible.',
+    tagline: '¡El Psíquico fija su porcentaje y lanza 1 pista; todos intentan leer su mente!',
+    durationSeconds: 12,
+    objective: 'El Psíquico decide qué porcentaje (0% a 100%) elegir en el espectro y escribe una pista coherente. Los demás intentan adivinar exactamente su número.',
     goldenRules: [
-      { number: 1, title: 'Objetivo Secreto del Psíquico', description: 'Un jugador ve un número secreto del 0% al 100% en su móvil y envía 1 palabra o frase guía.', icon: '🔮' },
-      { number: 2, title: 'Calibra Con La Pista', description: 'Todo el salón interpreta la señal y desliza su dial hacia donde cree que apunta el objetivo.', icon: '🎛️' },
-      { number: 3, title: 'Sintonía Mutua', description: 'Cuanto más cerca aterricen del objetivo, más puntos suman tanto los lectores como el Emisor.', icon: '🧠' }
+      { number: 1, title: 'Elige % y Pista', description: 'En tu turno como Psíquico, fija tú mismo un porcentaje del 0% al 100% y escribe una pista fiel a ese punto.', icon: '🔮' },
+      { number: 2, title: 'Adivina el Porcentaje', description: 'Los demás leen la pista y deslizan su dial intentando clavar el porcentaje exacto que pensó el Psíquico.', icon: '🎛️' },
+      { number: 3, title: 'Sintonía Sin Sabotaje', description: 'Entre más cerca queden, más ganan tanto los adivinadores como el Psíquico. ¡Pistas incoherentes dan 0 puntos!', icon: '🧠' }
     ],
-    hostNarration: '¡Enciendan sus antenas en Telepatía de Fiesta! En cada turno el Psíquico verá un objetivo secreto en su móvil y enviará una señal. ¡Calibren su dial para dar en el blanco!'
+    hostNarration: 'Enciendan sus antenas en Telepatía de Fiesta. El Psíquico elige porcentaje y pista, y ustedes deben adivinar su mente.'
   },
 
   'trazo-expres': {
     gameId: 'trazo-expres',
     title: 'Trazo Exprés',
     tagline: '¡Dibuja en vivo desde tu teléfono y haz que adivinen antes que el reloj!',
-    durationSeconds: 8,
+    durationSeconds: 11,
     objective: 'En cada ronda un Artista traza el concepto secreto en vivo hacia la TV mientras su equipo o todo el salón compiten por descifrarlo.',
     goldenRules: [
       { number: 1, title: 'Trazo en Directo', description: 'El Artista dibuja en la pantalla de su móvil; cada trazo aparece al instante en la TV.', icon: '🎨' },
       { number: 2, title: 'Sin Letras ni Números', description: 'Dibuja objetos y escenas puras antes de pasar a la fase de respuesta.', icon: '✏️' },
       { number: 3, title: 'Adivina Más Rápido', description: 'Quien acierte primero gana bono de velocidad (+200 PTS) y premia al dibujante.', icon: '⚡' }
     ],
-    hostNarration: '¡Preparen los dedos en Trazo Exprés! Alguien dibujará en vivo en la pantalla del salón mientras los demás intentan adivinar qué diablos es ese garabato!'
+    hostNarration: 'Preparen los dedos en Trazo Exprés. Uno dibuja en vivo y los demás adivinan antes de que acabe el reloj.'
   },
 
   'pacto-traicion': {
     gameId: 'pacto-traicion',
     title: 'Pacto y Traición',
     tagline: '¡Pacta en paz, blinda con escudo o traiciona antes de que te atrapen!',
-    durationSeconds: 9,
+    durationSeconds: 12,
     objective: 'Tres cartas simétricas piedra-papel-tijera (fondo inicial 500 PTS): Pactar vence al Escudo; Blindar caza al Traidor; Traicionar roba al que Pactó.',
     goldenRules: [
       { number: 1, title: '🤝 Pactar Gana al Escudo', description: 'Si ambos Pactan ganan +60%. Si el rival se Blindó por miedo, tú ganas +50% y él paga -12.5%.', icon: '🤝' },
       { number: 2, title: '🛡️ Blindar Caza al Traidor', description: 'Si te Traicionan ganas +87.5% y el Traidor pierde -87.5%. ¡Pero blindarte ante quien Pacta te cuesta puntos!', icon: '🛡️' },
       { number: 3, title: '🗡️ Traicionar Es Alto Riesgo', description: 'Robas +87.5% si el rival Pactó, pero pierdes -87.5% contra Escudo o -50% en doble traición.', icon: '🗡️' }
     ],
-    hostNarration: '¡Bienvenidos a Pacto y Traición! Empiezan con 500 puntos de bóveda. Pactar paga oro si confían, Traicionar roba al ingenuo, pero ¡cuidado! Quien elija Blindar cazará al traidor!'
+    hostNarration: 'Bienvenidos a Pacto y Traición. Pacten para repartir oro, traicionen para robar o blinden para cazar ladrones.'
   },
 
   'subasta-caotica': {
     gameId: 'subasta-caotica',
     title: 'Subasta Trampa',
     tagline: 'Pujas secretas, espías infiltrados y dinamita escondida en cada lote.',
-    durationSeconds: 9,
+    durationSeconds: 12,
     objective: 'Administra tus 1,000 monedas para ganar cofres valiosos y engañar a tus rivales para que paguen por una trampa.',
     goldenRules: [
       { number: 1, title: 'Un Espía Sabe la Verdad', description: 'En cada lote un jugador recibe una pista privada sobre si el cofre es tesoro o trampa.', icon: '🕵️' },
       { number: 2, title: 'Puja Cerrada', description: 'Ofrece en secreto desde tu celular. El mayor postor paga las monedas y abre el cofre.', icon: '🔨' },
       { number: 3, title: 'Cuidado con los Faroles', description: 'Si logras que un rival compre una trampa, ¡el Espía cobra bono por engaño!', icon: '💣' }
     ],
-    hostNarration: '¡Abran paso al martillo de Subasta Trampa! Tienen mil monedas, información infiltrada y cofres que pueden hacerlos ricos... o volar por los aires.'
+    hostNarration: 'Abran paso al martillo de Subasta Trampa. Tienen mil monedas para ganar tesoros y esquivar trampas.'
   }
 };
 
@@ -442,8 +442,8 @@ export const MOBILE_CTAS = {
   'telepatia-fiesta': {
     HOW_TO_PLAY: { headline: '📖 MIRA LA TV', instruction: 'Psíquico Emisor + Objetivo Secreto.', badge: '📡 TUTORIAL', subtext: '' },
     INTRO: { headline: '🔮 MIRA TU ROL', instruction: 'Descubre quién será el Psíquico Emisor.', badge: '📡 PREPARADO', subtext: '' },
-    CLUE_WRITING: { headline: '🔮 SEÑAL TELEPÁTICA', instruction: 'El Psíquico escribe una palabra guía para su número secreto.', badge: '✍️ PISTA', subtext: '' },
-    SPECTRUM: { headline: '🎛️ CALIBRA TU DIAL', instruction: 'Desliza tu aguja de 0% a 100% siguiendo la señal.', badge: '📡 SINTONÍA', subtext: '' },
+    CLUE_WRITING: { headline: '🔮 ELIGE % Y PISTA', instruction: 'El Psíquico decide qué porcentaje apuntar (0-100%) y escribe su pista.', badge: '✍️ PORCENTAJE Y PISTA', subtext: '' },
+    SPECTRUM: { headline: '🎛️ ADIVINA EL PORCENTAJE', instruction: 'Lee la pista y desliza tu dial al % que crees que eligió el Psíquico.', badge: '📡 SINTONÍA', subtext: '' },
     REVEAL: { headline: '🎯 ¡OBJETIVO REVELADO!', instruction: 'Comprueba qué tan cerca quedó tu dial.', badge: '🧠 AFINIDAD', subtext: '' },
     RESULTS: { headline: '🏆 MARCADOR', instruction: 'Revisa los puntos de telepatía.', badge: '🏆 PUNTOS', subtext: '' }
   },
@@ -485,23 +485,23 @@ export const DUELO_OCURRENCIAS_CONFIG = {
 
   // Temporizadores Base (en segundos)
   timers: {
-    howToPlay: 14,
-    intro: 6,
-    answeringBase: 45,
-    votingBase: 15,
+    howToPlay: 12,
+    intro: 5,
+    answeringBase: 65,
+    votingBase: 20,
     aiJudging: 8,
-    roundResults: 9,
+    roundResults: 8,
     podium: 20
   },
 
   // Ajustes dinámicos según conteo de jugadores
   dynamicTiming: {
-    answeringPerPlayerDelta: 1,    // Segundos extra por jugador por encima de 4
-    minAnsweringSeconds: 35,
-    maxAnsweringSeconds: 60,
-    votingPerPlayerDelta: 0.5,
-    minVotingSeconds: 12,
-    maxVotingSeconds: 20
+    answeringPerPlayerDelta: 2,    // Segundos extra por jugador por encima de 4
+    minAnsweringSeconds: 55,
+    maxAnsweringSeconds: 80,
+    votingPerPlayerDelta: 1,
+    minVotingSeconds: 16,
+    maxVotingSeconds: 26
   },
 
   // Asignación de prompts

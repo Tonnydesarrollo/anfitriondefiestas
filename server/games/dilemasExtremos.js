@@ -67,7 +67,7 @@ export class DilemasExtremos extends BasePartyGame {
 
   startChoicePhase() {
     this.phase = 'CHOICE';
-    this.timer = 20;
+    this.timer = 30;
     this.notifyStateChange();
     this.startCountdown(this.timer, () => this.resolveDilemma());
   }
@@ -202,6 +202,14 @@ export class DilemasExtremos extends BasePartyGame {
         this.showPodium();
       }
     });
+  }
+
+  handlePlayerDisconnect(_socketId) {
+    const active = this.getConnectedPlayers();
+    if (this.phase === 'CHOICE' && active.length > 0 && active.every(p => this.playerChoices.has(p.id))) {
+      this.clearCountdown();
+      this.resolveDilemma();
+    }
   }
 
   skipTimer() {

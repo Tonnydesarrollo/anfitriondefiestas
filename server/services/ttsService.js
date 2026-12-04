@@ -36,15 +36,11 @@ function sanitizeSpeechText(rawText) {
 }
 
 /**
- * Formats natural speaking rate safely without applying metallic pitch-shifting.
- * Native Edge Neural voices sound warm and human at default pitch + subtle rate.
+ * Keeps Edge Neural prosody strictly at native neural rate/pitch ('default')
+ * so Microsoft's neural model never passes through metallic time/pitch warping.
  */
-function buildProsodyOptions(profile, overrideSpeed) {
-  const rawRate = Number(overrideSpeed || profile?.speed || 1.0);
-  const clamped = Math.max(0.85, Math.min(1.18, rawRate));
-  const pct = Math.round((clamped - 1) * 100);
-  const rate = Math.abs(pct) <= 1 ? 'default' : `${pct > 0 ? '+' : ''}${pct}%`;
-  return { pitch: 'default', rate };
+function buildProsodyOptions(_profile, _overrideSpeed) {
+  return { pitch: 'default', rate: 'default' };
 }
 
 function getFromCache(key) {
@@ -166,7 +162,7 @@ export async function synthesizeHostSpeech({ text, voiceId, speed, endpoints = [
   const resolvedVoiceId = String(voiceId || 'host-cookie-jackbox').replace(/^vs:/, '').trim();
   const profile = profiles.find(p => p.id === resolvedVoiceId) || profiles[0] || null;
   const prosody = buildProsodyOptions(profile, speed);
-  const cacheKey = `${resolvedVoiceId}|${prosody.rate}|${cleanText}`;
+  const cacheKey = `v3|${resolvedVoiceId}|${cleanText}`;
 
   const cached = getFromCache(cacheKey);
   if (cached) return cached;

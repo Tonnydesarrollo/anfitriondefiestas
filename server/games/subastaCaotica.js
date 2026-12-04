@@ -74,7 +74,7 @@ export class SubastaCaoticaGame extends BasePartyGame {
   startBiddingPhase() {
     this.clearCountdown();
     this.phase = 'BIDDING';
-    this.timer = 15;
+    this.timer = 25;
     this.notifyStateChange();
     this.startCountdown(this.timer, () => this.resolveAuction());
   }
@@ -180,6 +180,15 @@ export class SubastaCaoticaGame extends BasePartyGame {
         this.showPodium();
       }
     });
+  }
+
+  handlePlayerDisconnect(_socketId) {
+    const active = this.getConnectedPlayers();
+    if (this.phase === 'BIDDING' && active.length > 0 && active.every(p => this.bids.has(p.id))) {
+      this.scheduleTimeout(350, () => {
+        if (this.phase === 'BIDDING') this.resolveAuction();
+      });
+    }
   }
 
   skipTimer() {

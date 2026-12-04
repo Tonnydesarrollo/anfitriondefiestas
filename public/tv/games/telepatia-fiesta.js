@@ -15,18 +15,18 @@ export function renderTelepatiaTv(g, { renderSharedPodiumOrResults }) {
   return `
     <div style="display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;gap:14px;">
       <div class="game-banner-pill" style="background:#06d6a0;color:#12101d;">
-        📡 PSÍQUICO EMISOR: ${escapeHtml((g.senderName || 'ALGUIEN').toUpperCase())}${g.isDoublePoints ? ' • ¡X2!' : ''}
+        ${g.isCoopMode ? '🤝 COOPERATIVO 2P • ' : ''}📡 PSÍQUICO: ${escapeHtml((g.senderName || 'ALGUIEN').toUpperCase())}${g.isDoublePoints ? ' • ¡X2!' : ''}
       </div>
 
       <article class="jb-card big-prompt-card" style="padding:18px 26px;margin-bottom:0;">
         <h2>${escapeHtml(g.topic || '')}</h2>
         ${g.phase === 'SPECTRUM' && g.emitterClue ? `
           <div style="margin-top:12px;display:inline-block;padding:8px 22px;background:var(--jb-gold);border:var(--jb-border);border-radius:14px;font-family:var(--font-display);font-size:1.55rem;">
-            🔮 SEÑAL DE ${escapeHtml(g.senderName)}: “${escapeHtml(g.emitterClue)}”
+            🔮 PISTA DE ${escapeHtml(g.senderName)}: “${escapeHtml(g.emitterClue)}”
           </div>
         ` : (isClue ? `
           <div style="margin-top:12px;display:inline-block;padding:8px 20px;background:var(--jb-paper);border:var(--jb-border-thin);border-radius:14px;font-weight:900;">
-            ⏳ ${escapeHtml(g.senderName)} vio su objetivo secreto en su móvil y está redactando la pista...
+            ⏳ ${escapeHtml(g.senderName)} está fijando su porcentaje y escribiendo una pista...
           </div>
         ` : '')}
       </article>
@@ -40,7 +40,7 @@ export function renderTelepatiaTv(g, { renderSharedPodiumOrResults }) {
         <div style="position:relative;height:44px;border-radius:999px;border:var(--jb-border);background:linear-gradient(90deg,#ffd60a 0%,#06d6a0 50%,#ff2e93 100%);box-shadow:0 5px 0 var(--jb-ink);margin:24px 0 12px;">
           ${isReveal ? `
             <div style="position:absolute;left:${target}%;top:-28px;transform:translateX(-50%);background:#12101d;color:#ffd60a;border:2.5px solid #fff;border-radius:999px;padding:2px 12px;font-family:var(--font-mono);font-size:0.9rem;font-weight:800;white-space:nowrap;z-index:6;">
-              🎯 OBJETIVO ${target}%
+              🎯 ELIGIÓ ${target}%
             </div>
           ` : ''}
           ${isReveal ? players.filter(p => !p.isSender).map(p => {
@@ -60,7 +60,7 @@ export function renderTelepatiaTv(g, { renderSharedPodiumOrResults }) {
 
       ${isReveal && g.aiCommentary ? `
         <div class="jb-card" style="padding:10px 18px;max-width:860px;background:var(--jb-gold);">
-          <strong>🎙️ SINTONÍA DEL GRUPO:</strong> <span style="font-weight:800;">${escapeHtml(g.aiCommentary)}</span>
+          <strong>🎙️ SINTONÍA:</strong> <span style="font-weight:800;">${escapeHtml(g.aiCommentary)}</span>
         </div>
       ` : `
         <div class="progress-cast-strip">

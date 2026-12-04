@@ -64,7 +64,7 @@ export class TriviaCaoticaGame extends BasePartyGame {
     this.clearCountdown();
     this.phase = 'QUESTION';
     this.questionStartTime = Date.now();
-    this.timer = 16;
+    this.timer = 22;
     this.notifyStateChange();
     this.startCountdown(this.timer, () => this.finishQuestionPhase());
   }
@@ -216,6 +216,15 @@ export class TriviaCaoticaGame extends BasePartyGame {
     if (this.streaks.has(oldId)) {
       this.streaks.set(newId, this.streaks.get(oldId));
       this.streaks.delete(oldId);
+    }
+  }
+
+  handlePlayerDisconnect(_socketId) {
+    const active = this.getConnectedPlayers();
+    if (this.phase === 'QUESTION' && active.length > 0 && active.every(p => this.playerAnswers.has(p.id))) {
+      this.scheduleTimeout(350, () => {
+        if (this.phase === 'QUESTION') this.finishQuestionPhase();
+      });
     }
   }
 

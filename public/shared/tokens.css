@@ -159,6 +159,13 @@ html, body {
   letter-spacing: 0.14em;
 }
 
+.jb-cast-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
 /* Keyframes for lively clay / TV stage energy */
 @keyframes jb-pop-in {
   0% { opacity: 0; transform: scale(0.86) translateY(12px); }

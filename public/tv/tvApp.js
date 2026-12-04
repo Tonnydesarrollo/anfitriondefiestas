@@ -74,6 +74,8 @@ const state = {
   lastPhaseSignature: '',
   lastPlayerCount: 0,
   lastVoiceKey: '',
+  lastSpokenText: '',
+  lastSpokenAt: 0,
   lastActiveGameId: '',
   lastInLobby: true
 };
@@ -379,33 +381,44 @@ function speakHostLines(room) {
   state.lastVoiceKey = sig;
 
   const tut = g.tutorial || g.howToPlay;
+  let line = '';
   if (g.phase === 'HOW_TO_PLAY' && tut?.hostNarration) {
-    partyAudio.speak(tut.hostNarration, sig);
+    line = tut.hostNarration;
   } else if (g.phase === 'INTRO' && g.question) {
-    partyAudio.speak(g.question, sig);
+    line = g.question;
   } else if (g.phase === 'INTRO' && g.topic) {
-    partyAudio.speak(`Ronda de telepatía. El psíquico es ${g.senderName || 'uno de ustedes'}.`, sig);
+    line = `Ronda de telepatía. El psíquico es ${g.senderName || 'uno de ustedes'}.`;
   } else if (g.phase === 'SPECTRUM' && g.emitterClue) {
-    partyAudio.speak(`La señal del psíquico es: ${g.emitterClue}. ¡Calibren sus diales!`, sig);
+    line = `La señal del psíquico es: ${g.emitterClue}. ¡Calibren sus diales!`;
   } else if (g.phase === 'EXPLOSION' && g.explodedPlayerName) {
     partyAudio.playSfx('boom');
-    partyAudio.speak(`¡Kaboom! La bomba explotó en manos de ${g.explodedPlayerName}.`, sig);
+    line = `¡Kaboom! La bomba explotó en manos de ${g.explodedPlayerName}.`;
   } else if (g.phase === 'VOTING' && g.currentDuel?.promptText) {
-    partyAudio.speak(g.currentDuel.promptText, sig);
+    line = g.currentDuel.promptText;
   } else if (g.phase === 'AI_JUDGING' && g.currentDuel?.aiJudgement?.commentary) {
-    partyAudio.speak(g.currentDuel.aiJudgement.commentary, sig);
-  } else if (g.aiCommentary) {
-    partyAudio.speak(g.aiCommentary, sig);
+    line = g.currentDuel.aiJudgement.commentary;
+  } else if (g.phase === 'REVEAL' && g.aiCommentary) {
+    line = g.aiCommentary;
+  } else if (g.aiCommentary && g.phase !== 'RESULTS') {
+    line = g.aiCommentary;
   } else if (g.phase === 'PODIUM') {
     partyAudio.playSfx('fanfare');
     const champ = (g.leaderboard || g.podium || [])[0];
-    if (champ) partyAudio.speak(`¡Se cierra el telón! ¡Felicidades a ${champ.name} en la cima del podio!`, sig);
-  } else {
-    // Clear stale speech bubble from previous round/game if phase has no spoken line
-    partyAudio.stopSpeech();
-    els.hostSubtitleText.textContent = '';
-    els.hostBubble.classList.add('hidden');
+    if (champ) line = `¡Se cierra el telón! ¡Felicidades a ${champ.name} en la cima del podio!`;
   }
+
+  if (line) {
+    const cleanLine = String(line).trim();
+    // Never repeat the exact same line across consecutive phases (e.g. REVEAL -> RESULTS)
+    if (cleanLine === state.lastSpokenText && (Date.now() - state.lastSpokenAt) < 18000) {
+      return;
+    }
+    state.lastSpokenText = cleanLine;
+    state.lastSpokenAt = Date.now();
+    partyAudio.speak(cleanLine, sig);
+  }
+  // IMPORTANT: Do NOT call stopSpeech() when entering a silent phase (ANSWERING/CLUES_1/etc.)
+  // so the host always finishes their sentence naturally without being chopped mid-word!
 }
 
 function renderRoom(room) {
@@ -419,6 +432,8 @@ function renderRoom(room) {
   // Reset stale host bubble/audio when returning to Lobby or switching games
   if ((inLobby && !state.lastInLobby) || (!inLobby && activeGameId !== state.lastActiveGameId)) {
     state.lastVoiceKey = '';
+    state.lastSpokenText = '';
+    state.lastSpokenAt = 0;
     partyAudio.stopSpeech();
     els.hostSubtitleText.textContent = '';
     els.hostBubble.classList.add('hidden');

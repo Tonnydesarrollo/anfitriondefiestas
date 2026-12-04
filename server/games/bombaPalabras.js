@@ -76,8 +76,8 @@ export class BombaPalabras extends BasePartyGame {
   startTickingPhase() {
     this.phase = 'TICKING';
     this.clearCountdown();
-    const baseMax = this.currentRound === this.totalRounds ? 8 : 10;
-    this.bombTurnTimer = Math.max(4, baseMax - Math.floor(this.bombPassCount * 0.7));
+    const baseMax = this.currentRound === this.totalRounds ? 12 : 16;
+    this.bombTurnTimer = Math.max(6, baseMax - Math.floor(this.bombPassCount * 0.5));
     this.timer = this.bombTurnTimer;
     this.notifyStateChange();
     this.startCountdown(this.timer, () => this.detonateBomb());

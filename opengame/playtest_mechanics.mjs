@@ -191,29 +191,52 @@ async function runPlaytest() {
     sim.close();
   }
 
-  // TEST 5: Telepatía 2P Psychic Emitter Role Clarity & Secret Target Privacy
+  // TEST 5: Telepatía Psychic Target Choice + 2P Coop + 3P Anti-Sabotage Zero Score
   {
-    const sim = await setupRoom('telepatia-fiesta', ['Ana', 'Beto']);
-    await new Promise(r => sim.host.emit('host:start_game', {}, r));
+    const sim2 = await setupRoom('telepatia-fiesta', ['Ana', 'Beto']);
+    await new Promise(r => sim2.host.emit('host:start_game', {}, r));
     await sleep(120);
-    sim.host.emit('host:skip_timer'); // HOW_TO_PLAY -> INTRO
+    sim2.host.emit('host:skip_timer'); // HOW_TO_PLAY -> INTRO
     await sleep(120);
-    sim.host.emit('host:skip_timer'); // INTRO -> CLUE_WRITING
+    sim2.host.emit('host:skip_timer'); // INTRO -> CLUE_WRITING
     await sleep(180);
-    const p0 = sim.players[0].priv?.game;
-    const p1 = sim.players[1].priv?.game;
+    const p0 = sim2.players[0].priv?.game;
+    const p1 = sim2.players[1].priv?.game;
     const senderExposed = typeof p0?.isSender === 'boolean' && typeof p1?.isSender === 'boolean' && p0.isSender !== p1.isSender;
     const secretPrivateOnly = typeof p0?.secretTarget === 'number' && p1?.secretTarget === null;
-    const passed = senderExposed && secretPrivateOnly;
+    sim2.players[0].socket.emit('player:submit_telepatia_clue', { clue: 'Café bien cargado', targetValue: 84 });
+    await sleep(150);
+    sim2.players[1].socket.emit('player:submit_telepatia_value', { value: 82 });
+    await sleep(550);
+    const lb2 = sim2.getHost()?.game?.leaderboard || [];
+    const coopEqual = lb2.length === 2 && lb2[0].score > 0 && lb2[0].score === lb2[1].score;
+    sim2.close();
+
+    // Test 3+ anti-sabotage: incoherent clue (target=95, listeners guess 10) -> Psychic earns 0!
+    const sim3 = await setupRoom('telepatia-fiesta', ['Ana', 'Beto', 'Carlos']);
+    await new Promise(r => sim3.host.emit('host:start_game', {}, r));
+    await sleep(120);
+    sim3.host.emit('host:skip_timer');
+    await sleep(100);
+    sim3.host.emit('host:skip_timer');
+    await sleep(150);
+    sim3.players[0].socket.emit('player:submit_telepatia_clue', { clue: 'Algo incoherente', targetValue: 95 });
+    await sleep(150);
+    sim3.players[1].socket.emit('player:submit_telepatia_value', { value: 10 });
+    sim3.players[2].socket.emit('player:submit_telepatia_value', { value: 12 });
+    await sleep(550);
+    const lb3 = sim3.getHost()?.game?.leaderboard || [];
+    const psychicAfterTroll = lb3.find(x => x.isSender)?.score ?? -1;
+    const antiSabotageZero = psychicAfterTroll === 0;
+    sim3.close();
+
     findings.push({
-      game: 'telepatia-fiesta (2P role clarity & private target)',
-      passed,
-      p0IsSender: p0?.isSender,
-      p1IsSender: p1?.isSender,
-      p0HasTarget: typeof p0?.secretTarget === 'number',
-      p1TargetHidden: p1?.secretTarget === null
+      game: 'telepatia-fiesta (psychic target choice, 2P coop & anti-sabotage)',
+      passed: senderExposed && secretPrivateOnly && coopEqual && antiSabotageZero,
+      coopScores: lb2.map(x => x.score),
+      psychicAfterIncoherentClue: psychicAfterTroll,
+      antiSabotageZero
     });
-    sim.close();
   }
 
   // TEST 6: Pacto y Traición — true zero-dominance RPS cycle (BLINDAR catches TRAICIONAR, PACTAR beats BLINDAR!)

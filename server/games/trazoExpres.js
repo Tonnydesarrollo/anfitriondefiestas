@@ -70,7 +70,7 @@ export class TrazoExpresGame extends BasePartyGame {
   startDrawingPhase() {
     this.clearCountdown();
     this.phase = 'DRAWING';
-    this.timer = 20;
+    this.timer = 45;
     this.notifyStateChange();
     this.startCountdown(this.timer, () => this.startGuessingPhase());
   }
@@ -136,7 +136,7 @@ export class TrazoExpresGame extends BasePartyGame {
     this.clearCountdown();
     this.phase = 'GUESSING';
     this.guessPhaseStart = Date.now();
-    this.timer = 15;
+    this.timer = 22;
     this.notifyStateChange();
     this.startCountdown(this.timer, () => this.finishGuessingPhase());
   }
@@ -220,6 +220,20 @@ export class TrazoExpresGame extends BasePartyGame {
         this.showPodium();
       }
     });
+  }
+
+  handlePlayerDisconnect(socketId) {
+    if (this.phase === 'DRAWING' && socketId === this.drawerId) {
+      this.clearCountdown();
+      this.startGuessingPhase();
+    } else if (this.phase === 'GUESSING') {
+      const eligible = this.getEligibleGuessers();
+      if (eligible.length > 0 && eligible.every(p => this.playerGuesses.has(p.id))) {
+        this.scheduleTimeout(350, () => {
+          if (this.phase === 'GUESSING') this.finishGuessingPhase();
+        });
+      }
+    }
   }
 
   skipTimer() {

@@ -28,18 +28,28 @@ export function renderDueloController(g, { stage, socket, shouldSkipRedraw, rend
             <textarea class="pad-textarea" data-duel-id="${escapeHtml(p.duelId)}" rows="2" maxlength="100" placeholder="Tu respuesta más graciosa..." required>${escapeHtml(p.currentAnswer || '')}</textarea>
           </div>
         `).join('')}
+        <p id="dueloAnsErr" class="join-error hidden" style="margin:0;"></p>
         <button type="submit" class="jb-btn jb-btn-primary" style="padding:14px;font-size:1.08rem;">📤 ¡ENVIAR RESPUESTAS!</button>
       </form>
     `;
 
+    const errEl = stage.querySelector('#dueloAnsErr');
     stage.querySelector('#dueloAnsForm').addEventListener('submit', (e) => {
       e.preventDefault();
-      partyAudio.playSfx('pop');
+      errEl?.classList.add('hidden');
       const answers = {};
       stage.querySelectorAll('[data-duel-id]').forEach(ta => {
-        answers[ta.dataset.duelId] = ta.value.trim() || 'Sin comentarios 😅';
+        answers[ta.dataset.duelId] = ta.value.trim();
       });
-      socket.emit('player:submit_answers', { answers });
+      socket.emit('player:submit_answers', { answers }, (res) => {
+        if (res && res.success === false && errEl) {
+          partyAudio.playSfx('wrong');
+          errEl.textContent = res.error || 'Revisa tus respuestas antes de enviar.';
+          errEl.classList.remove('hidden');
+        } else {
+          partyAudio.playSfx('pop');
+        }
+      });
     });
     return;
   }

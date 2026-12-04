@@ -76,7 +76,7 @@ export class ImpostorSilicio extends BasePartyGame {
 
   startClues1Phase() {
     this.phase = 'CLUES_1';
-    this.timer = 20;
+    this.timer = 45;
     this.notifyStateChange();
     this.startCountdown(this.timer, () => this.startCluesReveal1Phase());
   }
@@ -91,7 +91,7 @@ export class ImpostorSilicio extends BasePartyGame {
 
   startClues2Phase() {
     this.phase = 'CLUES_2';
-    this.timer = 18;
+    this.timer = 40;
     this.notifyStateChange();
     this.startCountdown(this.timer, () => this.startDebatePhase());
   }
@@ -154,7 +154,7 @@ export class ImpostorSilicio extends BasePartyGame {
 
   startDebatePhase() {
     this.phase = 'DEBATE';
-    this.timer = 18;
+    this.timer = 25;
     const cluesList = [];
     for (const [id, clues] of this.playerClues.entries()) {
       const p = this.room.players.get(id);
@@ -168,7 +168,7 @@ export class ImpostorSilicio extends BasePartyGame {
   startVotingPhase() {
     this.phase = 'VOTING';
     this.playerVotes.clear();
-    this.timer = 16;
+    this.timer = 22;
     this.notifyStateChange();
     this.startCountdown(this.timer, () => this.finishVoting());
   }
@@ -234,7 +234,7 @@ export class ImpostorSilicio extends BasePartyGame {
     this.startCountdown(this.timer, () => {
       if (isImpostorCaught) {
         this.phase = 'ESCAPE';
-        this.timer = 11;
+        this.timer = 18;
         this.notifyStateChange();
         this.startCountdown(this.timer, () => this.tallyPointsAndFinishRound());
       } else {
@@ -341,6 +341,20 @@ export class ImpostorSilicio extends BasePartyGame {
     }
   }
 
+  handlePlayerDisconnect(_socketId) {
+    const active = this.getConnectedPlayers();
+    if (active.length === 0) return;
+    if ((this.phase === 'CLUES_1' || this.phase === 'CLUES_2' || this.phase === 'CLUES') &&
+        active.every(p => this.phase === 'CLUES_2' ? Boolean(this.playerClues.get(p.id)?.clue2) : Boolean(this.playerClues.get(p.id)?.clue1))) {
+      this.clearCountdown();
+      if (this.phase === 'CLUES_2') this.startDebatePhase();
+      else this.startCluesReveal1Phase();
+    } else if (this.phase === 'VOTING' && active.every(p => this.playerVotes.has(p.id))) {
+      this.clearCountdown();
+      this.finishVoting();
+    }
+  }
+
   skipTimer() {
     this.clearCountdown();
     if (this.phase === 'HOW_TO_PLAY') this.startRound();
@@ -353,7 +367,7 @@ export class ImpostorSilicio extends BasePartyGame {
     else if (this.phase === 'RESOLUTION') {
       if (this.votedOutSocketId === this.impostorSocketId) {
         this.phase = 'ESCAPE';
-        this.timer = 12;
+        this.timer = 18;
         this.notifyStateChange();
         this.startCountdown(this.timer, () => this.tallyPointsAndFinishRound());
       } else {

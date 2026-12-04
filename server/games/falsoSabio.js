@@ -50,7 +50,7 @@ export class FalsoSabio extends BasePartyGame {
     const [picked] = drawUnusedItems(content.questions || [], this.usedQuestionKeys, 1, q => q.fact, this.getRoomContentHistory(), this.id);
     this.currentQuestion = picked;
 
-    this.timer = 22;
+    this.timer = 45;
     this.notifyStateChange();
     this.startCountdown(this.timer, () => this.finishLieWriting());
   }
@@ -120,7 +120,7 @@ export class FalsoSabio extends BasePartyGame {
     }
 
     this.mixedOptions = options.sort(() => Math.random() - 0.5);
-    this.timer = 17;
+    this.timer = 24;
     this.notifyStateChange();
     this.startCountdown(this.timer, () => this.revealResults());
   }
@@ -237,6 +237,18 @@ export class FalsoSabio extends BasePartyGame {
     }
     for (const opt of this.mixedOptions) {
       if (opt.authorId === oldId) opt.authorId = newId;
+    }
+  }
+
+  handlePlayerDisconnect(_socketId) {
+    const active = this.getConnectedPlayers();
+    if (active.length === 0) return;
+    if (this.phase === 'LIE_WRITING' && active.every(p => this.playerLies.has(p.id))) {
+      this.clearCountdown();
+      this.finishLieWriting();
+    } else if (this.phase === 'TRUTH_VOTING' && active.every(p => this.playerVotes.has(p.id))) {
+      this.clearCountdown();
+      this.revealResults();
     }
   }
 

@@ -152,7 +152,7 @@ export class PactoTraicionGame extends BasePartyGame {
     this.pairs = this.buildPairings(players);
 
     this.phase = 'NEGOTIATION';
-    this.timer = 8;
+    this.timer = 14;
     this.notifyStateChange();
     this.startCountdown(this.timer, () => this.startDecisionPhase());
   }
@@ -167,13 +167,25 @@ export class PactoTraicionGame extends BasePartyGame {
       }
     }
     this.notifyStateChange();
+
+    const allSignaled = this.pairs.every(pair =>
+      pair.memberIds.every(id => {
+        const p = this.room.players.get(id);
+        return !p?.connected || pair.signals.has(id);
+      })
+    );
+    if (allSignaled && this.pairs.length > 0) {
+      this.scheduleTimeout(400, () => {
+        if (this.phase === 'NEGOTIATION') this.startDecisionPhase();
+      });
+    }
     return { success: true };
   }
 
   startDecisionPhase() {
     this.clearCountdown();
     this.phase = 'DECISION';
-    this.timer = 18;
+    this.timer = 28;
     this.notifyStateChange();
     this.startCountdown(this.timer, () => this.resolveDecisions());
   }
@@ -192,9 +204,14 @@ export class PactoTraicionGame extends BasePartyGame {
     }
     this.notifyStateChange();
 
-    const allDecided = this.pairs.every(pair => pair.memberIds.every(id => pair.choices.has(id)));
+    const allDecided = this.pairs.every(pair =>
+      pair.memberIds.every(id => {
+        const p = this.room.players.get(id);
+        return !p?.connected || pair.choices.has(id);
+      })
+    );
     if (allDecided) {
-      this.scheduleTimeout(450, () => {
+      this.scheduleTimeout(400, () => {
         if (this.phase === 'DECISION') this.resolveDecisions();
       });
     }
@@ -283,6 +300,24 @@ export class PactoTraicionGame extends BasePartyGame {
         this.showPodium();
       }
     });
+  }
+
+  handlePlayerDisconnect(_socketId) {
+    if (this.phase === 'NEGOTIATION') {
+      const allSignaled = this.pairs.every(pair =>
+        pair.memberIds.every(id => !this.room.players.get(id)?.connected || pair.signals.has(id))
+      );
+      if (allSignaled && this.pairs.length > 0) {
+        this.scheduleTimeout(350, () => { if (this.phase === 'NEGOTIATION') this.startDecisionPhase(); });
+      }
+    } else if (this.phase === 'DECISION') {
+      const allDecided = this.pairs.every(pair =>
+        pair.memberIds.every(id => !this.room.players.get(id)?.connected || pair.choices.has(id))
+      );
+      if (allDecided && this.pairs.length > 0) {
+        this.scheduleTimeout(350, () => { if (this.phase === 'DECISION') this.resolveDecisions(); });
+      }
+    }
   }
 
   skipTimer() {

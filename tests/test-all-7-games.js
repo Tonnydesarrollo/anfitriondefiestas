@@ -289,35 +289,38 @@ async function testAll7Games() {
     if (!hsClue?.game?.isDuelMode) throw new Error('FAIL: Telepatía de Fiesta con 2 jugadores debió activar isDuelMode!');
     if (hsClue?.game?.phase !== 'CLUE_WRITING') throw new Error(`FAIL: Se esperaba CLUE_WRITING, llegó ${hsClue?.game?.phase}`);
 
-    // Sender sees secretTarget privately and emits clue -> advances to SPECTRUM
-    const p0Priv = players[0].socket._lastState;
-    const secretTarget = p0Priv?.game?.secretTarget ?? 75;
-    if (typeof p0Priv?.game?.secretTarget !== 'number') {
-      throw new Error('FAIL: El Psíquico Emisor no recibió secretTarget en privado.');
-    }
-    players[0].socket.emit('player:submit_telepatia_clue', { clue: 'Vibra exacta' });
+    // Sender chooses percentage target (e.g. 78%) AND emits clue -> advances to SPECTRUM
+    const chosenTarget = 78;
+    players[0].socket.emit('player:submit_telepatia_clue', { clue: 'Vibra exacta', targetValue: chosenTarget });
     await sleep(300);
 
     const hs = getHostState();
     if (hs?.game?.phase !== 'SPECTRUM') throw new Error(`FAIL: Se esperaba SPECTRUM tras pista, llegó ${hs?.game?.phase}`);
 
-    // Receiver (Player 1) submits secretTarget + 3 (Difference = 3, Affinity = 97%)
-    const targetPlus3 = Math.min(100, secretTarget + 3);
-    players[1].socket.emit('player:submit_telepatia_value', { value: targetPlus3 });
+    // Receiver (Player 1) guesses 75 (Diff = 3, Coop Affinity = 97%, shared coop points = 900 each!)
+    const guessVal = 75;
+    players[1].socket.emit('player:submit_telepatia_value', { value: guessVal });
     await sleep(700);
 
     const hsReveal = getHostState();
     console.log(`Telepatía Fase tras calibrar: ${hsReveal?.game?.phase}`);
-    console.log(`Objetivo secreto: ${secretTarget}% | Receptor envió: ${targetPlus3}%`);
+    console.log(`Objetivo elegido por Psíquico: ${hsReveal?.game?.secretTarget}% | Compañero envió: ${guessVal}%`);
     console.log(`Diferencia: ${hsReveal?.game?.duelResult?.diff} puntos`);
     console.log(`Afinidad calculada: ${hsReveal?.game?.duelResult?.affinityPercent}%`);
-    console.log(`Puntos otorgados por conexión: +${hsReveal?.game?.duelResult?.points} PTS`);
+    console.log(`Puntos cooperativos compartidos: +${hsReveal?.game?.duelResult?.points} PTS`);
 
+    if (hsReveal?.game?.secretTarget !== chosenTarget) {
+      throw new Error(`FAIL: Se esperaba secretTarget=${chosenTarget}, se obtuvo ${hsReveal?.game?.secretTarget}`);
+    }
     if (hsReveal?.game?.duelResult?.diff !== 3) {
       throw new Error(`FAIL: Diferencia esperada 3, pero se obtuvo ${hsReveal?.game?.duelResult?.diff}`);
     }
     if (hsReveal?.game?.duelResult?.affinityPercent !== 97) {
       throw new Error(`FAIL: Afinidad esperada 97%, pero se obtuvo ${hsReveal?.game?.duelResult?.affinityPercent}`);
+    }
+    const scores = (hsReveal?.game?.leaderboard || []).map(p => p.score);
+    if (scores.length === 2 && (scores[0] !== scores[1] || scores[0] <= 0)) {
+      throw new Error(`FAIL: En 2P cooperativo ambos debieron ganar el mismo puntaje > 0, got ${JSON.stringify(scores)}`);
     }
 
     console.log('✅ Telepatía de Fiesta: Test de Conexión Mental 1v1 verificado al 100%.');

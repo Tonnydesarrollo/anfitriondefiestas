@@ -254,6 +254,19 @@ export class DueloOcurrencias extends BasePartyGame {
     return eligiblePlayers.every(p => duel.votes.has(p.id));
   }
 
+  handlePlayerDisconnect(_socketId) {
+    if (this.phase === 'ANSWERING' && this.haveAllPlayersAnswered()) {
+      this.clearCountdown();
+      this.finishAnsweringPhase();
+    } else if (this.phase === 'VOTING') {
+      const duel = this.duels[this.currentDuelIndex];
+      if (duel && this.haveAllEligibleVoted(duel)) {
+        this.clearCountdown();
+        this.finishVotingForCurrentDuel();
+      }
+    }
+  }
+
   getRoundMultiplier() {
     if (this.currentRound === this.totalRounds) return 2.0;
     return DUELO_OCURRENCIAS_CONFIG.scoring.roundMultipliers[this.currentRound] || 1.0;

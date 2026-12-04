@@ -1,19 +1,29 @@
 /**
- * Game Module: Telepatía de Fiesta (Anfitrión 3.0 — Psychic Emitter + Secret Target Edition)
- * Implements true Wavelength/Nonsensory telepathy:
+ * Game Module: Telepatía de Fiesta (Anfitrión 3.0 — Psychic Choice + Anti-Sabotage Coop/Group Edition)
+ * Mechanics:
  *   1. HOW_TO_PLAY
- *   2. INTRO -> Shows spectrum, picks rotating Psychic Emitter + Secret Target (10..90%)
- *   3. CLUE_WRITING -> Emitter sees Secret Target on phone & writes a clue to guide everyone
- *   4. SPECTRUM -> Everyone calibrates their 0-100% dial using the Emitter's signal!
- *   5. REVEAL -> Secret Target + pins + accuracy points + Emitter affinity bonus!
+ *   2. INTRO -> Rotates Psychic Emitter
+ *   3. CLUE_WRITING -> Psychic CHOOSES target percentage (0-100%) AND writes a coherent clue
+ *   4. SPECTRUM -> Other players guess the percentage chosen by the Psychic
+ *   5. REVEAL -> 2P: pure Cooperative shared accuracy score (0 pts if out of range);
+ *                3+: Listeners score by closeness; Psychic earns AVERAGE listener accuracy (0 pts if bad/troll clue!)
  *   6. RESULTS -> Standings -> PODIUM
- * Also supports legacy 2-player direct dual submitValues gracefully!
  */
 
 import { BasePartyGame } from '../core/BasePartyGame.js';
 import { loadContent, drawUnusedItems } from '../core/contentLoader.js';
 import { containsNumericOrAxisCheat } from '../core/contracts.js';
 import { getTutorial, getMobileCTA } from '../rules/gameRulesConfig.js';
+
+function scoreByDistance(dist) {
+  if (dist <= 2) return 1000;
+  if (dist <= 5) return 900;
+  if (dist <= 10) return 750;
+  if (dist <= 16) return 550;
+  if (dist <= 24) return 350;
+  if (dist <= 35) return 150;
+  return 0;
+}
 
 export class TelepatiaFiestaGame extends BasePartyGame {
   constructor(room, onStateChange = null, onTimerTick = null, customRounds = null) {
@@ -24,6 +34,7 @@ export class TelepatiaFiestaGame extends BasePartyGame {
     this.senderId = null;
     this.senderName = '';
     this.secretTarget = 50;
+    this.targetChosen = false;
     this.emitterClue = '';
     this.emitterSubmitted = false;
     this.playerValues = new Map();
@@ -37,7 +48,7 @@ export class TelepatiaFiestaGame extends BasePartyGame {
     this.currentRound = 1;
     this.usedPromptKeys.clear();
     this.resetAllScores();
-    this.startHowToPlayPhase(() => this.startRound(), 9);
+    this.startHowToPlayPhase(() => this.startRound(), 12);
   }
 
   startRound() {
@@ -45,6 +56,8 @@ export class TelepatiaFiestaGame extends BasePartyGame {
     this.playerValues.clear();
     this.emitterClue = '';
     this.emitterSubmitted = false;
+    this.targetChosen = false;
+    this.secretTarget = 50;
     this.aiCommentary = null;
     this.duelResult = null;
     this.groupResult = null;
@@ -69,9 +82,6 @@ export class TelepatiaFiestaGame extends BasePartyGame {
     this.senderId = sender?.id || null;
     this.senderName = sender?.name || 'Psíquico';
 
-    // Generate authentic secret target zone between 8 and 92
-    this.secretTarget = Math.floor(8 + Math.random() * 85);
-
     this.phase = 'INTRO';
     this.timer = 4;
     this.notifyStateChange();
@@ -81,7 +91,7 @@ export class TelepatiaFiestaGame extends BasePartyGame {
   startClueWritingPhase() {
     this.clearCountdown();
     this.phase = 'CLUE_WRITING';
-    this.timer = 14;
+    this.timer = 45;
     this.notifyStateChange();
     this.startCountdown(this.timer, () => {
       if (!this.emitterClue) this.emitterClue = 'Sin señal psíquica (intuición libre)';
@@ -89,7 +99,7 @@ export class TelepatiaFiestaGame extends BasePartyGame {
     });
   }
 
-  submitClue(socketId, clueText) {
+  submitClue(socketId, clueText, targetValue = null) {
     if (this.phase !== 'CLUE_WRITING' || socketId !== this.senderId) {
       return { success: false, error: 'Solo el Psíquico Emisor envía la señal en esta fase.' };
     }
@@ -100,18 +110,24 @@ export class TelepatiaFiestaGame extends BasePartyGame {
     if (containsNumericOrAxisCheat(clean, this.currentPrompt?.leftLabel, this.currentPrompt?.rightLabel)) {
       return { success: false, error: '¡Prohibido usar números, porcentajes ni copiar las palabras de los extremos!' };
     }
+
+    if (targetValue !== null && targetValue !== undefined && !Number.isNaN(Number(targetValue))) {
+      this.secretTarget = Math.max(0, Math.min(100, Math.round(Number(targetValue))));
+      this.targetChosen = true;
+    }
+
     this.emitterClue = clean;
     this.emitterSubmitted = true;
     this.clearCountdown();
     this.startSpectrumPhase();
-    return { success: true };
+    return { success: true, target: this.secretTarget };
   }
 
   startSpectrumPhase() {
     this.clearCountdown();
     if (!this.emitterClue) this.emitterClue = 'Sin señal psíquica (intuición libre)';
     this.phase = 'SPECTRUM';
-    this.timer = 18;
+    this.timer = 28;
     this.notifyStateChange();
     this.startCountdown(this.timer, () => this.finishSpectrumPhase());
   }
@@ -119,26 +135,36 @@ export class TelepatiaFiestaGame extends BasePartyGame {
   submitValue(socketId, val) {
     if (this.phase !== 'SPECTRUM') return { success: false, error: 'No es momento de calibrar sintonía' };
     if (socketId === this.senderId && this.getConnectedPlayers().length >= 2) {
-      return { success: false, error: 'Tú eres el Psíquico Emisor en esta ronda.' };
+      return { success: false, error: 'Tú elegiste el % y diste la pista en esta ronda.' };
     }
     if (this.playerValues.has(socketId)) {
-      return { success: false, error: 'Ya enviaste tu posición' };
+      return { success: false, error: 'Ya enviaste tu porcentaje' };
     }
 
     let num = parseInt(val, 10);
-    if (isNaN(num)) num = 50;
+    if (Number.isNaN(num)) num = 50;
     num = Math.max(0, Math.min(100, num));
     this.playerValues.set(socketId, num);
     this.notifyStateChange();
 
+    this.checkAllListenersSubmitted();
+    return { success: true };
+  }
+
+  checkAllListenersSubmitted() {
+    if (this.phase !== 'SPECTRUM') return;
     const listenersNeeded = this.getConnectedPlayers().filter(p => p.id !== this.senderId);
-    const allListenersSubmitted = listenersNeeded.every(p => this.playerValues.has(p.id));
-    if (allListenersSubmitted && listenersNeeded.length > 0) {
-      this.scheduleTimeout(450, () => {
+    if (listenersNeeded.length > 0 && listenersNeeded.every(p => this.playerValues.has(p.id))) {
+      this.scheduleTimeout(350, () => {
         if (this.phase === 'SPECTRUM') this.finishSpectrumPhase();
       });
     }
-    return { success: true };
+  }
+
+  handlePlayerDisconnect(_socketId) {
+    if (this.phase === 'SPECTRUM') {
+      this.checkAllListenersSubmitted();
+    }
   }
 
   finishSpectrumPhase() {
@@ -151,41 +177,68 @@ export class TelepatiaFiestaGame extends BasePartyGame {
     const listeners = playersList.filter(p => p.id !== this.senderId);
     const activeListeners = listeners.filter(p => this.playerValues.has(p.id));
     const sender = this.room.players.get(this.senderId);
+    const isCoop2P = playersList.length <= 2;
     const isTeamMode = this.getPlayMode() === 'TEAMS';
 
     let inTargetZoneCount = 0;
-    let totalListenerPts = 0;
+    let totalListenerAccuracyPts = 0;
+    let totalAwardedPts = 0;
     const listenerVals = activeListeners.map(p => this.playerValues.get(p.id));
 
-    listeners.forEach(p => {
-      if (!this.playerValues.has(p.id)) {
-        p.lastRoundGain = 0; // AFK zero-points rule
-        return;
+    if (isCoop2P) {
+      // 2-Player Cooperative mode: BOTH earn the exact same precision points (0 if incoherent!)
+      const partner = activeListeners[0] || listeners[0];
+      const partnerVal = partner ? this.playerValues.get(partner.id) : null;
+      const dist = partnerVal !== null && partnerVal !== undefined ? Math.abs(partnerVal - this.secretTarget) : 100;
+      const basePts = (this.emitterSubmitted && partnerVal !== null && partnerVal !== undefined)
+        ? scoreByDistance(dist)
+        : 0;
+      const sharedGain = Math.round(basePts * roundMultiplier);
+      if (dist <= 15 && sharedGain > 0) inTargetZoneCount = 1;
+
+      if (partner) {
+        partner.score = (partner.score || 0) + sharedGain;
+        partner.lastRoundGain = sharedGain;
       }
-      const val = this.playerValues.get(p.id);
-      const dist = Math.abs(val - this.secretTarget);
-      let gain = 0;
-      if (dist <= 5) { gain = 1000 * roundMultiplier; inTargetZoneCount++; }
-      else if (dist <= 15) { gain = 700 * roundMultiplier; inTargetZoneCount++; }
-      else if (dist <= 28) { gain = 350 * roundMultiplier; }
-      else { gain = 75 * roundMultiplier; }
-
-      if (isTeamMode && sender?.team && p.team === sender.team && dist <= 15) {
-        gain += Math.round(150 * roundMultiplier); // Sintonía de equipo
+      if (sender) {
+        sender.score = (sender.score || 0) + sharedGain;
+        sender.lastRoundGain = sharedGain;
       }
+      totalAwardedPts = sharedGain;
+      totalListenerAccuracyPts = sharedGain;
+    } else {
+      // 3+ Players: Listeners score continuously by closeness; Psychic earns AVERAGE listener accuracy (anti-sabotage!)
+      listeners.forEach(p => {
+        if (!this.playerValues.has(p.id)) {
+          p.lastRoundGain = 0;
+          return;
+        }
+        const val = this.playerValues.get(p.id);
+        const dist = Math.abs(val - this.secretTarget);
+        const baseAcc = scoreByDistance(dist);
+        if (dist <= 15 && baseAcc > 0) inTargetZoneCount++;
 
-      p.score = (p.score || 0) + gain;
-      p.lastRoundGain = gain;
-      totalListenerPts += gain;
-    });
+        let gain = Math.round(baseAcc * roundMultiplier);
+        totalListenerAccuracyPts += gain;
 
-    if (sender) {
-      if (this.emitterSubmitted && activeListeners.length > 0) {
-        const senderPts = Math.min(900 * roundMultiplier, inTargetZoneCount * 350 * roundMultiplier + 150 * roundMultiplier);
-        sender.score = (sender.score || 0) + senderPts;
-        sender.lastRoundGain = senderPts;
-      } else {
-        sender.lastRoundGain = 0;
+        if (isTeamMode && sender?.team && p.team === sender.team && dist <= 15 && baseAcc > 0) {
+          gain += Math.round(120 * roundMultiplier);
+        }
+
+        p.score = (p.score || 0) + gain;
+        p.lastRoundGain = gain;
+        totalAwardedPts += gain;
+      });
+
+      if (sender) {
+        if (this.emitterSubmitted && activeListeners.length > 0) {
+          // Average closeness across guesses -> bad/troll clues give 0 pts to Psychic too!
+          const senderPts = Math.round(totalListenerAccuracyPts / activeListeners.length);
+          sender.score = (sender.score || 0) + senderPts;
+          sender.lastRoundGain = senderPts;
+        } else {
+          sender.lastRoundGain = 0;
+        }
       }
     }
 
@@ -201,12 +254,21 @@ export class TelepatiaFiestaGame extends BasePartyGame {
       readerName: activeListeners[0]?.name || 'Salón',
       senderName: sender?.name || 'Psíquico',
       senderValue: this.secretTarget,
-      points: totalListenerPts,
-      badge: diff <= 10 ? '¡TELEPATÍA CÓSMICA!' : (diff <= 22 ? '¡GRAN SINTONÍA!' : 'Ondas Cruzadas')
+      points: totalAwardedPts,
+      badge: diff <= 5 ? '¡TELEPATÍA PURA!' : (diff <= 15 ? '¡GRAN SINTONÍA!' : (totalListenerAccuracyPts === 0 ? 'Señal Confusa (0 PTS)' : 'Casi en Onda'))
     };
     this.groupResult = { median: this.secretTarget, avgGuess };
 
-    this.aiCommentary = `El objetivo secreto de ${sender?.name || 'Psíquico'} era ${this.secretTarget}% con la señal "${this.emitterClue}". ¡${inTargetZoneCount} jugadores clavaron la frecuencia!`;
+    if (isCoop2P) {
+      const pName = activeListeners[0]?.name || 'tu pareja';
+      this.aiCommentary = totalAwardedPts > 0
+        ? `¡Modo Cooperativo! ${sender?.name || 'Psíquico'} fijó ${this.secretTarget}% y ${pName} adivinó ${avgGuess}% (+${totalAwardedPts} PTS para ambos).`
+        : `Ondas perdidas entre ${sender?.name || 'Psíquico'} y ${pName}. El porcentaje elegido era ${this.secretTarget}% (0 PTS).`;
+    } else {
+      this.aiCommentary = totalListenerAccuracyPts > 0
+        ? `${sender?.name || 'Psíquico'} fijó ${this.secretTarget}% con "${this.emitterClue}". ${inTargetZoneCount} adivinaron muy cerca.`
+        : `Nadie entendió la pista "${this.emitterClue}" para ${this.secretTarget}%. ¡Cero puntos para el Psíquico por falta de sintonía!`;
+    }
 
     this.notifyStateChange();
     this.startCountdown(this.timer, () => this.finishRound());
@@ -274,6 +336,7 @@ export class TelepatiaFiestaGame extends BasePartyGame {
       totalRounds: this.totalRounds,
       isDoublePoints: this.currentRound === this.totalRounds,
       isDuelMode: this.room.players.size === 2,
+      isCoopMode: this.room.players.size <= 2,
       timer: this.timer,
       senderId: this.senderId,
       senderName: this.senderName,
@@ -305,6 +368,7 @@ export class TelepatiaFiestaGame extends BasePartyGame {
       totalRounds: this.totalRounds,
       isDoublePoints: this.currentRound === this.totalRounds,
       isDuelMode: this.room.players.size === 2,
+      isCoopMode: this.room.players.size <= 2,
       timer: this.timer,
       isSender,
       senderName: this.senderName,

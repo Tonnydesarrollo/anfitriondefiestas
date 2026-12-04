@@ -76,20 +76,29 @@ export async function probeVoiceStudio(endpoints = []) {
   let profiles = [];
 
   try {
-    const winner = await Promise.any(
+    const settled = await Promise.allSettled(
       endpoints.map(async (baseUrl) => {
         const target = baseUrl.endsWith('/api') ? `${baseUrl}/status` : `${baseUrl}/profiles`;
         const resp = await fetch(target, { signal: AbortSignal.timeout(900) });
         if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
         const data = await resp.json();
         const online = data.online !== undefined ? Boolean(data.online) : true;
-        const found = Array.isArray(data.profiles) ? data.profiles : [];
-        if (!online || found.length === 0) throw new Error('offline');
+        const ready = data.ready !== undefined ? Boolean(data.ready) : true;
+        const found = Array.isArray(data)
+          ? data
+          : Array.isArray(data.profiles)
+            ? data.profiles
+            : [];
+        if (!online || !ready || found.length === 0) throw new Error('offline');
         return { baseUrl, profiles: found };
       })
     );
-    activeBaseUrl = winner.baseUrl;
-    profiles = winner.profiles;
+
+    const firstHealthy = settled.find((r) => r.status === 'fulfilled');
+    if (firstHealthy) {
+      activeBaseUrl = firstHealthy.value.baseUrl;
+      profiles = firstHealthy.value.profiles;
+    }
   } catch (_) {
     // All configured Voice Studio endpoints offline or timed out cleanly within 900ms
   }

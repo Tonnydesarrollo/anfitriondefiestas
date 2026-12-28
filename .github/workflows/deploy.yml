@@ -4,6 +4,12 @@ on:
   push:
     branches:
       - master
+    paths-ignore:
+      - "docs/**"
+      - "design/**"
+      - "**/*.apk"
+      - "**/*.md"
+      - ".github/**"
   workflow_dispatch:
 
 concurrency:
@@ -15,11 +21,14 @@ jobs:
     name: Desplegar en palomares-server
     runs-on: [self-hosted, palomares-server]
     steps:
-      - name: Actualizar codigo y reiniciar contenedores
+      - name: Actualizar codigo y reiniciar contenedores (en cola, baja prioridad)
         run: |
           set -euo pipefail
-          cd /home/palomares/anfitriondefiestas
-          git fetch origin master
-          git reset --hard origin/master
-          docker compose up -d --build
-          docker compose ps
+          flock /tmp/palomares-deploy.lock bash -c '
+            set -euo pipefail
+            cd /home/palomares/anfitriondefiestas
+            git fetch origin master
+            git reset --hard origin/master
+            nice -n 10 ionice -c2 -n7 docker compose up -d --build
+            docker compose ps
+          '

@@ -1,0 +1,25 @@
+name: Auto Deploy (palomares-server)
+
+on:
+  push:
+    branches:
+      - master
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-anfitriondefiestas
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: Desplegar en palomares-server
+    runs-on: [self-hosted, palomares-server]
+    steps:
+      - name: Actualizar codigo y reiniciar contenedores
+        run: |
+          set -euo pipefail
+          cd /home/palomares/anfitriondefiestas
+          git fetch origin master
+          git reset --hard origin/master
+          docker compose up -d --build
+          docker compose ps
